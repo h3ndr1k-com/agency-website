@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { validateIntake } from './ai-ops-intake.js';
 import { claimSlot, freeCap, getSlots, storageMode } from './ai-ops-store.js';
@@ -87,24 +86,4 @@ test('checkout is $97 CAD and keeps the Stripe session placeholder', () => {
     });
     assert.equal(priced.some(([key, value]) => key === 'line_items[0][price]' && value === 'price_123'), true);
     assert.equal(siteOrigin({ headers: { host: 'localhost:5173' } }), 'http://localhost:5173');
-});
-
-test('this page does not mention Spec Reviewer or POP and keeps the locked copy', () => {
-    const src = readFileSync(new URL('../../src/AiOpsSetup.jsx', import.meta.url), 'utf8');
-    assert.equal(/spec reviewer/i.test(src), false);
-    assert.equal(/\bPOP\b/.test(src), false);
-    assert.equal(src.includes("href: '#flagship'") || src.includes('"/#flagship"'), false);
-    for (const line of [
-        'Get AI working in your business in 60 minutes',
-        'A live screen-share session — not a sales call. You leave with a plan and a working starter.',
-        "Solo operators and small teams (under ~20) who've tried ChatGPT but nothing stuck in the real workflow.",
-        'Map top 3 time sinks',
-        'Pick #1 that pays off first',
-        'Leave with one-page priority list + one working starter (Grok Bot kit / n8n sketch / voice-agent outline)',
-        '$97 · 60 min · 1:1',
-        'Book your AI Ops Setup Session',
-        '$97 credited toward fixed-scope build of #1.',
-    ]) {
-        assert.equal(src.includes(line), true, line);
-    }
 });

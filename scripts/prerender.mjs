@@ -14,12 +14,13 @@ const dist = join(root, 'dist');
 
 const seoMod = await import(pathToFileURL(join(root, 'src/seo.js')).href);
 const {
-    ROUTES,
+    PRERENDER_PATHS,
     SITE,
     OG_IMAGE,
     canonicalFor,
     ogImageFor,
     jsonLdForPath,
+    ROUTES,
 } = seoMod;
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
@@ -88,13 +89,7 @@ function applyHead(html, path, body) {
     );
     out = out.replace(/name="twitter:image" content="[^"]*"/, `name="twitter:image" content="${ogImage}"`);
 
-    let preload = '';
-    if (path === '/services/voice-agent') {
-        preload = `
-  <link rel="preload" as="image" href="/img/voice-agent-hero-800.webp" type="image/webp" imagesrcset="/img/voice-agent-hero-800.webp 800w, /img/voice-agent-hero-1200.webp 1200w" imagesizes="100vw" fetchpriority="high" />`;
-    }
-
-    out = out.replace('</head>', `${robots}\n${jsonLdTags}${preload}\n</head>`);
+    out = out.replace('</head>', `${robots}\n${jsonLdTags}\n</head>`);
     out = out.replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
     return out;
 }
@@ -106,29 +101,24 @@ function escapeAttr(s) {
     return escapeHtml(s).replace(/"/g, '&quot;');
 }
 
-function writeRoute(path, fileRel) {
+function fileForPath(path) {
+    if (path === '/') return 'index.html';
+    if (path === '/404') return '404.html';
+    return `${path.replace(/^\//, '')}/index.html`;
+}
+
+function writeRoute(path) {
     const body = render(path === '/404' ? '/404' : path);
     const html = applyHead(template, path, body);
+    const fileRel = fileForPath(path);
     const outPath = join(dist, fileRel);
     mkdirSync(dirname(outPath), { recursive: true });
     writeFileSync(outPath, html);
     console.log('prerender', path, '→', fileRel, `(${body.length} chars)`);
 }
 
-const pages = [
-    ['/', 'index.html'],
-    ['/services', 'services/index.html'],
-    ['/services/ai-strategy', 'services/ai-strategy/index.html'],
-    ['/services/voice-agent', 'services/voice-agent/index.html'],
-    ['/ai-ops-setup', 'ai-ops-setup/index.html'],
-    ['/ai-ops-setup/book', 'ai-ops-setup/book/index.html'],
-    ['/privacy', 'privacy/index.html'],
-    ['/terms', 'terms/index.html'],
-];
-
 try {
-    for (const [path, file] of pages) writeRoute(path, file);
-    writeRoute('/404', '404.html');
+    for (const path of PRERENDER_PATHS) writeRoute(path);
 } finally {
     await vite.close();
 }

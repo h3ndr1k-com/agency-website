@@ -8,64 +8,103 @@
       "permanent": true
     },
     {
+      "source": "/services/voice-agent",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/voice-agent/",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/ai-strategy",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/ai-strategy/",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
       "source": "/services/custom-agents",
-      "destination": "/services/voice-agent",
-      "permanent": true
+      "destination": "/services",
+      "statusCode": 301
     },
     {
       "source": "/services/custom-agents/",
-      "destination": "/services/voice-agent",
-      "permanent": true
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-ops-setup",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-ops-setup/",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-ops-setup/:path*",
+      "destination": "/services",
+      "statusCode": 301
     },
     {
       "source": "/spec-studio",
       "destination": "/",
-      "permanent": false
+      "statusCode": 301
+    },
+    {
+      "source": "/spec-studio/",
+      "destination": "/",
+      "statusCode": 301
     },
     {
       "source": "/spec-studio/:path*",
       "destination": "/",
-      "permanent": false
+      "statusCode": 301
+    },
+    {
+      "source": "/book",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/book/",
+      "destination": "/",
+      "statusCode": 301
     },
     {
       "source": "/privacy/",
       "destination": "/privacy",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/terms/",
       "destination": "/terms",
-      "permanent": true
-    },
-    {
-      "source": "/ai-ops-setup/",
-      "destination": "/ai-ops-setup",
-      "permanent": true
-    },
-    {
-      "source": "/ai-ops-setup/book/",
-      "destination": "/ai-ops-setup/book",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services/",
       "destination": "/services",
-      "permanent": true
-    },
-    {
-      "source": "/services/ai-strategy/",
-      "destination": "/services/ai-strategy",
-      "permanent": true
-    },
-    {
-      "source": "/services/voice-agent/",
-      "destination": "/services/voice-agent",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/:path+/",
       "destination": "/:path+",
-      "permanent": true
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/404.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
     }
   ]
 }

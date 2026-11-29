@@ -1,0 +1,88 @@
+import { Link } from 'react-router-dom';
+import SeoHead from './SeoHead.jsx';
+import { SiteNavbar, Footer, BrightGrid, SectionLabel, BookingCta } from './shared.jsx';
+import { ROUTES } from './seo.js';
+
+/**
+ * Interior page chrome matching the live dark / grid / amber system.
+ * Keeps type, color, and layout language; copy comes from each page.
+ */
+export default function PageShell({
+    path,
+    label,
+    children,
+    showCta = true,
+    narrow = false,
+}) {
+    const meta = ROUTES[path] || ROUTES['/'];
+    return (
+        <div className="w-full min-h-screen font-sans bg-[#0A0A0A] text-white selection:bg-amber-500 selection:text-black relative">
+            <SeoHead path={path} />
+            <SiteNavbar />
+            <main>
+                <section className="relative pt-36 md:pt-44 pb-10 md:pb-14 overflow-hidden">
+                    <BrightGrid />
+                    <div className={`relative z-10 mx-auto px-6 ${narrow ? 'max-w-3xl' : 'max-w-[1400px]'}`}>
+                        {label && (
+                            <div className="mb-8">
+                                <SectionLabel>{label}</SectionLabel>
+                            </div>
+                        )}
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-[-0.02em] leading-[1.05] max-w-4xl">
+                            {meta.h1}
+                        </h1>
+                    </div>
+                </section>
+                <div className={`mx-auto px-6 pb-24 md:pb-32 ${narrow ? 'max-w-3xl' : 'max-w-[1400px]'}`}>
+                    {children}
+                    {showCta && (
+                        <div className="mt-16 p-8 md:p-12 bg-[#111] border border-white/50 flex flex-col md:flex-row justify-between gap-6 items-start md:items-center">
+                            <p className="text-zinc-200 text-base md:text-lg max-w-2xl">
+                                Start with a free 30-minute AI interview. No hard sell at the end of the 30 minutes.
+                            </p>
+                            <BookingCta className="whitespace-normal text-center max-w-xs" />
+                        </div>
+                    )}
+                </div>
+            </main>
+            <Footer />
+        </div>
+    );
+}
+
+export function Prose({ children }) {
+    return <div className="space-y-6 text-zinc-300 text-sm md:text-base leading-relaxed max-w-3xl">{children}</div>;
+}
+
+export function PageH2({ children }) {
+    return <h2 className="text-2xl md:text-3xl font-bold text-white tracking-[-0.02em] mt-14 mb-5">{children}</h2>;
+}
+
+export function AuthorByline() {
+    return (
+        <p className="text-zinc-400 text-sm mb-10">
+            By{' '}
+            <Link to="/about" className="text-amber-500 hover:text-white transition-colors">
+                Hendrik Kaiser
+            </Link>
+            {' · '}
+            Last reviewed 29 Nov 2026
+        </p>
+    );
+}
+
+export function FaqList({ faqs }) {
+    return (
+        <div className="mt-10 space-y-0 border-t border-white/20 max-w-3xl">
+            {faqs.map((faq) => (
+                <details key={faq.q} className="border-b border-white/20 py-5 group">
+                    <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-white text-[11px] md:text-xs font-ui font-semibold uppercase tracking-[0.12em]">
+                        {faq.q}
+                        <span className="text-zinc-400 text-lg group-open:text-amber-500 group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <p className="text-zinc-300 text-sm leading-relaxed mt-4 pr-8">{faq.a}</p>
+                </details>
+            ))}
+        </div>
+    );
+}

@@ -128,4 +128,12 @@ for (const f of ['robots.txt', 'sitemap.xml']) {
     if (existsSync(src)) copyFileSync(src, join(dist, f));
 }
 
+// Body for /api/html-404 (and Edge middleware) so /404.html can return HTTP 404 on Vercel.
+const notFoundSrc = join(dist, '404.html');
+const notFoundApi = join(root, 'api', '_not-found.html');
+if (existsSync(notFoundSrc)) {
+    copyFileSync(notFoundSrc, notFoundApi);
+    console.log('copied 404 body → api/_not-found.html');
+}
+
 console.log('Prerender complete. Site:', SITE);

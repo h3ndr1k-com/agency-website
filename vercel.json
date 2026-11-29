@@ -18,6 +18,11 @@
       "statusCode": 301
     },
     {
+      "source": "/services/voice-agent/:path*",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
       "source": "/services/ai-strategy",
       "destination": "/services",
       "statusCode": 301
@@ -28,12 +33,22 @@
       "statusCode": 301
     },
     {
+      "source": "/services/ai-strategy/:path*",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
       "source": "/services/custom-agents",
       "destination": "/services",
       "statusCode": 301
     },
     {
       "source": "/services/custom-agents/",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/custom-agents/:path*",
       "destination": "/services",
       "statusCode": 301
     },
@@ -78,6 +93,11 @@
       "statusCode": 301
     },
     {
+      "source": "/book/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/privacy/",
       "destination": "/privacy",
       "statusCode": 301
@@ -98,6 +118,12 @@
       "statusCode": 301
     }
   ],
+  "rewrites": [
+    {
+      "source": "/404.html",
+      "destination": "/api/html-404"
+    }
+  ],
   "headers": [
     {
       "source": "/404.html",
@@ -105,6 +131,23 @@
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
+    },
+    {
+      "source": "/brand/brand-kit.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/brand/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/html-404.js": {
+      "includeFiles": "api/_not-found.html"
+    }
+  }
 }

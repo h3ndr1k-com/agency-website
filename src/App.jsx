@@ -64,7 +64,7 @@ const Hero = () => {
                 </p>
                 <h1 className="font-display leading-[0.95] tracking-[0.01em] uppercase text-white max-w-5xl">
                     <span className="block text-[9vw] md:text-[5.5vw] lg:text-[4.5vw]">
-                        Get AI working in your business,
+                        Get AI working in your business,{' '}
                     </span>
                     <span className="block text-[9vw] md:text-[5.5vw] lg:text-[4.5vw] text-zinc-300">
                         without hiring a developer.
@@ -94,7 +94,7 @@ const Opening = () => (
     <section className="py-20 md:py-28 border-b border-white/15">
         <div className="max-w-[1400px] mx-auto px-6">
             <p className="text-zinc-200 text-base md:text-lg leading-relaxed max-w-3xl">
-                I help coaches and small business owners get AI into the day-to-day work, without hiring a developer. We
+                I help coaches and small business owners get AI into the day-to-day work, without hiring a developer. I
                 start with a free 30-minute AI interview. If it is a fit, the next step is a paid audit starting at{' '}
                 {AUDIT_PRICE_VISIBLE}. After that I can set up the first system and stay on with a monthly check-in.
             </p>

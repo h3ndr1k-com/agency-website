@@ -22,7 +22,7 @@ const ROWS = [
     {
         step: 'Monthly check-in',
         price: MONTHLY_PRICE,
-        get: 'We keep it working and decide the next improvement',
+        get: 'I keep it working and decide the next improvement',
     },
 ];
 

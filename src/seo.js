@@ -56,7 +56,7 @@ export const OFFER_STEPS = [
         num: '04',
         title: 'Monthly check-in',
         price: MONTHLY_PRICE,
-        desc: 'We keep it working and adjust.',
+        desc: 'I keep it working and adjust.',
     },
 ];
 
@@ -136,7 +136,7 @@ export const SERVICES_FAQS = [
     },
     {
         q: 'Is the audit worth it if I only want a tool recommended?',
-        a: 'Yes, if you want a written plan. If you only want a five-minute tool name, the free interview may already be enough, and we can stop there.',
+        a: 'Yes, if you want a written plan. If you only want a five-minute tool name, the free interview may already be enough, and you can stop there.',
     },
     {
         q: 'Do you work with clients in the US and Canada?',
@@ -146,12 +146,12 @@ export const SERVICES_FAQS = [
 
 export const PRICING_FAQS = [
     {
-        q: 'Why is the audit marked TENTATIVE?',
+        q: 'Why is the audit price not final yet?',
         a: 'Because I have not locked that number as final. I will not quietly change it on the page without a clear update.',
     },
     {
         q: 'Do you charge in US dollars?',
-        a: 'Prices are listed in CAD. If you are in the US, we confirm invoicing on the call. I am not going to put a converted USD number here that I have not set.',
+        a: 'Prices are listed in CAD. If you are in the US, invoicing is confirmed on the call. I am not going to put a converted USD number here that I have not set.',
     },
     {
         q: 'Is the interview really free?',
@@ -340,15 +340,16 @@ export function websiteJsonLd() {
 }
 
 export function faqPageJsonLd(faqs) {
+    // FAQ schema must match visible FAQ text verbatim. Do not run schemaSafeDescription here.
     return {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: faqs.map((faq) => ({
             '@type': 'Question',
-            name: schemaSafeDescription(faq.q),
+            name: faq.q,
             acceptedAnswer: {
                 '@type': 'Answer',
-                text: schemaSafeDescription(faq.a),
+                text: faq.a,
             },
         })),
     };

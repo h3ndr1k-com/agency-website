@@ -214,6 +214,15 @@ export const ROUTES = {
         ogType: 'website',
         ogImage: OG_IMAGE,
     },
+    '/ai-ready': {
+        path: '/ai-ready',
+        title: 'How AI Ready Is Your Business? | CoreFix',
+        description:
+            'A free AI readiness questionnaire for business owners. See scores by area, then decide if a free 30-minute AI interview is the right next step.',
+        h1: 'How AI ready is your business?',
+        ogType: 'website',
+        ogImage: OG_IMAGE,
+    },
     '/insights': {
         path: '/insights',
         title: 'Guides on AI for Coaches and Small Business | CoreFix',
@@ -432,7 +441,7 @@ export function jsonLdForPath(path) {
         return [...base, personJsonLd(), webPageJsonLd('/pricing'), faqPageJsonLd(PRICING_FAQS)];
     }
 
-    if (path === '/coaches' || path === '/small-business' || path === '/insights') {
+    if (path === '/coaches' || path === '/small-business' || path === '/insights' || path === '/ai-ready') {
         return [...base, personJsonLd(), webPageJsonLd(path)];
     }
 

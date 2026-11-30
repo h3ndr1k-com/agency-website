@@ -16,6 +16,7 @@ import {
     InsightCoachVsConsultant,
 } from './Insights.jsx'
 import { Privacy, Terms, NotFound } from './Legal.jsx'
+import AiReadyPage from './AiReady.jsx'
 
 function ScrollToHash() {
     const { pathname, hash } = useLocation()
@@ -43,6 +44,7 @@ export default function AppShell() {
                 <Route path="/small-business" element={<SmallBusinessPage />} />
                 <Route path="/pricing" element={<PricingPage />} />
                 <Route path="/about" element={<AboutPage />} />
+                <Route path="/ai-ready" element={<AiReadyPage />} />
                 <Route path="/insights" element={<InsightsIndex />} />
                 <Route path="/insights/ai-privacy-and-your-data" element={<InsightPrivacy />} />
                 <Route path="/insights/ai-consultant-cost" element={<InsightCost />} />

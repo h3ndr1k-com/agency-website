@@ -78,11 +78,19 @@ const Hero = () => {
                         I work 1:1, remotely, with coaches and small business owners in the US and English-speaking
                         Canada.
                     </p>
-                    <div className="hero-chrome flex md:justify-end gap-3 flex-wrap">
+                    <div className="hero-chrome flex md:justify-end gap-3 flex-wrap items-end">
                         <CornerButton to="/services">
                             How I work <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                         </CornerButton>
-                        <BookingCta className="text-[11px] px-6 py-4 max-w-xs text-center" />
+                        <div className="flex flex-col items-start md:items-end gap-2">
+                            <BookingCta className="text-[11px] px-6 py-4 max-w-xs text-center" />
+                            <Link
+                                to="/ai-ready"
+                                className="text-zinc-400 text-sm hover:text-white transition-colors underline-offset-4 hover:underline"
+                            >
+                                or take the quiz
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </div>

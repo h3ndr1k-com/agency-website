@@ -37,6 +37,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.corefix.app/ai-ready</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.corefix.app/insights</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>

@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronRight, ArrowUpRight } from 'lucide-react';
 import SeoHead from './SeoHead.jsx';
+import LogosBand from './LogosBand.jsx';
 import {
     SiteNavbar,
     Footer,
@@ -562,6 +563,7 @@ export default function App() {
             <SiteNavbar />
             <main>
                 <Hero />
+                <LogosBand />
                 <Process />
                 <WhyMe />
                 <WhoIAm />

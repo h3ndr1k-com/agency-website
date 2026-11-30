@@ -75,8 +75,8 @@ const Hero = () => {
             <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
                 <div className="grid md:grid-cols-2 gap-8 mt-10 md:mt-14 items-end">
                     <p className="max-w-xl text-zinc-200 text-sm md:text-base leading-relaxed pl-2">
-                        I work 1:1, remotely, with coaches and small business owners in the US and English-speaking
-                        Canada.
+                        I work 1:1, remotely, with owners and leadership teams of established businesses above 500k a
+                        year in the US and English-speaking Canada.
                     </p>
                     <div className="hero-chrome flex md:justify-end gap-3 flex-wrap items-end">
                         <CornerButton to="/services">
@@ -102,9 +102,10 @@ const Opening = () => (
     <section className="py-20 md:py-28 border-b border-white/15">
         <div className="max-w-[1400px] mx-auto px-6">
             <p className="text-zinc-200 text-base md:text-lg leading-relaxed max-w-3xl">
-                I help coaches and small business owners get AI into the day-to-day work, without hiring a developer. I
-                start with a free 30-minute AI interview. If it is a fit, the next step is a paid audit starting at{' '}
-                {AUDIT_PRICE_VISIBLE}. After that I can set up the first system and stay on with a monthly check-in.
+                I help owners and leadership teams of established businesses above 500k a year get AI into the day-to-day
+                work, without hiring a developer. I start with a free 30-minute AI interview. If it is a fit, the next
+                step is a paid audit starting at {AUDIT_PRICE_VISIBLE}. After that I can set up the first system and stay
+                on with a monthly check-in.
             </p>
         </div>
     </section>
@@ -171,35 +172,36 @@ const WhoFor = () => (
                 <SectionLabel>Who it is for</SectionLabel>
             </div>
             <h2 className="text-3xl md:text-5xl font-bold text-white tracking-[-0.02em] mb-8 max-w-3xl leading-[1.05]">
-                Coaches and small business owners.
+                Established firms above 500k a year.
             </h2>
             <p className="text-zinc-300 text-sm md:text-base max-w-2xl leading-relaxed mb-12">
-                Coaches who are buried in admin, follow-up, or content, and small business owners who want AI they can
-                actually use. If you need an enterprise transformation programme, I am not the right fit.
+                Owners and leadership teams with people on staff, in the US and English-speaking Canada. If you need an
+                enterprise transformation programme, I am not the right fit.
             </p>
             <div className="grid md:grid-cols-2 gap-6">
                 <Link
-                    to="/coaches"
+                    to="/services"
                     className="group p-8 md:p-10 border border-white/50 hover:border-amber-500 bg-[#0A0A0A] hover:bg-[#111] transition-colors"
                 >
                     <h3 className="text-2xl font-bold text-white mb-3 flex items-center justify-between gap-4">
-                        Coaches
+                        How I work
                         <ArrowUpRight className="text-zinc-400 group-hover:text-amber-500 transition-colors" size={20} />
                     </h3>
                     <p className="text-zinc-300 text-sm leading-relaxed">
-                        Put AI on notes, follow-up, and admin so the coaching stays human.
+                        Free interview, paid audit, then optional setup and a monthly check-in. One clear plan, not a
+                        pile of tools.
                     </p>
                 </Link>
                 <Link
-                    to="/small-business"
+                    to="/ai-ready"
                     className="group p-8 md:p-10 border border-white/50 hover:border-amber-500 bg-[#0A0A0A] hover:bg-[#111] transition-colors"
                 >
                     <h3 className="text-2xl font-bold text-white mb-3 flex items-center justify-between gap-4">
-                        Small business
+                        Check your readiness
                         <ArrowUpRight className="text-zinc-400 group-hover:text-amber-500 transition-colors" size={20} />
                     </h3>
                     <p className="text-zinc-300 text-sm leading-relaxed">
-                        1:1 help when you do not have a developer on staff.
+                        A short questionnaire that scores how ready your business is for AI.
                     </p>
                 </Link>
             </div>
@@ -250,8 +252,8 @@ const WhoIAm = () => {
                             I am Hendrik Kaiser.
                         </h2>
                         <p className="text-zinc-300 text-sm md:text-base leading-relaxed max-w-lg mb-8">
-                            I work 1:1, under the name CoreFix. No invented metrics, no team photo of people who do not
-                            exist.
+                            I work 1:1, under the name CoreFix, with owners and leadership teams of established
+                            businesses above 500k a year. No invented metrics, no team photo of people who do not exist.
                         </p>
                         <Link
                             to="/about"

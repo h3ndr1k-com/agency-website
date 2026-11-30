@@ -61,7 +61,7 @@ export const FIT_QUESTIONS = [
         id: 'industry',
         prompt: 'What industry are you in?',
         type: 'text',
-        placeholder: 'e.g. coaching, professional services, ecommerce',
+        placeholder: 'e.g. professional services, ecommerce, manufacturing',
     },
 ];
 

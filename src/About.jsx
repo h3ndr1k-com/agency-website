@@ -22,11 +22,12 @@ export default function AboutPage() {
                 </div>
                 <Prose>
                     <p>
-                        I am Hendrik Kaiser, a solo AI Growth Architect. I work under the name CoreFix.
+                        I am Hendrik Kaiser, an AI Growth Architect. I work under the name CoreFix.
                     </p>
                     <p>
-                        I help coaches and small business owners in the United States and English-speaking Canada get AI
-                        working in the business, without hiring a developer. The work is 1:1 and remote.
+                        I work 1:1, remotely, with owners and leadership teams of established businesses above 500k a
+                        year in the US and English-speaking Canada. The goal is to get AI working in the business,
+                        without hiring a developer.
                     </p>
                     <p>
                         The path is a free 30-minute AI interview, then a paid audit starting at {AUDIT_PRICE_VISIBLE},

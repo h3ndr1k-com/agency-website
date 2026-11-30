@@ -17,8 +17,6 @@ export const AUDIT_PRICE_VISIBLE = 'CA$2,500 (TENTATIVE)';
 
 export const PRIMARY_NAV = [
     ['Work with me', '/services'],
-    ['Coaches', '/coaches'],
-    ['Small business', '/small-business'],
     ['Pricing', '/pricing'],
     ['Guides', '/insights'],
     ['About', '/about'],
@@ -26,8 +24,6 @@ export const PRIMARY_NAV = [
 
 export const FOOTER_NAV = [
     ['Work with me', '/services'],
-    ['Coaches', '/coaches'],
-    ['Small business', '/small-business'],
     ['Pricing', '/pricing'],
     ['Guides', '/insights'],
     ['About', '/about'],
@@ -83,56 +79,16 @@ export const INSIGHTS = [
         datePublished: PUBLISH_DATE,
         dateModified: PUBLISH_DATE,
     },
-    {
-        path: '/insights/ai-for-life-coaches',
-        title: 'AI for Life Coaches | CoreFix',
-        listTitle: 'AI for life coaches',
-        description:
-            'How life coaches can use AI for notes, follow-up and admin, without replacing the coaching itself. 1:1 consulting from a solo AI Growth Architect.',
-        h1: 'AI for life coaches',
-        blurb: 'Notes, follow-up, and admin for life coaches, without pretending AI is the coach.',
-        datePublished: PUBLISH_DATE,
-        dateModified: PUBLISH_DATE,
-    },
-    {
-        path: '/insights/ai-for-executive-coaches',
-        title: 'AI for Executive Coaches | CoreFix',
-        listTitle: 'AI for executive coaches',
-        description:
-            'How executive coaches can use AI for session prep, notes and follow-up, while keeping the coaching relationship human. 1:1 consulting, delivered remotely.',
-        h1: 'AI for executive coaches',
-        blurb: 'Session prep, notes, and follow-up around executive coaching, not instead of it.',
-        datePublished: PUBLISH_DATE,
-        dateModified: PUBLISH_DATE,
-    },
-    {
-        path: '/insights/chatgpt-for-coaches',
-        title: 'ChatGPT for Coaches: A Practical Start | CoreFix',
-        listTitle: 'ChatGPT for coaches',
-        description:
-            'A practical way for coaches to start with ChatGPT: what it is useful for, what to keep off it, and when 1:1 consulting is a better next step.',
-        h1: 'ChatGPT for coaches: a practical start',
-        blurb: 'A simple starting point for drafts and prep, plus what to keep out of the prompt box.',
-        datePublished: PUBLISH_DATE,
-        dateModified: PUBLISH_DATE,
-    },
-    {
-        path: '/insights/ai-coach-vs-consultant',
-        title: 'AI Coach vs AI Consultant vs Agency | CoreFix',
-        listTitle: 'AI coach vs consultant vs agency',
-        description:
-            'The difference between an AI coaching tool, a 1:1 AI consultant, and an agency, so you can choose the kind of help you actually need.',
-        h1: 'AI coach, AI consultant, or agency?',
-        blurb: 'Software, a 1:1 person, or a team: pick the kind of help you actually need.',
-        datePublished: PUBLISH_DATE,
-        dateModified: PUBLISH_DATE,
-    },
 ];
 
 export const SERVICES_FAQS = [
     {
         q: 'How long is the interview?',
         a: '30 minutes. Book it with the button on this page: Book your free 30-min AI interview.',
+    },
+    {
+        q: 'Who is this for?',
+        a: 'Owners and leadership teams of established businesses above 500k a year in annual revenue, with a team, in the US and English-speaking Canada.',
     },
     {
         q: 'Is the audit worth it if I only want a tool recommended?',
@@ -150,8 +106,8 @@ export const PRICING_FAQS = [
         a: 'Because I have not locked that number as final. I will not quietly change it on the page without a clear update.',
     },
     {
-        q: 'Do you charge in US dollars?',
-        a: 'Prices are listed in CAD. If you are in the US, invoicing is confirmed on the call. I am not going to put a converted USD number here that I have not set.',
+        q: 'Are prices only in CAD?',
+        a: 'Prices are listed in CAD. If you are in the US, invoicing is confirmed on the call. I am not publishing a converted figure in another currency.',
     },
     {
         q: 'Is the interview really free?',
@@ -162,9 +118,9 @@ export const PRICING_FAQS = [
 export const ROUTES = {
     '/': {
         path: '/',
-        title: 'AI Consulting for Coaches & Small Business | CoreFix',
+        title: 'AI Consulting for Established Firms | CoreFix',
         description:
-            '1:1 AI consulting for coaches and small business owners in the US and Canada. Free 30-minute interview, then a paid audit starting at CA$2,500 (TENTATIVE).',
+            '1:1 AI consulting for owners and leadership teams of established businesses above 500k a year. Free 30-minute interview, then a paid audit starting at CA$2,500 (TENTATIVE).',
         h1: 'Get AI working in your business, without hiring a developer.',
         ogType: 'website',
         ogImage: OG_IMAGE,
@@ -173,26 +129,8 @@ export const ROUTES = {
         path: '/services',
         title: 'How I Work: Free Interview to Monthly Plan | CoreFix',
         description:
-            'Free 30-min AI interview, paid audit from CA$2,500 (TENTATIVE), then setup and a monthly plan. 1:1 consulting for coaches and small businesses.',
+            'Free 30-min AI interview, paid audit from CA$2,500 (TENTATIVE), then setup and a monthly plan. 1:1 consulting for established firms above 500k a year.',
         h1: 'From a free AI interview to a plan you can actually use',
-        ogType: 'website',
-        ogImage: OG_IMAGE,
-    },
-    '/coaches': {
-        path: '/coaches',
-        title: 'AI Consultant for Coaches | CoreFix',
-        description:
-            '1:1 AI consulting for coaches in the US and Canada. Book a free 30-minute interview to see where AI can help with admin, follow-up, and content.',
-        h1: 'AI consulting for coaches, without turning you into a content machine',
-        ogType: 'website',
-        ogImage: OG_IMAGE,
-    },
-    '/small-business': {
-        path: '/small-business',
-        title: 'AI Consulting for Small Businesses | CoreFix',
-        description:
-            '1:1 AI consulting for small business owners in the US and Canada. Book a free 30-minute interview, then a paid audit starting at CA$2,500 (TENTATIVE).',
-        h1: 'AI consulting for small businesses that do not have a developer',
         ogType: 'website',
         ogImage: OG_IMAGE,
     },
@@ -209,7 +147,7 @@ export const ROUTES = {
         path: '/about',
         title: 'About Hendrik Kaiser, AI Growth Architect | CoreFix',
         description:
-            "I'm Hendrik Kaiser, a solo AI Growth Architect. I help coaches and small business owners in the US and Canada get AI working, without hiring a developer.",
+            'I am Hendrik Kaiser, an AI Growth Architect. I work 1:1 with owners and leadership teams of established businesses above 500k a year in the US and Canada.',
         h1: 'I am Hendrik Kaiser',
         ogType: 'website',
         ogImage: OG_IMAGE,
@@ -218,16 +156,16 @@ export const ROUTES = {
         path: '/ai-ready',
         title: 'How AI Ready Is Your Business? | CoreFix',
         description:
-            'A free AI readiness questionnaire for business owners. See scores by area, then decide if a free 30-minute AI interview is the right next step.',
+            'A free AI readiness questionnaire for established businesses. See scores by area, then decide if a free 30-minute AI interview is the right next step.',
         h1: 'How AI ready is your business?',
         ogType: 'website',
         ogImage: OG_IMAGE,
     },
     '/insights': {
         path: '/insights',
-        title: 'Guides on AI for Coaches and Small Business | CoreFix',
+        title: 'Guides on AI Consulting | CoreFix',
         description:
-            'Practical guides on AI consulting, AI tools for coaches, and getting AI working in a small business, without hiring a developer.',
+            'Practical guides on AI consulting, privacy, and cost, for owners and leadership teams getting AI working without hiring a developer.',
         h1: 'Guides',
         ogType: 'website',
         ogImage: OG_IMAGE,
@@ -303,10 +241,17 @@ export function professionalServiceJsonLd() {
         name: 'CoreFix',
         url: SITE,
         email: EMAIL,
+        description:
+            '1:1 AI consulting for owners and leadership teams of established businesses above 500k a year in annual revenue.',
         founder: {
             '@type': 'Person',
             name: 'Hendrik Kaiser',
             '@id': `${SITE}/about#person`,
+        },
+        audience: {
+            '@type': 'BusinessAudience',
+            audienceType:
+                'Owners and leadership teams of established businesses above 500k a year in annual revenue',
         },
         areaServed: [
             { '@type': 'Country', name: 'United States' },
@@ -376,6 +321,7 @@ function schemaSafeDescription(text) {
         .replace(/\{\{MONTHLY_PRICE\}\}/g, '')
         .replace(/CA\$[\d,]+/gi, '')
         .replace(/US\$[\d,]+/gi, '')
+        .replace(/\$[\d,]+/g, '')
         .replace(/\s{2,}/g, ' ')
         .replace(/\s+,/g, ',')
         .replace(/,\s*\./g, '.')
@@ -441,7 +387,7 @@ export function jsonLdForPath(path) {
         return [...base, personJsonLd(), webPageJsonLd('/pricing'), faqPageJsonLd(PRICING_FAQS)];
     }
 
-    if (path === '/coaches' || path === '/small-business' || path === '/insights' || path === '/ai-ready') {
+    if (path === '/insights' || path === '/ai-ready') {
         return [...base, personJsonLd(), webPageJsonLd(path)];
     }
 

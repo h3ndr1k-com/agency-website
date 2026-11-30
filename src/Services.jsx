@@ -7,7 +7,7 @@ const STEPS = [
     {
         num: '01',
         title: 'Free 30-minute AI interview',
-        body: 'You tell me how the business runs today. I ask about the work that eats time: follow-up, intake, notes, content, scheduling, quotes. I will tell you, honestly, whether AI is likely to help, and whether I am the right person. This is the intro call on my calendar. No charge, and no hard sell at the end of the 30 minutes.',
+        body: 'You tell me how the business runs today. I ask about the work that eats time: follow-up, intake, notes, content, scheduling, quotes. That can include lead follow-up tools when speed matters, among other systems a firm might need. I do not promise a one-minute response as my own SLA. I will tell you, honestly, whether AI is likely to help, and whether I am the right person. This is the intro call on my calendar. No charge, and no hard sell at the end of the 30 minutes.',
     },
     {
         num: '02',
@@ -31,9 +31,10 @@ export default function ServicesPage() {
         <PageShell path="/services" label="Work with me" showCta={false}>
             <Prose>
                 <p>
-                    Here is how the work runs. We start with a conversation, not a software pitch. If we both want to
+                    Here is how the work runs. I start with a conversation, not a software pitch. If we both want to
                     continue, I write the audit, then we decide whether to set something up and whether to stay on month
-                    to month.
+                    to month. I work with owners and leadership teams of established businesses above 500k a year in
+                    annual revenue, with a team, in the US and English-speaking Canada.
                 </p>
             </Prose>
 
@@ -71,12 +72,8 @@ export default function ServicesPage() {
                     pricing
                 </Link>
                 ,{' '}
-                <Link to="/coaches" className="text-amber-500 hover:text-white">
-                    coaches
-                </Link>
-                ,{' '}
-                <Link to="/small-business" className="text-amber-500 hover:text-white">
-                    small business
+                <Link to="/ai-ready" className="text-amber-500 hover:text-white">
+                    the AI readiness quiz
                 </Link>
                 , and{' '}
                 <Link to="/about" className="text-amber-500 hover:text-white">

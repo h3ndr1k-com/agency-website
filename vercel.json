@@ -98,6 +98,76 @@
       "statusCode": 301
     },
     {
+      "source": "/coaches",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/coaches/",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/coaches/:path*",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/small-business",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/small-business/",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/small-business/:path*",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/ai-for-life-coaches",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/ai-for-life-coaches/",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/ai-for-executive-coaches",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/ai-for-executive-coaches/",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/chatgpt-for-coaches",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/chatgpt-for-coaches/",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/ai-coach-vs-consultant",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/ai-coach-vs-consultant/",
+      "destination": "/insights",
+      "statusCode": 301
+    },
+    {
       "source": "/privacy/",
       "destination": "/privacy",
       "statusCode": 301

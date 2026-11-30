@@ -162,8 +162,9 @@ export default function AiReadyPage() {
         <PageShell path="/ai-ready" label="AI readiness" showCta={false} narrow>
             <Prose>
                 <p>
-                    A short questionnaire about how your business runs today. Same answers always produce the same
-                    scores. This is this questionnaire, not an industry index.
+                    A short questionnaire about how your business runs today, for owners and leadership teams of
+                    established firms. Same answers always produce the same scores. This is this questionnaire, not an
+                    industry index.
                 </p>
             </Prose>
 

@@ -34,7 +34,7 @@ export default function PricingPage() {
                     The first conversation is free. If we continue, the audit starts at {AUDIT_PRICE_VISIBLE}. Setup and
                     the monthly plan will be priced in the open once those figures are set. All prices on this page are
                     in CAD. I work with clients in the US and in Canada. How a US client is invoiced is confirmed on the
-                    call. I am not publishing a converted USD price.
+                    call. I am not publishing a converted figure in another currency.
                 </p>
             </Prose>
 

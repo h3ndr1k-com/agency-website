@@ -12,6 +12,12 @@ const PREVIEW_REDIRECTS = [
     ['/ai-ops-setup', '/services'],
     ['/spec-studio', '/'],
     ['/book', '/'],
+    ['/coaches', '/services'],
+    ['/small-business', '/services'],
+    ['/insights/ai-for-life-coaches', '/insights'],
+    ['/insights/ai-for-executive-coaches', '/insights'],
+    ['/insights/chatgpt-for-coaches', '/insights'],
+    ['/insights/ai-coach-vs-consultant', '/insights'],
 ]
 
 /**

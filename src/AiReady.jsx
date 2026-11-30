@@ -210,8 +210,8 @@ export default function AiReadyPage() {
                             autoComplete="email"
                         />
                         <p className="mt-2 text-zinc-500 text-xs leading-relaxed">
-                            I use your answers to score this questionnaire and, if you want, to follow up about the free
-                            interview. I do not sell your details.
+                            I use your answers to score this questionnaire and, if you want, to follow up about a
+                            discovery call. I do not sell your details.
                         </p>
                     </div>
                 </section>
@@ -311,7 +311,7 @@ export default function AiReadyPage() {
                         <div className="p-6 md:p-8 bg-[#111] border border-white/40 space-y-5">
                             <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
                                 Based on what you shared, a paid audit conversation is a reasonable next step. Start with
-                                the free interview.
+                                a discovery call.
                             </p>
                             <BookingCta className="whitespace-normal text-center max-w-xs" />
                         </div>

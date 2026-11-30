@@ -3,7 +3,6 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import App from './App.jsx'
 import ServicesPage from './Services.jsx'
 import AboutPage from './About.jsx'
-import PricingPage from './Pricing.jsx'
 import {
     InsightsIndex,
     InsightPrivacy,
@@ -34,7 +33,6 @@ export default function AppShell() {
             <Routes>
                 <Route path="/" element={<App />} />
                 <Route path="/services" element={<ServicesPage />} />
-                <Route path="/pricing" element={<PricingPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/ai-ready" element={<AiReadyPage />} />
                 <Route path="/insights" element={<InsightsIndex />} />

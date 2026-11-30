@@ -1,12 +1,7 @@
 import { Link } from 'react-router-dom';
 import PageShell, { Prose, AuthorByline, PageH2 } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
-import {
-    AUDIT_PRICE_VISIBLE,
-    SETUP_PRICE,
-    MONTHLY_PRICE,
-    INSIGHTS,
-} from './seo.js';
+import { INSIGHTS } from './seo.js';
 
 export function InsightsIndex() {
     return (
@@ -20,7 +15,10 @@ export function InsightsIndex() {
             <ul className="mt-10 space-y-6 max-w-3xl">
                 {INSIGHTS.map((a) => (
                     <li key={a.path} className="border-b border-white/15 pb-6">
-                        <Link to={a.path} className="text-xl md:text-2xl font-bold text-white hover:text-amber-500 transition-colors">
+                        <Link
+                            to={a.path}
+                            className="text-xl md:text-2xl font-bold text-white hover:text-amber-500 transition-colors"
+                        >
                             {a.listTitle}
                         </Link>
                         <p className="text-zinc-400 text-sm mt-2">{a.blurb}</p>
@@ -46,10 +44,6 @@ function InsightShell({ path, children }) {
                 {' · '}
                 <Link to="/services" className="text-amber-500 hover:text-white">
                     How I work
-                </Link>
-                {' · '}
-                <Link to="/pricing" className="text-amber-500 hover:text-white">
-                    Pricing
                 </Link>
             </p>
         </PageShell>
@@ -78,10 +72,11 @@ export function InsightPrivacy() {
                         Privacy Commissioner of Canada, PIPEDA guidance.
                     </li>
                     <li>
-                        <strong className="text-white">AIDA (Bill C-27)</strong> is <strong className="text-white">not</strong>{' '}
-                        law. Bill C-27 died when the 44th Parliament ended. The House was prorogued on 6 January 2025 and
-                        Parliament was later dissolved on 23 March 2025. Canada does not have a federal AI Act in force.
-                        Source: Parliament of Canada, Bill C-27; Speaker&apos;s prorogation communication, 6 January 2025.
+                        <strong className="text-white">AIDA (Bill C-27)</strong> is{' '}
+                        <strong className="text-white">not</strong> law. Bill C-27 died when the 44th Parliament ended.
+                        The House was prorogued on 6 January 2025 and Parliament was later dissolved on 23 March 2025.
+                        Canada does not have a federal AI Act in force. Source: Parliament of Canada, Bill C-27;
+                        Speaker&apos;s prorogation communication, 6 January 2025.
                     </li>
                     <li>
                         <strong className="text-white">Bill C-36</strong> (the later federal AI and data proposal in the
@@ -120,10 +115,10 @@ export function InsightPrivacy() {
             <Prose>
                 <p>
                     The EU AI Act timetable, as cited from official Commission and AI Act Service Desk material in the 28
-                    Nov check: Annex III high-risk obligations apply from <strong className="text-white">2 December 2027</strong>;
-                    Annex I (the aligned-legislation high-risk set) from{' '}
-                    <strong className="text-white">2 August 2028</strong>. Name the official source and the date you last
-                    checked.
+                    Nov check: Annex III high-risk obligations apply from{' '}
+                    <strong className="text-white">2 December 2027</strong>; Annex I (the aligned-legislation high-risk
+                    set) from <strong className="text-white">2 August 2028</strong>. Name the official source and the
+                    date you last checked.
                 </p>
             </Prose>
 
@@ -149,24 +144,24 @@ export function InsightCost() {
             <Prose>
                 <p>
                     There is no single market price. Enterprise firms, marketplaces, and independent consultants charge
-                    very different amounts, and a lot of public pages are listicles. Here is how I price the work, in
-                    CAD, for clients in the US and Canada, and the questions I would ask any other consultant.
+                    very different amounts, and a lot of public pages are listicles. Here is how I scope the work for
+                    clients in the US and Canada, and the questions I would ask any other consultant. I am not
+                    publishing prices on this site right now.
                 </p>
             </Prose>
 
-            <PageH2>How CoreFix is priced</PageH2>
+            <PageH2>How CoreFix is scoped</PageH2>
             <Prose>
                 <ul className="list-disc pl-5 space-y-2">
-                    <li>Free 30-minute AI interview</li>
-                    <li>Audit starting at {AUDIT_PRICE_VISIBLE}</li>
-                    <li>Setup: {SETUP_PRICE}</li>
-                    <li>Monthly check-in: {MONTHLY_PRICE}</li>
+                    <li>Discovery call</li>
+                    <li>AI audit</li>
+                    <li>Setup</li>
+                    <li>Monthly maintenance</li>
                 </ul>
                 <p>
-                    Prices are in CAD. I am not publishing a converted figure in another currency. The canonical list is
-                    on{' '}
-                    <Link to="/pricing" className="text-amber-500 hover:text-white">
-                        /pricing
+                    Scope and fee are confirmed before any paid work. The canonical process is on{' '}
+                    <Link to="/services" className="text-amber-500 hover:text-white">
+                        /services
                     </Link>
                     .
                 </p>

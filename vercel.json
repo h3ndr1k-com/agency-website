@@ -98,6 +98,21 @@
       "statusCode": 301
     },
     {
+      "source": "/pricing",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/pricing/",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/pricing/:path*",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
       "source": "/coaches",
       "destination": "/services",
       "statusCode": 301

@@ -2,7 +2,7 @@
 export const SITE = 'https://www.corefix.app';
 export const OG_IMAGE = `${SITE}/og-image.png`;
 export const CAL_URL = 'https://cal.com/corefix.ai/30min';
-export const CTA_LABEL = 'Book your free 30-min AI interview';
+export const CTA_LABEL = 'Book a discovery call';
 export const EMAIL = 'hendrik@corefix.app';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/hendrikcorefix/';
 /** YouTube channel for the footer. Leave empty to hide the link. */
@@ -11,48 +11,63 @@ export const YOUTUBE_URL = '';
 /** Publish date for this build (America/Toronto calendar day). Used for sitemap lastmod and article dates. */
 export const PUBLISH_DATE = '2026-11-29';
 
-export const SETUP_PRICE = '{{SETUP_PRICE}}';
-export const MONTHLY_PRICE = '{{MONTHLY_PRICE}}';
-export const AUDIT_PRICE_VISIBLE = 'CA$2,500 (TENTATIVE)';
-
 export const PRIMARY_NAV = [
     ['Work with me', '/services'],
-    ['Pricing', '/pricing'],
     ['Guides', '/insights'],
     ['About', '/about'],
 ];
 
 export const FOOTER_NAV = [
     ['Work with me', '/services'],
-    ['Pricing', '/pricing'],
     ['Guides', '/insights'],
     ['About', '/about'],
 ];
 
+/** Offer ladder. No prices on the site right now. */
 export const OFFER_STEPS = [
     {
         num: '01',
-        title: 'Free 30-minute AI interview',
-        price: 'Free',
-        desc: 'I listen to how you work and point at one or two places AI can help.',
+        title: 'Discovery call',
+        desc: 'I listen to how the business runs and point at one or two places AI can help.',
+        details: [
+            'How work actually moves today',
+            'Where time and follow-up get stuck',
+            'Whether I am the right fit',
+            'What a useful next step would look like',
+        ],
     },
     {
         num: '02',
-        title: 'Paid audit',
-        price: `Starting at ${AUDIT_PRICE_VISIBLE}`,
-        desc: 'A written plan of what to do, what not to do, and what it would take.',
+        title: 'AI audit',
+        desc: 'A written plan of what to do, what not to do, and what setup would involve.',
+        details: [
+            'What is worth automating',
+            'What to leave alone',
+            'Tools I would and would not use',
+            'A clear written plan you can keep',
+        ],
     },
     {
         num: '03',
         title: 'Setup',
-        price: SETUP_PRICE,
         desc: 'I build the first system with you.',
+        details: [
+            'One system you can explain',
+            'Wired into how you already work',
+            'Handover so you are not stuck',
+            'No drop-and-disappear install',
+        ],
     },
     {
         num: '04',
-        title: 'Monthly check-in',
-        price: MONTHLY_PRICE,
+        title: 'Monthly maintenance',
         desc: 'I keep it working and adjust.',
+        details: [
+            'What is working',
+            'What needs a fix',
+            'The next small improvement',
+            'A regular check-in, not a Slack black hole',
+        ],
     },
 ];
 
@@ -73,18 +88,37 @@ export const INSIGHTS = [
         title: 'What an AI Consultant Costs in the US and Canada | CoreFix',
         listTitle: 'What an AI consultant costs',
         description:
-            'What an AI consultant can cost, and how CoreFix prices a free interview, a paid audit starting at CA$2,500 (TENTATIVE), setup and a monthly plan, in CAD.',
+            'How to think about AI consulting cost, and how CoreFix scopes discovery, audit, setup and monthly maintenance. Prices are not published on this site yet.',
         h1: 'What an AI consultant costs',
-        blurb: 'How I price the work in CAD, and the questions I would ask any other consultant.',
+        blurb: 'How I scope the work, and the questions I would ask any other consultant. No published prices yet.',
         datePublished: PUBLISH_DATE,
         dateModified: PUBLISH_DATE,
     },
 ];
 
+export const HOME_FAQS = [
+    {
+        q: 'Who is this for?',
+        a: 'Owners and leadership teams of established businesses above 500k a year in annual revenue, with a team, in the US and English-speaking Canada.',
+    },
+    {
+        q: 'What happens on a discovery call?',
+        a: 'We talk about how the business runs today. I tell you whether AI is likely to help, and whether I am the right person. You can stop there.',
+    },
+    {
+        q: 'What is the offer after the call?',
+        a: 'Discovery call, then an AI audit, then optional setup and monthly maintenance. Prices are not published on this site yet. Scope and fee are confirmed before any paid work.',
+    },
+    {
+        q: 'Do you work with clients in the US and Canada?',
+        a: 'Yes. The work is remote. No street address and no phone are published. Booking is through the discovery call link.',
+    },
+];
+
 export const SERVICES_FAQS = [
     {
-        q: 'How long is the interview?',
-        a: '30 minutes. Book it with the button on this page: Book your free 30-min AI interview.',
+        q: 'What happens on a discovery call?',
+        a: 'We talk about how the business runs today. I tell you whether AI is likely to help, and whether I am the right person. Book it with the button on this page: Book a discovery call.',
     },
     {
         q: 'Who is this for?',
@@ -92,26 +126,11 @@ export const SERVICES_FAQS = [
     },
     {
         q: 'Is the audit worth it if I only want a tool recommended?',
-        a: 'Yes, if you want a written plan. If you only want a five-minute tool name, the free interview may already be enough, and you can stop there.',
+        a: 'Yes, if you want a written plan. If you only want a five-minute tool name, the discovery call may already be enough, and you can stop there.',
     },
     {
-        q: 'Do you work with clients in the US and Canada?',
-        a: 'Yes. The work is remote. Prices are listed in CAD. US invoicing is confirmed on the call.',
-    },
-];
-
-export const PRICING_FAQS = [
-    {
-        q: 'Why is the audit price not final yet?',
-        a: 'Because I have not locked that number as final. I will not quietly change it on the page without a clear update.',
-    },
-    {
-        q: 'Are prices only in CAD?',
-        a: 'Prices are listed in CAD. If you are in the US, invoicing is confirmed on the call. I am not publishing a converted figure in another currency.',
-    },
-    {
-        q: 'Is the interview really free?',
-        a: 'Yes. It is 30 minutes. You can stop there.',
+        q: 'Where are the prices?',
+        a: 'Not on this site right now. Scope and fee are confirmed before any paid work. I will not invent a number on the page.',
     },
 ];
 
@@ -120,26 +139,17 @@ export const ROUTES = {
         path: '/',
         title: 'AI Consulting for Established Firms | CoreFix',
         description:
-            '1:1 AI consulting for owners and leadership teams of established businesses above 500k a year. Free 30-minute interview, then a paid audit starting at CA$2,500 (TENTATIVE).',
+            '1:1 AI consulting for owners and leadership teams of established businesses above 500k a year. Book a discovery call, then an AI audit, setup and monthly maintenance if it is a fit.',
         h1: 'Get AI working in your business, without hiring a developer.',
         ogType: 'website',
         ogImage: OG_IMAGE,
     },
     '/services': {
         path: '/services',
-        title: 'How I Work: Free Interview to Monthly Plan | CoreFix',
+        title: 'How I Work: Discovery Call to Monthly Maintenance | CoreFix',
         description:
-            'Free 30-min AI interview, paid audit from CA$2,500 (TENTATIVE), then setup and a monthly plan. 1:1 consulting for established firms above 500k a year.',
-        h1: 'From a free AI interview to a plan you can actually use',
-        ogType: 'website',
-        ogImage: OG_IMAGE,
-    },
-    '/pricing': {
-        path: '/pricing',
-        title: 'AI Consulting Prices (CAD) | CoreFix',
-        description:
-            'What CoreFix charges in CAD: a free 30-minute AI interview, a paid audit starting at CA$2,500 (TENTATIVE), then setup and a monthly plan.',
-        h1: 'What I charge',
+            'Discovery call, AI audit, setup and monthly maintenance. 1:1 consulting for established firms above 500k a year. Prices are confirmed before paid work.',
+        h1: 'From a discovery call to a plan you can actually use',
         ogType: 'website',
         ogImage: OG_IMAGE,
     },
@@ -156,7 +166,7 @@ export const ROUTES = {
         path: '/ai-ready',
         title: 'How AI Ready Is Your Business? | CoreFix',
         description:
-            'A free AI readiness questionnaire for established businesses. See scores by area, then decide if a free 30-minute AI interview is the right next step.',
+            'A free AI readiness questionnaire for established businesses. See scores by area, then decide if a discovery call is the right next step.',
         h1: 'How AI ready is your business?',
         ogType: 'website',
         ogImage: OG_IMAGE,
@@ -371,7 +381,7 @@ export function jsonLdForPath(path) {
     const base = [professionalServiceJsonLd()];
 
     if (path === '/') {
-        return [...base, websiteJsonLd(), personJsonLd(), webPageJsonLd('/')];
+        return [...base, websiteJsonLd(), personJsonLd(), webPageJsonLd('/'), faqPageJsonLd(HOME_FAQS)];
     }
 
     if (path === '/about') {
@@ -380,11 +390,6 @@ export function jsonLdForPath(path) {
 
     if (path === '/services') {
         return [...base, personJsonLd(), webPageJsonLd('/services'), faqPageJsonLd(SERVICES_FAQS)];
-    }
-
-    if (path === '/pricing') {
-        // Audit price is TENTATIVE in visible copy only. Do not put prices in JSON-LD.
-        return [...base, personJsonLd(), webPageJsonLd('/pricing'), faqPageJsonLd(PRICING_FAQS)];
     }
 
     if (path === '/insights' || path === '/ai-ready') {

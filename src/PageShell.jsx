@@ -38,7 +38,7 @@ export default function PageShell({
                     {showCta && (
                         <div className="mt-16 p-8 md:p-12 bg-[#111] border border-white/50 flex flex-col md:flex-row justify-between gap-6 items-start md:items-center">
                             <p className="text-zinc-200 text-base md:text-lg max-w-2xl">
-                                Start with a free 30-minute AI interview. No hard sell at the end of the 30 minutes.
+                                Start with a discovery call. No hard sell at the end of the call.
                             </p>
                             <BookingCta className="whitespace-normal text-center max-w-xs" />
                         </div>

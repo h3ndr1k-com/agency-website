@@ -72,20 +72,12 @@ export function PollSurvey({
 
     const canAdvance = answerIsSet(question, answers);
 
-    React.useEffect(() => {
-        if (!focusPromptAfterStep.current || !question) return;
+    // Focus the new prompt when AnimatePresence mounts it (rAF is too early under motion).
+    const setPromptRef = React.useCallback((node) => {
+        if (!node || !focusPromptAfterStep.current) return;
         focusPromptAfterStep.current = false;
-        const id = `survey-prompt-${question.id}`;
-        const focus = () => {
-            const el = document.getElementById(id);
-            if (el) el.focus({ preventScroll: false });
-        };
-        // Wait for AnimatePresence to mount the new prompt.
-        const raf = requestAnimationFrame(() => {
-            requestAnimationFrame(focus);
-        });
-        return () => cancelAnimationFrame(raf);
-    }, [step, question]);
+        node.focus({ preventScroll: false });
+    }, []);
 
     const handleOptionKeyDown = (event, currentId, options) => {
         if (
@@ -212,6 +204,7 @@ export function PollSurvey({
                                         Question {step + 1}
                                     </p>
                                     <h4
+                                        ref={setPromptRef}
                                         id={`survey-prompt-${question.id}`}
                                         tabIndex={-1}
                                         className="text-base font-semibold leading-6 text-amber-500 outline-none md:text-lg"

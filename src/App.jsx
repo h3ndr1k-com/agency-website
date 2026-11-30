@@ -5,10 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronRight, ArrowUpRight } from 'lucide-react';
 import SeoHead from './SeoHead.jsx';
 import LogosBand from './LogosBand.jsx';
+import KineticGrid from './KineticGrid.jsx';
 import {
     SiteNavbar,
     Footer,
-    SectionGrid,
     GridOverlay,
     SectionLabel,
     BookingCta,
@@ -115,8 +115,13 @@ const Process = () => {
     }, []);
 
     return (
-        <section id="how" ref={ref} className="py-24 md:py-32 overflow-hidden border-y border-white/30">
-            <div className="mb-12 md:mb-20 overflow-hidden">
+        <section
+            id="how"
+            ref={ref}
+            className="relative py-24 md:py-32 overflow-hidden border-y border-white/30"
+        >
+            <KineticGrid />
+            <div className="relative z-10 mb-12 md:mb-20 overflow-hidden">
                 <div ref={marqueeRef} className="flex whitespace-nowrap">
                     {Array(6)
                         .fill(null)
@@ -131,7 +136,7 @@ const Process = () => {
                 </div>
             </div>
 
-            <div className="max-w-[1400px] mx-auto px-6 mb-12">
+            <div className="relative z-10 max-w-[1400px] mx-auto px-6 mb-12">
                 <SectionLabel>How it works</SectionLabel>
                 <p className="mt-6 text-zinc-300 text-sm md:text-base max-w-2xl leading-relaxed">
                     Discovery call, AI audit, setup, monthly maintenance. Prices are not on this site yet. Scope and fee
@@ -139,16 +144,16 @@ const Process = () => {
                 </p>
             </div>
 
-            <div className="proc-grid max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div className="relative z-10 proc-grid max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 {OFFER_STEPS.map((step, i) => (
                     <button
                         key={step.num}
                         type="button"
                         onClick={() => setActiveStep(activeStep === i ? null : i)}
-                        className={`proc-step h-full flex flex-col text-left w-full p-8 md:p-10 bg-[#0A0A0A] border transition-colors group ${
+                        className={`proc-step h-full flex flex-col text-left w-full p-8 md:p-10 bg-[#0A0A0A]/90 border transition-colors group ${
                             activeStep === i
-                                ? 'border-amber-500 bg-[#111]'
-                                : 'border-white/50 hover:border-amber-500 hover:bg-[#111]'
+                                ? 'border-amber-500 bg-[#111]/95'
+                                : 'border-white/50 hover:border-amber-500 hover:bg-[#111]/95'
                         }`}
                     >
                         <div className="flex items-start justify-between mb-6">
@@ -185,7 +190,7 @@ const Process = () => {
                 ))}
             </div>
 
-            <div className="max-w-[1400px] mx-auto px-6 mt-16 text-center">
+            <div className="relative z-10 max-w-[1400px] mx-auto px-6 mt-16 text-center">
                 <p className="text-zinc-300 text-sm mb-6 max-w-xl mx-auto">
                     Start with a conversation. You can stop after the discovery call.
                 </p>
@@ -312,7 +317,7 @@ const WhoIAm = () => {
 
     return (
         <section id="about" ref={ref} className="py-24 md:py-32 bg-[#0A0A0A] relative overflow-hidden">
-            <SectionGrid />
+            <KineticGrid />
             <div className="max-w-[1400px] mx-auto px-6 relative z-10">
                 <div className="mb-8">
                     <SectionLabel>Who I am</SectionLabel>
@@ -386,7 +391,7 @@ const FAQ = () => {
 
     return (
         <section className="py-24 md:py-32 bg-[#0A0A0A] relative overflow-hidden border-y border-white/15">
-            <SectionGrid />
+            <KineticGrid />
             <div className="max-w-[1400px] mx-auto px-6 relative z-10">
                 <div className="grid md:grid-cols-2 gap-12 md:gap-6">
                     <div className="flex flex-col justify-between">
@@ -460,8 +465,9 @@ const GuidesPreview = () => {
     }, []);
 
     return (
-        <section id="insights" ref={ref} className="py-24 md:py-32">
-            <div className="max-w-[1400px] mx-auto px-6">
+        <section id="insights" ref={ref} className="relative py-24 md:py-32 overflow-hidden">
+            <KineticGrid />
+            <div className="relative z-10 max-w-[1400px] mx-auto px-6">
                 <div className="mb-8">
                     <SectionLabel>Guides</SectionLabel>
                 </div>
@@ -481,7 +487,7 @@ const GuidesPreview = () => {
                         <Link
                             key={a.path}
                             to={a.path}
-                            className="article-card group p-8 md:p-10 bg-[#0A0A0A] border border-white/25 hover:border-amber-500 transition-colors block"
+                            className="article-card group p-8 md:p-10 bg-[#0A0A0A]/90 border border-white/25 hover:border-amber-500 transition-colors block"
                         >
                             <h3 className="text-xl md:text-2xl font-bold text-white mb-3 group-hover:text-amber-500 transition-colors">
                                 {a.listTitle}
@@ -514,7 +520,7 @@ const Contact = () => {
 
     return (
         <section id="contact" ref={ref} className="py-24 md:py-40 bg-[#0A0A0A] border-t border-white/15 relative overflow-hidden">
-            <SectionGrid />
+            <KineticGrid />
             <div className="max-w-[1400px] mx-auto px-6 relative z-10">
                 <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
                     <div>

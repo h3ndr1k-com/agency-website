@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import PageShell, { PageH2, Prose } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
+import { PollSurvey } from './components/ui/poll-survey.jsx';
 import {
     AI_READY_AREAS,
     COMPANY_FIELDS,
@@ -12,80 +14,32 @@ import {
     contactComplete,
     emptyAnswers,
     evaluateFit,
-    fitComplete,
     scoreAnswers,
-    scoredComplete,
 } from './aiReadyQuiz.js';
 
-const STEPS = ['contact', 'fit', 'scored', 'company', 'results'];
+const STEPS = ['contact', 'survey', 'company', 'results'];
 
 const fieldClass =
     'w-full bg-[#0A0A0A] border border-white/30 px-4 py-3 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-amber-500';
 const labelClass = 'block text-zinc-300 text-xs font-ui uppercase tracking-[0.18em] mb-2';
-/** Quiz question prompts: larger than field labels, accent orange. */
-const promptClass = 'block text-amber-500 text-base md:text-lg font-medium leading-snug mb-3';
-const optionClass =
-    'flex items-start gap-3 border border-white/20 px-4 py-3 cursor-pointer hover:border-white/50 transition-colors';
-const optionActive = 'border-amber-500 bg-amber-500/5';
 
-function OptionList({ question, value, onChange }) {
-    if (question.type === 'text') {
-        return (
-            <input
-                className={fieldClass}
-                value={value || ''}
-                onChange={(e) => onChange(e.target.value)}
-                placeholder={question.placeholder || ''}
-                autoComplete="organization-title"
-            />
-        );
-    }
-
-    if (question.type === 'multi') {
-        const selected = Array.isArray(value) ? value : [];
-        return (
-            <div className="space-y-2">
-                {question.options.map((opt) => {
-                    const on = selected.includes(opt.value);
-                    return (
-                        <label key={opt.value} className={`${optionClass} ${on ? optionActive : ''}`}>
-                            <input
-                                type="checkbox"
-                                className="mt-1 accent-amber-500"
-                                checked={on}
-                                onChange={() => {
-                                    if (on) onChange(selected.filter((v) => v !== opt.value));
-                                    else onChange([...selected, opt.value]);
-                                }}
-                            />
-                            <span className="text-sm text-zinc-200">{opt.label}</span>
-                        </label>
-                    );
-                })}
-            </div>
-        );
-    }
-
-    return (
-        <div className="space-y-2">
-            {question.options.map((opt) => {
-                const on = value === opt.value;
-                return (
-                    <label key={opt.value} className={`${optionClass} ${on ? optionActive : ''}`}>
-                        <input
-                            type="radio"
-                            name={question.id}
-                            className="mt-1 accent-amber-500"
-                            checked={on}
-                            onChange={() => onChange(opt.value)}
-                        />
-                        <span className="text-sm text-zinc-200">{opt.label}</span>
-                    </label>
-                );
-            })}
-        </div>
-    );
+/** Map quiz module questions into PollSurvey shape (id/label options). */
+function toSurveyQuestions(list) {
+    return list.map((q) => ({
+        id: q.id,
+        prompt: q.prompt,
+        type: q.type || 'single',
+        placeholder: q.placeholder,
+        description: q.description,
+        options: (q.options || []).map((opt) => ({
+            id: opt.value,
+            label: opt.label,
+            description: opt.description,
+        })),
+    }));
 }
+
+const SURVEY_QUESTIONS = toSurveyQuestions([...FIT_QUESTIONS, ...SCORED_QUESTIONS]);
 
 async function submitWebhook(payload) {
     try {
@@ -101,12 +55,43 @@ async function submitWebhook(payload) {
     }
 }
 
+function AreaScoreBars({ scores }) {
+    const reduce = useReducedMotion() ?? false;
+    return (
+        <div className="space-y-3 border border-white/20 divide-y divide-white/15">
+            {AI_READY_AREAS.map((area, index) => {
+                const value = scores.areas[area.id] ?? 0;
+                return (
+                    <div key={area.id} className="relative overflow-hidden px-4 py-3">
+                        <motion.div
+                            className="absolute inset-y-0 left-0 bg-amber-500/15"
+                            initial={reduce ? false : { width: 0 }}
+                            animate={{ width: `${value}%` }}
+                            transition={{
+                                duration: reduce ? 0 : 0.55,
+                                delay: reduce ? 0 : index * 0.04,
+                                ease: [0.22, 1, 0.36, 1],
+                            }}
+                            aria-hidden="true"
+                        />
+                        <div className="relative flex items-center justify-between gap-4 text-sm">
+                            <span className="text-zinc-200">{area.label}</span>
+                            <span className="font-mono text-amber-500 tabular-nums">{value}</span>
+                        </div>
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
+
 export default function AiReadyPage() {
     const [step, setStep] = useState('contact');
     const [answers, setAnswers] = useState(emptyAnswers);
     const [error, setError] = useState('');
     const [scores, setScores] = useState(null);
     const [fit, setFit] = useState(null);
+    const [surveyEpoch, setSurveyEpoch] = useState(0);
 
     const stepIndex = STEPS.indexOf(step);
 
@@ -115,48 +100,47 @@ export default function AiReadyPage() {
         setError('');
     };
 
-    const goNext = () => {
-        if (step === 'contact') {
-            if (!contactComplete(answers)) {
-                setError('Add your first name, last name, and a valid email to continue.');
-                return;
+    const surveySeedAnswers = useMemo(() => {
+        const seed = {};
+        for (const q of SURVEY_QUESTIONS) {
+            if (answers[q.id] !== undefined && answers[q.id] !== '' && !(Array.isArray(answers[q.id]) && answers[q.id].length === 0)) {
+                seed[q.id] = answers[q.id];
             }
-            setStep('fit');
+        }
+        return seed;
+    }, [answers]);
+
+    const goNextFromContact = () => {
+        if (!contactComplete(answers)) {
+            setError('Add your first name, last name, and a valid email to continue.');
             return;
         }
-        if (step === 'fit') {
-            if (!fitComplete(answers)) {
-                setError('Answer each fit question, including industry, to continue.');
-                return;
-            }
-            setStep('scored');
+        setError('');
+        setStep('survey');
+    };
+
+    const handleSurveyComplete = (surveyAnswers) => {
+        setAnswers((prev) => ({ ...prev, ...surveyAnswers }));
+        setError('');
+        setStep('company');
+    };
+
+    const goNextFromCompany = () => {
+        if (!companyComplete(answers)) {
+            setError('Add your company name to see results.');
             return;
         }
-        if (step === 'scored') {
-            if (!scoredComplete(answers)) {
-                setError('Answer every question on this step, including the multi-select ones.');
-                return;
-            }
-            setStep('company');
-            return;
-        }
-        if (step === 'company') {
-            if (!companyComplete(answers)) {
-                setError('Add your company name to see results.');
-                return;
-            }
-            // Scores are local. Show results immediately; optional webhook must not block the UI.
-            const nextScores = scoreAnswers(answers);
-            const nextFit = evaluateFit(answers);
-            setScores(nextScores);
-            setFit(nextFit);
-            setStep('results');
-            void submitWebhook(buildResultPayload(answers, nextScores, nextFit));
-        }
+        const nextScores = scoreAnswers(answers);
+        const nextFit = evaluateFit(answers);
+        setScores(nextScores);
+        setFit(nextFit);
+        setStep('results');
+        void submitWebhook(buildResultPayload(answers, nextScores, nextFit));
     };
 
     const progressLabel = useMemo(() => {
         if (step === 'results') return 'Results';
+        if (step === 'survey') return 'Questionnaire';
         return `Step ${stepIndex + 1} of ${STEPS.length - 1}`;
     }, [step, stepIndex]);
 
@@ -173,7 +157,7 @@ export default function AiReadyPage() {
             <p className="mt-8 text-[10px] font-ui uppercase tracking-[0.25em] text-zinc-500">{progressLabel}</p>
 
             {step === 'contact' && (
-                <section className="mt-6 space-y-6 max-w-xl">
+                <section className="mt-6 max-w-2xl border border-white/25 bg-[#111] p-4 sm:p-6 space-y-6">
                     <PageH2>Your details</PageH2>
                     <div>
                         <label className={labelClass} htmlFor="firstName">
@@ -216,38 +200,38 @@ export default function AiReadyPage() {
                             discovery call. I do not sell your details.
                         </p>
                     </div>
+                    {error && <p className="text-amber-500 text-sm">{error}</p>}
+                    <button
+                        type="button"
+                        onClick={goNextFromContact}
+                        className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
+                    >
+                        Start questionnaire
+                    </button>
                 </section>
             )}
 
-            {step === 'fit' && (
-                <section className="mt-6 space-y-8 max-w-xl">
-                    <PageH2>About the business</PageH2>
-                    <p className="text-zinc-500 text-sm">
-                        These answers shape fit for the audit. They are not part of the numeric score.
-                    </p>
-                    {FIT_QUESTIONS.map((q) => (
-                        <div key={q.id}>
-                            <p className={promptClass}>{q.prompt}</p>
-                            <OptionList question={q} value={answers[q.id]} onChange={(v) => setField(q.id, v)} />
-                        </div>
-                    ))}
-                </section>
-            )}
-
-            {step === 'scored' && (
-                <section className="mt-6 space-y-8 max-w-xl">
-                    <PageH2>How work runs today</PageH2>
-                    {SCORED_QUESTIONS.map((q) => (
-                        <div key={q.id}>
-                            <p className={promptClass}>{q.prompt}</p>
-                            <OptionList question={q} value={answers[q.id]} onChange={(v) => setField(q.id, v)} />
-                        </div>
-                    ))}
-                </section>
+            {step === 'survey' && (
+                <div className="mt-6">
+                    <PollSurvey
+                        key={surveyEpoch}
+                        questions={SURVEY_QUESTIONS}
+                        title="AI readiness questionnaire"
+                        description="One question at a time. Fit questions first, then how work runs today."
+                        seed={29}
+                        showGroupResults={false}
+                        initialAnswers={surveySeedAnswers}
+                        onComplete={handleSurveyComplete}
+                        onBackFromStart={(partial) => {
+                            setAnswers((prev) => ({ ...prev, ...partial }));
+                            setStep('contact');
+                        }}
+                    />
+                </div>
             )}
 
             {step === 'company' && (
-                <section className="mt-6 space-y-6 max-w-xl">
+                <section className="mt-6 max-w-2xl border border-white/25 bg-[#111] p-4 sm:p-6 space-y-6">
                     <PageH2>Company</PageH2>
                     {COMPANY_FIELDS.map((field) => (
                         <div key={field.id}>
@@ -265,6 +249,27 @@ export default function AiReadyPage() {
                             />
                         </div>
                     ))}
+                    {error && <p className="text-amber-500 text-sm">{error}</p>}
+                    <div className="flex flex-wrap gap-4 items-center">
+                        <button
+                            type="button"
+                            className="text-zinc-400 text-xs font-ui uppercase tracking-[0.18em] hover:text-white"
+                            onClick={() => {
+                                setError('');
+                                setSurveyEpoch((n) => n + 1);
+                                setStep('survey');
+                            }}
+                        >
+                            Back
+                        </button>
+                        <button
+                            type="button"
+                            onClick={goNextFromCompany}
+                            className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
+                        >
+                            See results
+                        </button>
+                    </div>
                 </section>
             )}
 
@@ -277,17 +282,7 @@ export default function AiReadyPage() {
                             <span className="text-white font-semibold">{scores.overall}</span> out of 100. Same answers
                             always produce the same numbers. This is not an industry ranking.
                         </p>
-                        <div className="space-y-3 border border-white/20 divide-y divide-white/15">
-                            {AI_READY_AREAS.map((area) => (
-                                <div
-                                    key={area.id}
-                                    className="flex items-center justify-between gap-4 px-4 py-3 text-sm"
-                                >
-                                    <span className="text-zinc-200">{area.label}</span>
-                                    <span className="font-mono text-amber-500">{scores.areas[area.id]}</span>
-                                </div>
-                            ))}
-                        </div>
+                        <AreaScoreBars scores={scores} />
                     </div>
 
                     {scores.highlights.length > 0 && (
@@ -327,32 +322,6 @@ export default function AiReadyPage() {
                         </div>
                     )}
                 </section>
-            )}
-
-            {error && <p className="mt-6 text-amber-500 text-sm">{error}</p>}
-
-            {step !== 'results' && (
-                <div className="mt-10 flex flex-wrap gap-4 items-center">
-                    {stepIndex > 0 && (
-                        <button
-                            type="button"
-                            className="text-zinc-400 text-xs font-ui uppercase tracking-[0.18em] hover:text-white"
-                            onClick={() => {
-                                setError('');
-                                setStep(STEPS[stepIndex - 1]);
-                            }}
-                        >
-                            Back
-                        </button>
-                    )}
-                    <button
-                        type="button"
-                        onClick={goNext}
-                        className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
-                    >
-                        {step === 'company' ? 'See results' : 'Continue'}
-                    </button>
-                </div>
             )}
         </PageShell>
     );

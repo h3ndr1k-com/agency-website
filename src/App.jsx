@@ -59,9 +59,6 @@ const Hero = () => {
             <GridOverlay />
 
             <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
-                <p className="hero-chrome text-[10px] md:text-xs font-ui uppercase tracking-[0.25em] text-amber-500 mb-6">
-                    Hendrik Kaiser, AI Growth Architect
-                </p>
                 <h1 className="font-display leading-[0.95] tracking-[0.01em] uppercase text-white max-w-5xl">
                     <span className="block text-[9vw] md:text-[5.5vw] lg:text-[4.5vw]">
                         Get AI working in your business,{' '}
@@ -79,9 +76,6 @@ const Hero = () => {
                         Canada.
                     </p>
                     <div className="hero-chrome flex md:justify-end gap-3 flex-wrap items-end">
-                        <CornerButton to="/services">
-                            How I work <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                        </CornerButton>
                         <div className="flex flex-col items-start md:items-end gap-2">
                             <BookingCta className="text-[11px] px-6 py-4 max-w-xs text-center" />
                             <Link

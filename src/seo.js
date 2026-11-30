@@ -2,7 +2,7 @@
 export const SITE = 'https://www.corefix.app';
 export const OG_IMAGE = `${SITE}/og-image.png`;
 export const CAL_URL = 'https://cal.com/corefix.ai/30min';
-export const CTA_LABEL = 'Book your free 30-min AI interview';
+export const CTA_LABEL = 'Book your discovery call';
 export const EMAIL = 'hendrik@corefix.app';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/hendrikcorefix/';
 /** YouTube channel for the footer. Leave empty to hide the link. */
@@ -132,7 +132,7 @@ export const INSIGHTS = [
 export const SERVICES_FAQS = [
     {
         q: 'How long is the interview?',
-        a: '30 minutes. Book it with the button on this page: Book your free 30-min AI interview.',
+        a: '30 minutes. Book it with the button on this page: Book your discovery call.',
     },
     {
         q: 'Is the audit worth it if I only want a tool recommended?',

@@ -391,7 +391,6 @@ const FAQ = () => {
 
     return (
         <section className="py-24 md:py-32 bg-[#0A0A0A] relative overflow-hidden border-y border-white/15">
-            <KineticGrid />
             <div className="max-w-[1400px] mx-auto px-6 relative z-10">
                 <div className="grid md:grid-cols-2 gap-12 md:gap-6">
                     <div className="flex flex-col justify-between">
@@ -519,8 +518,30 @@ const Contact = () => {
     }, []);
 
     return (
-        <section id="contact" ref={ref} className="py-24 md:py-40 bg-[#0A0A0A] border-t border-white/15 relative overflow-hidden">
-            <KineticGrid />
+        <section id="contact" ref={ref} className="py-24 md:py-40 border-t border-white/15 relative overflow-hidden">
+            <div
+                className="absolute inset-0 z-0"
+                aria-hidden
+            >
+                <picture>
+                    <source
+                        type="image/webp"
+                        srcSet="/img/ai-ops-fog-640.webp 640w, /img/ai-ops-fog-960.webp 960w"
+                        sizes="100vw"
+                    />
+                    <img
+                        src="/img/ai-ops-fog-960.jpg"
+                        srcSet="/img/ai-ops-fog-640.jpg 640w, /img/ai-ops-fog-960.jpg 960w"
+                        sizes="100vw"
+                        alt=""
+                        className="absolute inset-0 w-full h-full object-cover grayscale contrast-[1.05]"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </picture>
+                <div className="absolute inset-0 bg-[#0A0A0A]/75" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-[#0A0A0A]/60" />
+            </div>
             <div className="max-w-[1400px] mx-auto px-6 relative z-10">
                 <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
                     <div>
@@ -547,7 +568,7 @@ const Contact = () => {
                             </a>
                         </div>
                     </div>
-                    <div className="contact-el p-8 md:p-12 border border-white/25 bg-[#111]">
+                    <div className="contact-el p-8 md:p-12 border border-white/25 bg-[#111]/90 backdrop-blur-sm">
                         <p className="text-zinc-200 text-base md:text-lg leading-relaxed mb-8">
                             I start with a conversation, not a software pitch. If it is a fit, the next step is an AI
                             audit, then optional setup and monthly maintenance.

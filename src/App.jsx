@@ -59,9 +59,6 @@ const Hero = () => {
             <GridOverlay />
 
             <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
-                <p className="hero-chrome text-[10px] md:text-xs font-ui uppercase tracking-[0.25em] text-amber-500 mb-6">
-                    Hendrik Kaiser, AI Growth Architect
-                </p>
                 <h1 className="font-display leading-[0.95] tracking-[0.01em] uppercase text-white max-w-5xl">
                     <span className="block text-[9vw] md:text-[5.5vw] lg:text-[4.5vw]">
                         Get AI working in your business,{' '}

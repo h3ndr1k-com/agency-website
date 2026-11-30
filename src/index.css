@@ -32,6 +32,47 @@
     animation: marquee 25s linear infinite;
 }
 
+/* Hero CTAs: flow layout by default; absolute right-chrome only when the
+   viewport is wide and tall enough that they will not cover the headline
+   (fixes landscape-phone overlap at ~844×390). */
+.hero-actions {
+    position: relative;
+    z-index: 40;
+    width: 100%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.hero-actions-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+@media (min-width: 1024px) and (min-height: 720px) {
+    .hero-actions {
+        position: absolute;
+        width: auto;
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+        margin-bottom: 0;
+        padding-left: 0;
+        padding-right: 0;
+        top: 9rem;
+        right: max(24px, calc((100% - 1400px) / 2 + 24px));
+    }
+
+    .hero-actions-inner {
+        align-items: flex-end;
+    }
+}
+
 /* cube rotation handled by GSAP ScrollTrigger */
 
 .scrollbar-hide::-webkit-scrollbar { display: none; }

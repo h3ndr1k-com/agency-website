@@ -1,8 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
+
+const rootDir = fileURLToPath(new URL('.', import.meta.url))
 
 /** Local preview mirrors vercel.json 301s and forces /404.html + unknown paths to HTTP 404. */
 const PREVIEW_REDIRECTS = [
@@ -126,12 +129,18 @@ function apiDevPlugin() {
 export default defineConfig({
     appType: 'mpa',
     plugins: [react(), apiDevPlugin(), prerenderCleanUrlsPlugin()],
+    resolve: {
+        alias: {
+            '@': resolve(rootDir, 'src'),
+        },
+    },
     build: {
         rollupOptions: {
             output: {
                 manualChunks(id) {
                     if (!id.includes('node_modules')) return
                     if (id.includes('gsap')) return 'gsap'
+                    if (id.includes('motion')) return 'motion'
                     if (id.includes('lucide-react')) return 'icons'
                     if (id.includes('react-dom') || id.includes('/react/') || id.includes('react-router')) return 'react-vendor'
                 },

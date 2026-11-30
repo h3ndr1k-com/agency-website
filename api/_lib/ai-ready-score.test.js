@@ -15,7 +15,7 @@ function filledAnswers(overrides = {}) {
         decision: 'decides',
         revenue: '500k_1m',
         team: '2_5',
-        industry: 'coaching',
+        industry: 'professional services',
         crm: 'none',
         tools: '11_20',
         stack_clarity: 'complexity',

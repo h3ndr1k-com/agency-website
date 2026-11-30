@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import PageShell, { Prose, PageH2 } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
-import { AUDIT_PRICE_VISIBLE, EMAIL, LINKEDIN_URL } from './seo.js';
+import { EMAIL, LINKEDIN_URL } from './seo.js';
 
 export default function AboutPage() {
     return (
@@ -21,16 +21,15 @@ export default function AboutPage() {
                     </div>
                 </div>
                 <Prose>
+                    <p>I am Hendrik Kaiser, an AI Growth Architect. I work under the name CoreFix.</p>
                     <p>
-                        I am Hendrik Kaiser, a solo AI Growth Architect. I work under the name CoreFix.
+                        I work 1:1, remotely, with owners and leadership teams of established businesses above 500k a
+                        year in the US and English-speaking Canada. The goal is to get AI working in the business,
+                        without hiring a developer.
                     </p>
                     <p>
-                        I help coaches and small business owners in the United States and English-speaking Canada get AI
-                        working in the business, without hiring a developer. The work is 1:1 and remote.
-                    </p>
-                    <p>
-                        The path is a free 30-minute AI interview, then a paid audit starting at {AUDIT_PRICE_VISIBLE},
-                        then setup and a monthly check-in if we both want that.
+                        The path is a discovery call, then an AI audit, then setup and monthly maintenance if we both
+                        want that. Prices are not published on this site yet.
                     </p>
                     <p>
                         I will tell you when I am not the right fit. I will not invent results, case-study numbers, or a
@@ -49,11 +48,16 @@ export default function AboutPage() {
                 </p>
                 <p>
                     LinkedIn:{' '}
-                    <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-amber-500 hover:text-white">
+                    <a
+                        href={LINKEDIN_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-amber-500 hover:text-white"
+                    >
                         linkedin.com/in/hendrikcorefix
                     </a>
                 </p>
-                <p>No street address and no phone are published. Booking is through the interview link below.</p>
+                <p>No street address and no phone are published. Booking is through the discovery call link below.</p>
             </Prose>
 
             <div className="mt-10">
@@ -64,10 +68,6 @@ export default function AboutPage() {
                 See{' '}
                 <Link to="/services" className="text-amber-500 hover:text-white">
                     how I work
-                </Link>{' '}
-                and{' '}
-                <Link to="/pricing" className="text-amber-500 hover:text-white">
-                    what I charge
                 </Link>
                 .
             </p>

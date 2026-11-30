@@ -91,7 +91,7 @@ export function NotFound() {
                 <p className="text-amber-500 text-xs font-ui uppercase tracking-[0.25em] mb-6">404</p>
                 <h1 className="text-4xl md:text-6xl font-bold mb-6">Page not found</h1>
                 <p className="text-zinc-400 mb-10 max-w-md">
-                    That URL is not part of CoreFix. Head home or book the free interview.
+                    That URL is not part of CoreFix. Head home or book a discovery call.
                 </p>
                 <div className="flex flex-wrap gap-4 justify-center items-center">
                     <Link

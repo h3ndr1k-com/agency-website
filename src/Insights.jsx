@@ -1,12 +1,7 @@
 import { Link } from 'react-router-dom';
 import PageShell, { Prose, AuthorByline, PageH2 } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
-import {
-    AUDIT_PRICE_VISIBLE,
-    SETUP_PRICE,
-    MONTHLY_PRICE,
-    INSIGHTS,
-} from './seo.js';
+import { INSIGHTS } from './seo.js';
 
 export function InsightsIndex() {
     return (
@@ -20,7 +15,10 @@ export function InsightsIndex() {
             <ul className="mt-10 space-y-6 max-w-3xl">
                 {INSIGHTS.map((a) => (
                     <li key={a.path} className="border-b border-white/15 pb-6">
-                        <Link to={a.path} className="text-xl md:text-2xl font-bold text-white hover:text-amber-500 transition-colors">
+                        <Link
+                            to={a.path}
+                            className="text-xl md:text-2xl font-bold text-white hover:text-amber-500 transition-colors"
+                        >
                             {a.listTitle}
                         </Link>
                         <p className="text-zinc-400 text-sm mt-2">{a.blurb}</p>
@@ -44,12 +42,8 @@ function InsightShell({ path, children }) {
                     All guides
                 </Link>
                 {' · '}
-                <Link to="/coaches" className="text-amber-500 hover:text-white">
-                    Coaches
-                </Link>
-                {' · '}
-                <Link to="/pricing" className="text-amber-500 hover:text-white">
-                    Pricing
+                <Link to="/services" className="text-amber-500 hover:text-white">
+                    How I work
                 </Link>
             </p>
         </PageShell>
@@ -78,10 +72,11 @@ export function InsightPrivacy() {
                         Privacy Commissioner of Canada, PIPEDA guidance.
                     </li>
                     <li>
-                        <strong className="text-white">AIDA (Bill C-27)</strong> is <strong className="text-white">not</strong>{' '}
-                        law. Bill C-27 died when the 44th Parliament ended. The House was prorogued on 6 January 2025 and
-                        Parliament was later dissolved on 23 March 2025. Canada does not have a federal AI Act in force.
-                        Source: Parliament of Canada, Bill C-27; Speaker&apos;s prorogation communication, 6 January 2025.
+                        <strong className="text-white">AIDA (Bill C-27)</strong> is{' '}
+                        <strong className="text-white">not</strong> law. Bill C-27 died when the 44th Parliament ended.
+                        The House was prorogued on 6 January 2025 and Parliament was later dissolved on 23 March 2025.
+                        Canada does not have a federal AI Act in force. Source: Parliament of Canada, Bill C-27;
+                        Speaker&apos;s prorogation communication, 6 January 2025.
                     </li>
                     <li>
                         <strong className="text-white">Bill C-36</strong> (the later federal AI and data proposal in the
@@ -120,10 +115,10 @@ export function InsightPrivacy() {
             <Prose>
                 <p>
                     The EU AI Act timetable, as cited from official Commission and AI Act Service Desk material in the 28
-                    Nov check: Annex III high-risk obligations apply from <strong className="text-white">2 December 2027</strong>;
-                    Annex I (the aligned-legislation high-risk set) from{' '}
-                    <strong className="text-white">2 August 2028</strong>. Name the official source and the date you last
-                    checked.
+                    Nov check: Annex III high-risk obligations apply from{' '}
+                    <strong className="text-white">2 December 2027</strong>; Annex I (the aligned-legislation high-risk
+                    set) from <strong className="text-white">2 August 2028</strong>. Name the official source and the
+                    date you last checked.
                 </p>
             </Prose>
 
@@ -148,24 +143,25 @@ export function InsightCost() {
         <InsightShell path="/insights/ai-consultant-cost">
             <Prose>
                 <p>
-                    There is no single market price. Enterprise firms, marketplaces, and solo consultants charge very
-                    different amounts, and a lot of public pages are listicles. Here is how I price the work, in CAD, for
-                    clients in the US and Canada, and the questions I would ask any other consultant.
+                    There is no single market price. Enterprise firms, marketplaces, and independent consultants charge
+                    very different amounts, and a lot of public pages are listicles. Here is how I scope the work for
+                    clients in the US and Canada, and the questions I would ask any other consultant. I am not
+                    publishing prices on this site right now.
                 </p>
             </Prose>
 
-            <PageH2>How CoreFix is priced</PageH2>
+            <PageH2>How CoreFix is scoped</PageH2>
             <Prose>
                 <ul className="list-disc pl-5 space-y-2">
-                    <li>Free 30-minute AI interview</li>
-                    <li>Audit starting at {AUDIT_PRICE_VISIBLE}</li>
-                    <li>Setup: {SETUP_PRICE}</li>
-                    <li>Monthly check-in: {MONTHLY_PRICE}</li>
+                    <li>Discovery call</li>
+                    <li>AI audit</li>
+                    <li>Setup</li>
+                    <li>Monthly maintenance</li>
                 </ul>
                 <p>
-                    Prices are in CAD. No converted USD figure. The canonical list is on{' '}
-                    <Link to="/pricing" className="text-amber-500 hover:text-white">
-                        /pricing
+                    Scope and fee are confirmed before any paid work. The canonical process is on{' '}
+                    <Link to="/services" className="text-amber-500 hover:text-white">
+                        /services
                     </Link>
                     .
                 </p>
@@ -182,156 +178,6 @@ export function InsightCost() {
                 <p>
                     I am not publishing invented averages or a market study. Prefer clear scope over a number that looks
                     precise and is not.
-                </p>
-            </Prose>
-        </InsightShell>
-    );
-}
-
-export function InsightLifeCoaches() {
-    return (
-        <InsightShell path="/insights/ai-for-life-coaches">
-            <Prose>
-                <p>
-                    AI can take some of the notes, follow-up, and admin off a life coach&apos;s plate. It should not
-                    pretend to be the coach. Here is a practical way to think about that split, and when 1:1 help is
-                    useful.
-                </p>
-            </Prose>
-            <PageH2>Where AI can help</PageH2>
-            <Prose>
-                <ul className="list-disc pl-5 space-y-2">
-                    <li>Notes and recap emails after a session</li>
-                    <li>Intake forms and scheduling</li>
-                    <li>Drafts you still review before they go out</li>
-                </ul>
-            </Prose>
-            <PageH2>What not to paste into a consumer chatbot</PageH2>
-            <Prose>
-                <p>
-                    Private client detail, health information, and anything you would not put on a postcard. If you are
-                    unsure, leave it out and ask on the interview. More on the{' '}
-                    <Link to="/insights/ai-privacy-and-your-data" className="text-amber-500 hover:text-white">
-                        privacy overview
-                    </Link>
-                    .
-                </p>
-                <p>
-                    When you want a written plan, not just a tool tip, start with the free interview, then the paid
-                    audit. See{' '}
-                    <Link to="/coaches" className="text-amber-500 hover:text-white">
-                        AI consulting for coaches
-                    </Link>
-                    .
-                </p>
-            </Prose>
-        </InsightShell>
-    );
-}
-
-export function InsightExecutiveCoaches() {
-    return (
-        <InsightShell path="/insights/ai-for-executive-coaches">
-            <Prose>
-                <p>
-                    Executive coaching lives on trust and judgment. AI is useful around the work, session prep, notes,
-                    and follow-up, not as a stand-in for the conversation.
-                </p>
-            </Prose>
-            <PageH2>Practical uses</PageH2>
-            <Prose>
-                <ul className="list-disc pl-5 space-y-2">
-                    <li>Session prep outlines from material you already control</li>
-                    <li>Notes and follow-up drafts you approve</li>
-                    <li>Admin that sits between sessions</li>
-                </ul>
-                <p>
-                    Keep confidential client material out of consumer prompts. Same offer as the rest of the site: free
-                    interview, then a paid audit if it is a fit. Details on{' '}
-                    <Link to="/coaches" className="text-amber-500 hover:text-white">
-                        /coaches
-                    </Link>
-                    .
-                </p>
-            </Prose>
-        </InsightShell>
-    );
-}
-
-export function InsightChatgpt() {
-    return (
-        <InsightShell path="/insights/chatgpt-for-coaches">
-            <Prose>
-                <p>
-                    ChatGPT can help with drafts, prep, and structure. It is not a supervision session and it is not a
-                    filing cabinet for client files. Here is a simple starting point.
-                </p>
-            </Prose>
-            <PageH2>Useful starting points</PageH2>
-            <Prose>
-                <ul className="list-disc pl-5 space-y-2">
-                    <li>Drafting a session outline from a topic you already chose</li>
-                    <li>Turning rough notes into a cleaner recap you still edit</li>
-                    <li>Brainstorming content ideas without pasting client names</li>
-                </ul>
-            </Prose>
-            <PageH2>Keep this off the prompt</PageH2>
-            <Prose>
-                <p>
-                    Names, health details, payment information, and anything covered by a confidentiality agreement.
-                    Read the{' '}
-                    <Link to="/insights/ai-privacy-and-your-data" className="text-amber-500 hover:text-white">
-                        privacy and data guide
-                    </Link>{' '}
-                    for the broader picture. When 1:1 help is the next step, book the interview from{' '}
-                    <Link to="/coaches" className="text-amber-500 hover:text-white">
-                        /coaches
-                    </Link>
-                    .
-                </p>
-            </Prose>
-        </InsightShell>
-    );
-}
-
-export function InsightCoachVsConsultant() {
-    return (
-        <InsightShell path="/insights/ai-coach-vs-consultant">
-            <Prose>
-                <p>
-                    These three things get mixed up in search results. An AI coaching tool is software. An AI consultant
-                    (the way I work) is a person who helps you decide what to put in place and, if you want, helps you
-                    set it up. An agency is usually a team selling a broader build. You may need one of these, not all
-                    three.
-                </p>
-            </Prose>
-            <PageH2>A fair split</PageH2>
-            <Prose>
-                <ul className="list-disc pl-5 space-y-3">
-                    <li>
-                        <strong className="text-white">AI coaching tool:</strong> software that prompts, tracks, or
-                        coaches inside an app. Useful when the product itself is the point.
-                    </li>
-                    <li>
-                        <strong className="text-white">AI consultant (1:1):</strong> a person who diagnoses your workflow,
-                        writes a plan, and can help implement. That is how I work under CoreFix.
-                    </li>
-                    <li>
-                        <strong className="text-white">Agency:</strong> a team that usually sells a larger build, with
-                        more hands and a different price shape.
-                    </li>
-                </ul>
-                <p>
-                    I am for coaches and small business owners who want 1:1 help, remotely, without hiring a developer.
-                    If that fits, start with the free interview on{' '}
-                    <Link to="/coaches" className="text-amber-500 hover:text-white">
-                        /coaches
-                    </Link>{' '}
-                    or{' '}
-                    <Link to="/services" className="text-amber-500 hover:text-white">
-                        /services
-                    </Link>
-                    .
                 </p>
             </Prose>
         </InsightShell>

@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import {
     CAL_URL,
     CTA_LABEL,
+    QUIZ_CTA_LABEL,
     EMAIL,
     LINKEDIN_URL,
     PRIMARY_NAV,
@@ -108,6 +109,27 @@ export const BookingCta = ({ filled = true, className = '' }) => (
     </CornerButton>
 );
 
+/** Quiz CTA. Same visual weight as BookingCta; routes to /ai-ready. */
+export const QuizCta = ({ filled = true, className = '' }) => (
+    <CornerButton to="/ai-ready" filled={filled} className={className}>
+        {QUIZ_CTA_LABEL}{' '}
+        <ArrowUpRight size={14} className="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform shrink-0" />
+    </CornerButton>
+);
+
+/**
+ * Discovery call + AI readiness quiz as equal-weight buttons.
+ * Side by side from sm up; stacked on mobile. Replaces the old "or take the quiz" text link.
+ */
+export const DualPrimaryCtas = ({ className = '', buttonClassName = '' }) => (
+    <div
+        className={`dual-primary-ctas flex flex-col sm:flex-row flex-wrap gap-3 items-stretch sm:items-center ${className}`}
+    >
+        <BookingCta className={buttonClassName} />
+        <QuizCta className={buttonClassName} />
+    </div>
+);
+
 // ── Section label pill ──
 export const SectionLabel = ({ children }) => (
     <span className="inline-flex items-center gap-2.5 px-5 py-2.5 border border-white/50 text-white text-xs font-ui uppercase tracking-[0.25em]">
@@ -162,7 +184,8 @@ export const Footer = ({ links = FOOTER_NAV }) => (
                         COREFIX&reg;
                     </a>
                     <p className="text-zinc-300 text-sm leading-relaxed mb-8 max-w-sm">
-                        1:1 AI consulting for coaches and small business owners in the US and English-speaking Canada.
+                        1:1 AI consulting for owners and leadership teams of established businesses above 500k a year in
+                        the US and English-speaking Canada.
                     </p>
                     <a
                         href={`mailto:${EMAIL}`}

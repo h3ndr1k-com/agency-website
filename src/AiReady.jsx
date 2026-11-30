@@ -22,6 +22,8 @@ const STEPS = ['contact', 'fit', 'scored', 'company', 'results'];
 const fieldClass =
     'w-full bg-[#0A0A0A] border border-white/30 px-4 py-3 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-amber-500';
 const labelClass = 'block text-zinc-300 text-xs font-ui uppercase tracking-[0.18em] mb-2';
+/** Quiz question prompts: larger than field labels, accent orange. */
+const promptClass = 'block text-amber-500 text-base md:text-lg font-medium leading-snug mb-3';
 const optionClass =
     'flex items-start gap-3 border border-white/20 px-4 py-3 cursor-pointer hover:border-white/50 transition-colors';
 const optionActive = 'border-amber-500 bg-amber-500/5';
@@ -162,8 +164,9 @@ export default function AiReadyPage() {
         <PageShell path="/ai-ready" label="AI readiness" showCta={false} narrow>
             <Prose>
                 <p>
-                    A short questionnaire about how your business runs today. Same answers always produce the same
-                    scores. This is this questionnaire, not an industry index.
+                    A short questionnaire about how your business runs today, for owners and leadership teams of
+                    established firms. Same answers always produce the same scores. This is this questionnaire, not an
+                    industry index.
                 </p>
             </Prose>
 
@@ -209,8 +212,8 @@ export default function AiReadyPage() {
                             autoComplete="email"
                         />
                         <p className="mt-2 text-zinc-500 text-xs leading-relaxed">
-                            I use your answers to score this questionnaire and, if you want, to follow up about the free
-                            interview. I do not sell your details.
+                            I use your answers to score this questionnaire and, if you want, to follow up about a
+                            discovery call. I do not sell your details.
                         </p>
                     </div>
                 </section>
@@ -224,9 +227,7 @@ export default function AiReadyPage() {
                     </p>
                     {FIT_QUESTIONS.map((q) => (
                         <div key={q.id}>
-                            <p className={`${labelClass} normal-case tracking-normal text-sm text-zinc-200 mb-3`}>
-                                {q.prompt}
-                            </p>
+                            <p className={promptClass}>{q.prompt}</p>
                             <OptionList question={q} value={answers[q.id]} onChange={(v) => setField(q.id, v)} />
                         </div>
                     ))}
@@ -238,9 +239,7 @@ export default function AiReadyPage() {
                     <PageH2>How work runs today</PageH2>
                     {SCORED_QUESTIONS.map((q) => (
                         <div key={q.id}>
-                            <p className={`${labelClass} normal-case tracking-normal text-sm text-zinc-200 mb-3`}>
-                                {q.prompt}
-                            </p>
+                            <p className={promptClass}>{q.prompt}</p>
                             <OptionList question={q} value={answers[q.id]} onChange={(v) => setField(q.id, v)} />
                         </div>
                     ))}
@@ -310,7 +309,7 @@ export default function AiReadyPage() {
                         <div className="p-6 md:p-8 bg-[#111] border border-white/40 space-y-5">
                             <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
                                 Based on what you shared, a paid audit conversation is a reasonable next step. Start with
-                                the free interview.
+                                a discovery call.
                             </p>
                             <BookingCta className="whitespace-normal text-center max-w-xs" />
                         </div>

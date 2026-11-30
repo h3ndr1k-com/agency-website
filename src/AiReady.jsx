@@ -105,7 +105,6 @@ export default function AiReadyPage() {
     const [error, setError] = useState('');
     const [scores, setScores] = useState(null);
     const [fit, setFit] = useState(null);
-    const [submitting, setSubmitting] = useState(false);
 
     const stepIndex = STEPS.indexOf(step);
 
@@ -114,7 +113,7 @@ export default function AiReadyPage() {
         setError('');
     };
 
-    const goNext = async () => {
+    const goNext = () => {
         if (step === 'contact') {
             if (!contactComplete(answers)) {
                 setError('Add your first name, last name, and a valid email to continue.');
@@ -144,15 +143,13 @@ export default function AiReadyPage() {
                 setError('Add your company name to see results.');
                 return;
             }
-            setSubmitting(true);
+            // Scores are local. Show results immediately; optional webhook must not block the UI.
             const nextScores = scoreAnswers(answers);
             const nextFit = evaluateFit(answers);
             setScores(nextScores);
             setFit(nextFit);
-            const payload = buildResultPayload(answers, nextScores, nextFit);
-            await submitWebhook(payload);
-            setSubmitting(false);
             setStep('results');
+            void submitWebhook(buildResultPayload(answers, nextScores, nextFit));
         }
     };
 
@@ -352,10 +349,9 @@ export default function AiReadyPage() {
                     <button
                         type="button"
                         onClick={goNext}
-                        disabled={submitting}
-                        className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all disabled:opacity-60"
+                        className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
                     >
-                        {step === 'company' ? (submitting ? 'Scoring…' : 'See results') : 'Continue'}
+                        {step === 'company' ? 'See results' : 'Continue'}
                     </button>
                 </div>
             )}

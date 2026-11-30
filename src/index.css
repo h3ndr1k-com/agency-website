@@ -47,13 +47,6 @@
     padding-right: 1.5rem;
 }
 
-.hero-actions-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-}
-
 @media (min-width: 1024px) and (min-height: 720px) {
     .hero-actions {
         position: absolute;
@@ -68,8 +61,8 @@
         right: max(24px, calc((100% - 1400px) / 2 + 24px));
     }
 
-    .hero-actions-inner {
-        align-items: flex-end;
+    .hero-actions .dual-primary-ctas {
+        justify-content: flex-end;
     }
 }
 

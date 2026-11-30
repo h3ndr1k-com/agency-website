@@ -3,6 +3,8 @@ export const SITE = 'https://www.corefix.app';
 export const OG_IMAGE = `${SITE}/og-image.png`;
 export const CAL_URL = 'https://cal.com/corefix.ai/30min';
 export const CTA_LABEL = 'Book a discovery call';
+/** Secondary above-the-fold action: same button weight as CTA_LABEL. */
+export const QUIZ_CTA_LABEL = 'AI readiness quiz';
 export const EMAIL = 'hendrik@corefix.app';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/hendrikcorefix/';
 /** YouTube channel for the footer. Leave empty to hide the link. */
@@ -13,12 +15,14 @@ export const PUBLISH_DATE = '2026-11-29';
 
 export const PRIMARY_NAV = [
     ['Work with me', '/services'],
+    ['AI Readiness', '/ai-ready'],
     ['Guides', '/insights'],
     ['About', '/about'],
 ];
 
 export const FOOTER_NAV = [
     ['Work with me', '/services'],
+    ['AI Readiness', '/ai-ready'],
     ['Guides', '/insights'],
     ['About', '/about'],
 ];

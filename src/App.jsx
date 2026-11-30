@@ -11,6 +11,7 @@ import {
     GridOverlay,
     SectionLabel,
     BookingCta,
+    DualPrimaryCtas,
     CornerButton,
 } from './shared.jsx';
 import { OFFER_STEPS, INSIGHTS, HOME_FAQS, CAL_URL } from './seo.js';
@@ -58,15 +59,7 @@ const Hero = () => {
                 only when width and height are both comfortable (see .hero-actions).
                 No opacity animation: CTAs must stay visible without waiting on GSAP. */}
             <div className="hero-actions">
-                <div className="hero-actions-inner">
-                    <BookingCta className="text-[13px] px-9 py-5 shadow-lg" />
-                    <Link
-                        to="/ai-ready"
-                        className="text-zinc-100 text-sm hover:text-white transition-colors underline-offset-4 hover:underline px-1"
-                    >
-                        or take the quiz
-                    </Link>
-                </div>
+                <DualPrimaryCtas buttonClassName="text-[13px] px-9 py-5 shadow-lg justify-center" />
             </div>
 
             <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
@@ -532,16 +525,11 @@ const Contact = () => {
                             <span className="text-zinc-400">call</span>
                         </h2>
                         <p className="contact-el text-zinc-400 text-sm md:text-base max-w-md mb-8">
-                            Or take the quiz first if you want a scored look at how ready the business is for AI.
+                            Or take the AI readiness quiz first if you want a scored look at how ready the business is
+                            for AI.
                         </p>
-                        <div className="contact-el flex flex-col gap-3 max-w-xs">
-                            <BookingCta className="justify-center" />
-                            <Link
-                                to="/ai-ready"
-                                className="py-3.5 text-zinc-400 text-xs font-ui uppercase tracking-[0.2em] hover:text-amber-500 transition-colors pl-1"
-                            >
-                                or take the quiz
-                            </Link>
+                        <div className="contact-el">
+                            <DualPrimaryCtas buttonClassName="justify-center" />
                             <a
                                 href={CAL_URL}
                                 target="_blank"

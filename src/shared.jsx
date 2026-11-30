@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import {
     CAL_URL,
     CTA_LABEL,
+    QUIZ_CTA_LABEL,
     EMAIL,
     LINKEDIN_URL,
     PRIMARY_NAV,
@@ -106,6 +107,27 @@ export const BookingCta = ({ filled = true, className = '' }) => (
     <CornerButton href={CAL_URL} filled={filled} className={className}>
         {CTA_LABEL} <ArrowUpRight size={14} className="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform shrink-0" />
     </CornerButton>
+);
+
+/** Quiz CTA. Same visual weight as BookingCta; routes to /ai-ready. */
+export const QuizCta = ({ filled = true, className = '' }) => (
+    <CornerButton to="/ai-ready" filled={filled} className={className}>
+        {QUIZ_CTA_LABEL}{' '}
+        <ArrowUpRight size={14} className="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform shrink-0" />
+    </CornerButton>
+);
+
+/**
+ * Discovery call + AI readiness quiz as equal-weight buttons.
+ * Side by side from sm up; stacked on mobile. Replaces the old "or take the quiz" text link.
+ */
+export const DualPrimaryCtas = ({ className = '', buttonClassName = '' }) => (
+    <div
+        className={`dual-primary-ctas flex flex-col sm:flex-row flex-wrap gap-3 items-stretch sm:items-center ${className}`}
+    >
+        <BookingCta className={buttonClassName} />
+        <QuizCta className={buttonClassName} />
+    </div>
 );
 
 // ── Section label pill ──

@@ -46,10 +46,14 @@ async function submitWebhook(payload) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
         });
-        if (!res.ok) return { ok: false };
-        return await res.json();
+        if (!res.ok) return { ok: false, forwarded: false };
+        const data = await res.json();
+        return {
+            ok: Boolean(data && data.ok),
+            forwarded: Boolean(data && data.forwarded),
+        };
     } catch {
-        return { ok: false };
+        return { ok: false, forwarded: false };
     }
 }
 
@@ -58,6 +62,9 @@ export default function AiReadyPage() {
     const [answers, setAnswers] = useState(emptyAnswers);
     const [error, setError] = useState('');
     const [surveyEpoch, setSurveyEpoch] = useState(0);
+    const [submitting, setSubmitting] = useState(false);
+    /** 'success' when API ok + forwarded; 'error' otherwise. */
+    const [submitOutcome, setSubmitOutcome] = useState(null);
 
     const stepIndex = STEPS.indexOf(step);
 
@@ -91,7 +98,8 @@ export default function AiReadyPage() {
         setStep('company');
     };
 
-    const goNextFromCompany = () => {
+    const goNextFromCompany = async () => {
+        if (submitting) return;
         if (!validateEmail(answers.email)) {
             setError('Add a valid email so I can send your AI readiness report.');
             return;
@@ -102,23 +110,36 @@ export default function AiReadyPage() {
         }
         const nextScores = scoreAnswers(answers);
         const nextFit = evaluateFit(answers);
+        setError('');
+        setSubmitting(true);
+        const result = await submitWebhook(buildResultPayload(answers, nextScores, nextFit));
+        setSubmitting(false);
+        if (result.ok && result.forwarded === true) {
+            setSubmitOutcome('success');
+        } else {
+            setSubmitOutcome('error');
+        }
         setStep('done');
-        void submitWebhook(buildResultPayload(answers, nextScores, nextFit));
+    };
+
+    const trySubmitAgain = () => {
+        setSubmitOutcome(null);
+        setError('');
+        setStep('company');
     };
 
     const progressLabel = useMemo(() => {
-        if (step === 'done') return 'Submitted';
+        if (step === 'done') return submitOutcome === 'success' ? 'Submitted' : 'Submit';
         if (step === 'survey') return 'Questionnaire';
         return `Step ${stepIndex + 1} of ${STEPS.length - 1}`;
-    }, [step, stepIndex]);
+    }, [step, stepIndex, submitOutcome]);
 
     return (
         <PageShell path="/ai-ready" label="AI readiness" showCta={false} narrow>
             <Prose>
                 <p>
                     A short questionnaire about how your business runs today, for owners and leadership teams of
-                    established firms. Same answers always produce the same scores. This is this questionnaire, not an
-                    industry index.
+                    established firms. I email you a scored report. This is this questionnaire, not an industry index.
                 </p>
             </Prose>
 
@@ -217,6 +238,7 @@ export default function AiReadyPage() {
                                 placeholder={field.placeholder || ''}
                                 autoComplete={field.id === 'company' ? 'organization' : 'url'}
                                 required={Boolean(field.required)}
+                                disabled={submitting}
                             />
                         </div>
                     ))}
@@ -224,7 +246,8 @@ export default function AiReadyPage() {
                     <div className="flex flex-wrap gap-4 items-center">
                         <button
                             type="button"
-                            className="text-zinc-400 text-xs font-ui uppercase tracking-[0.18em] hover:text-white"
+                            className="text-zinc-400 text-xs font-ui uppercase tracking-[0.18em] hover:text-white disabled:opacity-40"
+                            disabled={submitting}
                             onClick={() => {
                                 setError('');
                                 setSurveyEpoch((n) => n + 1);
@@ -236,15 +259,17 @@ export default function AiReadyPage() {
                         <button
                             type="button"
                             onClick={goNextFromCompany}
-                            className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
+                            disabled={submitting}
+                            aria-busy={submitting}
+                            className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all disabled:opacity-60 disabled:hover:bg-white"
                         >
-                            Submit
+                            {submitting ? 'Submitting...' : 'Submit'}
                         </button>
                     </div>
                 </section>
             )}
 
-            {step === 'done' && (
+            {step === 'done' && submitOutcome === 'success' && (
                 <section className="mt-6 max-w-2xl space-y-6">
                     <div className="border border-white/25 bg-[#111] p-6 sm:p-8 space-y-5">
                         <PageH2>Thanks</PageH2>
@@ -252,6 +277,28 @@ export default function AiReadyPage() {
                             Thanks, your AI readiness report is on its way to your inbox.
                         </p>
                         <BookingCta className="whitespace-normal text-center max-w-xs" />
+                    </div>
+                </section>
+            )}
+
+            {step === 'done' && submitOutcome === 'error' && (
+                <section className="mt-6 max-w-2xl space-y-6">
+                    <div className="border border-white/25 bg-[#111] p-6 sm:p-8 space-y-5">
+                        <PageH2>Could not send</PageH2>
+                        <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
+                            Something went wrong sending your report. Please try again, or book a discovery call and we
+                            can go over it together.
+                        </p>
+                        <div className="flex flex-wrap gap-4 items-center">
+                            <button
+                                type="button"
+                                onClick={trySubmitAgain}
+                                className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
+                            >
+                                Try again
+                            </button>
+                            <BookingCta className="whitespace-normal text-center max-w-xs" />
+                        </div>
                     </div>
                 </section>
             )}

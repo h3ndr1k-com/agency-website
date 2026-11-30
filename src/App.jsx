@@ -76,9 +76,6 @@ const Hero = () => {
                         Canada.
                     </p>
                     <div className="hero-chrome flex md:justify-end gap-3 flex-wrap items-end">
-                        <CornerButton to="/services">
-                            How I work <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                        </CornerButton>
                         <div className="flex flex-col items-start md:items-end gap-2">
                             <BookingCta className="text-[11px] px-6 py-4 max-w-xs text-center" />
                             <Link

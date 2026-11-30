@@ -170,7 +170,7 @@ export const ROUTES = {
         path: '/ai-ready',
         title: 'How AI Ready Is Your Business? | CoreFix',
         description:
-            'A free AI readiness questionnaire for established businesses. See scores by area, then decide if a discovery call is the right next step.',
+            'AI readiness questionnaire for established firms. Get a scored report by email, then book a discovery call if you want to talk through next steps.',
         h1: 'How AI ready is your business?',
         ogType: 'website',
         ogImage: OG_IMAGE,

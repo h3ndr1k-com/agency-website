@@ -1,11 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'motion/react';
 import PageShell, { PageH2, Prose } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
 import { PollSurvey } from './components/ui/poll-survey.jsx';
 import {
-    AI_READY_AREAS,
     COMPANY_FIELDS,
     FIT_QUESTIONS,
     SCORED_QUESTIONS,
@@ -15,9 +12,10 @@ import {
     emptyAnswers,
     evaluateFit,
     scoreAnswers,
+    validateEmail,
 } from './aiReadyQuiz.js';
 
-const STEPS = ['contact', 'survey', 'company', 'results'];
+const STEPS = ['contact', 'survey', 'company', 'done'];
 
 const fieldClass =
     'w-full bg-[#0A0A0A] border border-white/30 px-4 py-3 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-amber-500';
@@ -48,50 +46,25 @@ async function submitWebhook(payload) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
         });
-        if (!res.ok) return { ok: false };
-        return await res.json();
+        if (!res.ok) return { ok: false, forwarded: false };
+        const data = await res.json();
+        return {
+            ok: Boolean(data && data.ok),
+            forwarded: Boolean(data && data.forwarded),
+        };
     } catch {
-        return { ok: false };
+        return { ok: false, forwarded: false };
     }
-}
-
-function AreaScoreBars({ scores }) {
-    const reduce = useReducedMotion() ?? false;
-    return (
-        <div className="space-y-3 border border-white/20 divide-y divide-white/15">
-            {AI_READY_AREAS.map((area, index) => {
-                const value = scores.areas[area.id] ?? 0;
-                return (
-                    <div key={area.id} className="relative overflow-hidden px-4 py-3">
-                        <motion.div
-                            className="absolute inset-y-0 left-0 bg-amber-500/15"
-                            initial={reduce ? false : { width: 0 }}
-                            animate={{ width: `${value}%` }}
-                            transition={{
-                                duration: reduce ? 0 : 0.55,
-                                delay: reduce ? 0 : index * 0.04,
-                                ease: [0.22, 1, 0.36, 1],
-                            }}
-                            aria-hidden="true"
-                        />
-                        <div className="relative flex items-center justify-between gap-4 text-sm">
-                            <span className="text-zinc-200">{area.label}</span>
-                            <span className="font-mono text-amber-500 tabular-nums">{value}</span>
-                        </div>
-                    </div>
-                );
-            })}
-        </div>
-    );
 }
 
 export default function AiReadyPage() {
     const [step, setStep] = useState('contact');
     const [answers, setAnswers] = useState(emptyAnswers);
     const [error, setError] = useState('');
-    const [scores, setScores] = useState(null);
-    const [fit, setFit] = useState(null);
     const [surveyEpoch, setSurveyEpoch] = useState(0);
+    const [submitting, setSubmitting] = useState(false);
+    /** 'success' when API ok + forwarded; 'error' otherwise. */
+    const [submitOutcome, setSubmitOutcome] = useState(null);
 
     const stepIndex = STEPS.indexOf(step);
 
@@ -125,32 +98,48 @@ export default function AiReadyPage() {
         setStep('company');
     };
 
-    const goNextFromCompany = () => {
+    const goNextFromCompany = async () => {
+        if (submitting) return;
+        if (!validateEmail(answers.email)) {
+            setError('Add a valid email so I can send your AI readiness report.');
+            return;
+        }
         if (!companyComplete(answers)) {
-            setError('Add your company name to see results.');
+            setError('Add your company name to submit.');
             return;
         }
         const nextScores = scoreAnswers(answers);
         const nextFit = evaluateFit(answers);
-        setScores(nextScores);
-        setFit(nextFit);
-        setStep('results');
-        void submitWebhook(buildResultPayload(answers, nextScores, nextFit));
+        setError('');
+        setSubmitting(true);
+        const result = await submitWebhook(buildResultPayload(answers, nextScores, nextFit));
+        setSubmitting(false);
+        if (result.ok && result.forwarded === true) {
+            setSubmitOutcome('success');
+        } else {
+            setSubmitOutcome('error');
+        }
+        setStep('done');
+    };
+
+    const trySubmitAgain = () => {
+        setSubmitOutcome(null);
+        setError('');
+        setStep('company');
     };
 
     const progressLabel = useMemo(() => {
-        if (step === 'results') return 'Results';
+        if (step === 'done') return submitOutcome === 'success' ? 'Submitted' : 'Submit';
         if (step === 'survey') return 'Questionnaire';
         return `Step ${stepIndex + 1} of ${STEPS.length - 1}`;
-    }, [step, stepIndex]);
+    }, [step, stepIndex, submitOutcome]);
 
     return (
         <PageShell path="/ai-ready" label="AI readiness" showCta={false} narrow>
             <Prose>
                 <p>
                     A short questionnaire about how your business runs today, for owners and leadership teams of
-                    established firms. Same answers always produce the same scores. This is this questionnaire, not an
-                    industry index.
+                    established firms. I email you a scored report. This is this questionnaire, not an industry index.
                 </p>
             </Prose>
 
@@ -169,6 +158,7 @@ export default function AiReadyPage() {
                             value={answers.firstName}
                             onChange={(e) => setField('firstName', e.target.value)}
                             autoComplete="given-name"
+                            required
                         />
                     </div>
                     <div>
@@ -181,6 +171,7 @@ export default function AiReadyPage() {
                             value={answers.lastName}
                             onChange={(e) => setField('lastName', e.target.value)}
                             autoComplete="family-name"
+                            required
                         />
                     </div>
                     <div>
@@ -194,10 +185,12 @@ export default function AiReadyPage() {
                             value={answers.email}
                             onChange={(e) => setField('email', e.target.value)}
                             autoComplete="email"
+                            required
+                            aria-required="true"
                         />
                         <p className="mt-2 text-zinc-500 text-xs leading-relaxed">
-                            I use your answers to score this questionnaire and, if you want, to follow up about a
-                            discovery call. I do not sell your details.
+                            I use your answers to score this questionnaire and email your report. I do not sell your
+                            details.
                         </p>
                     </div>
                     {error && <p className="text-amber-500 text-sm">{error}</p>}
@@ -218,8 +211,6 @@ export default function AiReadyPage() {
                         questions={SURVEY_QUESTIONS}
                         title="AI readiness questionnaire"
                         description="One question at a time. Fit questions first, then how work runs today."
-                        seed={29}
-                        showGroupResults={false}
                         initialAnswers={surveySeedAnswers}
                         onComplete={handleSurveyComplete}
                         onBackFromStart={(partial) => {
@@ -246,6 +237,8 @@ export default function AiReadyPage() {
                                 onChange={(e) => setField(field.id, e.target.value)}
                                 placeholder={field.placeholder || ''}
                                 autoComplete={field.id === 'company' ? 'organization' : 'url'}
+                                required={Boolean(field.required)}
+                                disabled={submitting}
                             />
                         </div>
                     ))}
@@ -253,7 +246,8 @@ export default function AiReadyPage() {
                     <div className="flex flex-wrap gap-4 items-center">
                         <button
                             type="button"
-                            className="text-zinc-400 text-xs font-ui uppercase tracking-[0.18em] hover:text-white"
+                            className="text-zinc-400 text-xs font-ui uppercase tracking-[0.18em] hover:text-white disabled:opacity-40"
+                            disabled={submitting}
                             onClick={() => {
                                 setError('');
                                 setSurveyEpoch((n) => n + 1);
@@ -265,62 +259,47 @@ export default function AiReadyPage() {
                         <button
                             type="button"
                             onClick={goNextFromCompany}
-                            className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
+                            disabled={submitting}
+                            aria-busy={submitting}
+                            className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all disabled:opacity-60 disabled:hover:bg-white"
                         >
-                            See results
+                            {submitting ? 'Submitting...' : 'Submit'}
                         </button>
                     </div>
                 </section>
             )}
 
-            {step === 'results' && scores && fit && (
-                <section className="mt-6 space-y-10 max-w-2xl">
-                    <div>
-                        <PageH2>Your results</PageH2>
-                        <p className="text-zinc-400 text-sm mb-6">
-                            Overall score for this questionnaire:{' '}
-                            <span className="text-white font-semibold">{scores.overall}</span> out of 100. Same answers
-                            always produce the same numbers. This is not an industry ranking.
+            {step === 'done' && submitOutcome === 'success' && (
+                <section className="mt-6 max-w-2xl space-y-6">
+                    <div className="border border-white/25 bg-[#111] p-6 sm:p-8 space-y-5">
+                        <PageH2>Thanks</PageH2>
+                        <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
+                            Thanks, your AI readiness report is on its way to your inbox.
                         </p>
-                        <AreaScoreBars scores={scores} />
+                        <BookingCta className="whitespace-normal text-center max-w-xs" />
                     </div>
+                </section>
+            )}
 
-                    {scores.highlights.length > 0 && (
-                        <div>
-                            <h3 className="text-white font-semibold text-base mb-3">From your answers</h3>
-                            <ul className="space-y-2 text-zinc-300 text-sm">
-                                {scores.highlights.map((line) => (
-                                    <li key={line} className="border-l-2 border-amber-500/70 pl-3">
-                                        {line}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-
-                    <p className="text-zinc-300 text-sm leading-relaxed">{scores.suggestion}</p>
-
-                    {fit.auditFit ? (
-                        <div className="p-6 md:p-8 bg-[#111] border border-white/40 space-y-5">
-                            <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
-                                Based on what you shared, a paid audit conversation is a reasonable next step. Start with
-                                a discovery call.
-                            </p>
+            {step === 'done' && submitOutcome === 'error' && (
+                <section className="mt-6 max-w-2xl space-y-6">
+                    <div className="border border-white/25 bg-[#111] p-6 sm:p-8 space-y-5">
+                        <PageH2>Could not send</PageH2>
+                        <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
+                            Something went wrong sending your report. Please try again, or book a discovery call and we
+                            can go over it together.
+                        </p>
+                        <div className="flex flex-wrap gap-4 items-center">
+                            <button
+                                type="button"
+                                onClick={trySubmitAgain}
+                                className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
+                            >
+                                Try again
+                            </button>
                             <BookingCta className="whitespace-normal text-center max-w-xs" />
                         </div>
-                    ) : (
-                        <div className="p-6 md:p-8 bg-[#111] border border-white/25 space-y-4">
-                            <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
-                                You still get every score above. The paid audit is built for companies above 500k a year,
-                                with a team, where you can decide on tools and spend. If that is not you yet, keep the
-                                scores and use them as a checklist. You can still{' '}
-                                <Link to="/services" className="text-amber-500 hover:text-white">
-                                    read how I work
-                                </Link>
-                                .
-                            </p>
-                        </div>
-                    )}
+                    </div>
                 </section>
             )}
         </PageShell>

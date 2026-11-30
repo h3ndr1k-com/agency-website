@@ -1,36 +1,27 @@
 import { Link } from 'react-router-dom';
 import SeoHead from './SeoHead.jsx';
-import { ServiceNavbar, Footer, SectionLabel } from './shared.jsx';
-
-// Nav links only (Terms/Privacy already sit in the shared footer bar)
-const FOOTER_LINKS = [
-    ['Home', '/'],
-    ['Contact', '/#contact'],
-];
+import { SiteNavbar, Footer, SectionLabel, BookingCta } from './shared.jsx';
+import { EMAIL } from './seo.js';
 
 function LegalShell({ path, title, children }) {
     return (
         <div className="w-full min-h-screen font-sans bg-[#0A0A0A] text-white selection:bg-amber-500 selection:text-black relative">
             <SeoHead path={path} />
-            <ServiceNavbar />
+            <SiteNavbar />
             <main className="pt-32 pb-24 px-6">
                 <div className="max-w-3xl mx-auto">
                     <div className="mb-6">
                         <SectionLabel>Legal · DRAFT</SectionLabel>
                     </div>
                     <p className="text-amber-500 text-xs font-ui uppercase tracking-[0.2em] mb-6">
-                        Draft for Hendrik review. Not final legal advice.
+                        Draft. Not lawyer-reviewed. Not final legal advice. This page is noindex until reviewed.
                     </p>
-                    <h1 className="text-4xl md:text-6xl font-bold text-white tracking-[-0.02em] mb-10">
-                        {title}
-                    </h1>
-                    <div className="prose-legal space-y-6 text-zinc-400 text-sm md:text-base leading-relaxed">
-                        {children}
-                    </div>
+                    <h1 className="text-4xl md:text-6xl font-bold text-white tracking-[-0.02em] mb-10">{title}</h1>
+                    <div className="prose-legal space-y-6 text-zinc-400 text-sm md:text-base leading-relaxed">{children}</div>
                     <p className="mt-16 text-zinc-500 text-sm">
                         Questions:{' '}
-                        <a href="mailto:hendrik@corefix.app" className="text-amber-500 hover:text-white">
-                            hendrik@corefix.app
+                        <a href={`mailto:${EMAIL}`} className="text-amber-500 hover:text-white">
+                            {EMAIL}
                         </a>
                         {' · '}
                         <Link to="/" className="text-amber-500 hover:text-white">
@@ -39,7 +30,7 @@ function LegalShell({ path, title, children }) {
                     </p>
                 </div>
             </main>
-            <Footer links={FOOTER_LINKS} />
+            <Footer />
         </div>
     );
 }
@@ -48,50 +39,22 @@ export function Privacy() {
     return (
         <LegalShell path="/privacy" title="Privacy Policy">
             <p>
-                <strong className="text-white">Last updated:</strong> October 2026 (DRAFT)
+                <strong className="text-white">Status:</strong> DRAFT. Not lawyer-reviewed. Do not treat this as an
+                approved policy.
             </p>
             <p>
-                Corefix ("we", "us") operates corefix.app. This draft explains what we
-                collect when you use the site, book a call, submit the contact form, or use the
-                voice demo.
+                CoreFix operates corefix.app. This draft sketch covers contact by email, calendar bookings via Cal.com,
+                and ordinary site requests. It is a placeholder until lawyer-reviewed text replaces it.
             </p>
-            <h2 className="text-white text-xl font-bold pt-4">What we collect</h2>
+            <h2 className="text-white text-xl font-bold pt-4">What may be collected</h2>
             <ul className="list-disc pl-5 space-y-2">
-                <li>
-                    Contact details you provide (name, email, company, message) via the contact form
-                    (processed by FormSubmit and emailed to hendrik@corefix.app).
-                </li>
-                <li>
-                    Booking details when you schedule via Cal.com (name, email, time, timezone, and
-                    any notes you share).
-                </li>
-                <li>
-                    Voice demo: microphone audio for the live session, and any name/email/timezone
-                    you give the agent so it can check availability and book on the calendar. Calls
-                    are processed by our voice provider (Vapi) and related AI/speech vendors needed
-                    to run the demo.
-                </li>
+                <li>Contact details you send by email to {EMAIL}</li>
+                <li>Booking details when you schedule via Cal.com</li>
+                <li>Ordinary server logs for the website host</li>
             </ul>
-            <h2 className="text-white text-xl font-bold pt-4">How we use it</h2>
-            <p>
-                To respond to inquiries, run demos, book intro calls, deliver services you request,
-                and improve the site. We do not sell your personal information.
-            </p>
-            <h2 className="text-white text-xl font-bold pt-4">Retention and security</h2>
-            <p>
-                We keep inquiry and booking records as long as needed for the relationship and
-                ordinary business records. Providers process data under their own terms. Use
-                industry-standard protections appropriate to a small consulting practice.
-            </p>
-            <h2 className="text-white text-xl font-bold pt-4">Your choices</h2>
-            <p>
-                Email hendrik@corefix.app to access, correct, or delete personal information we
-                hold about you, subject to legal retention needs.
-            </p>
             <h2 className="text-white text-xl font-bold pt-4">Contact</h2>
             <p>
-                Corefix · hendrik@corefix.app · Toronto, Canada (serves clients across North
-                America and Europe).
+                CoreFix · {EMAIL}. No street address or phone is published.
             </p>
         </LegalShell>
     );
@@ -101,36 +64,20 @@ export function Terms() {
     return (
         <LegalShell path="/terms" title="Terms of Use">
             <p>
-                <strong className="text-white">Last updated:</strong> October 2026 (DRAFT)
+                <strong className="text-white">Status:</strong> DRAFT. Not lawyer-reviewed. Do not treat this as approved
+                terms.
             </p>
             <p>
-                By using corefix.app, the voice demo, or booking a call with Corefix, you agree to
-                these draft terms.
+                By using corefix.app or booking an intro call with CoreFix, you agree that this page is only a draft
+                placeholder until lawyer-reviewed terms replace it.
             </p>
-            <h2 className="text-white text-xl font-bold pt-4">The site and demos</h2>
+            <h2 className="text-white text-xl font-bold pt-4">Site and bookings</h2>
             <p>
-                Content is for information. Demos (including the live voice agent) are
-                demonstrations of capability, not a guarantee of results for your business.
-            </p>
-            <h2 className="text-white text-xl font-bold pt-4">Bookings and paid work</h2>
-            <p>
-                Calendar bookings are introductory unless otherwise stated. Paid engagements
-                (including voice-agent pilots) are fixed-price and governed by a separate proposal
-                or agreement. Voice-agent usage limits and any overage rates are set out in that
-                agreement.
-            </p>
-            <h2 className="text-white text-xl font-bold pt-4">Acceptable use</h2>
-            <p>
-                Do not abuse the voice demo, scrape the site aggressively, or submit unlawful or
-                harmful content through forms or calls.
-            </p>
-            <h2 className="text-white text-xl font-bold pt-4">Liability</h2>
-            <p>
-                The site is provided as-is. To the fullest extent allowed by law, Corefix is not
-                liable for indirect or consequential damages arising from use of the site or demos.
+                Content is for information. Calendar bookings are introductory unless a separate written agreement says
+                otherwise. Paid work is scoped in writing.
             </p>
             <h2 className="text-white text-xl font-bold pt-4">Contact</h2>
-            <p>hendrik@corefix.app</p>
+            <p>{EMAIL}</p>
         </LegalShell>
     );
 }
@@ -139,31 +86,24 @@ export function NotFound() {
     return (
         <div className="w-full min-h-screen font-sans bg-[#0A0A0A] text-white flex flex-col">
             <SeoHead path="/404" />
-            <ServiceNavbar />
+            <SiteNavbar />
             <main className="flex-1 flex flex-col items-center justify-center px-6 pt-32 pb-24 text-center">
                 <p className="text-amber-500 text-xs font-ui uppercase tracking-[0.25em] mb-6">404</p>
                 <h1 className="text-4xl md:text-6xl font-bold mb-6">Page not found</h1>
                 <p className="text-zinc-400 mb-10 max-w-md">
-                    That URL is not part of Corefix. Head home or book a call.
+                    That URL is not part of CoreFix. Head home or book the free interview.
                 </p>
-                <div className="flex flex-wrap gap-4 justify-center">
+                <div className="flex flex-wrap gap-4 justify-center items-center">
                     <Link
                         to="/"
                         className="px-7 py-4 bg-white text-black font-bold text-[11px] font-ui uppercase tracking-[0.2em] hover:bg-amber-500"
                     >
                         Home
                     </Link>
-                    <a
-                        href="https://cal.com/corefix.ai/30min"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-7 py-4 border border-white/70 text-white font-bold text-[11px] font-ui uppercase tracking-[0.2em] hover:bg-white hover:text-black"
-                    >
-                        Book a call
-                    </a>
+                    <BookingCta filled={false} />
                 </div>
             </main>
-            <Footer links={FOOTER_LINKS} />
+            <Footer />
         </div>
     );
 }

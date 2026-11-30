@@ -1,31 +1,73 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+/** Local preview mirrors vercel.json 301s and forces /404.html + unknown paths to HTTP 404. */
+const PREVIEW_REDIRECTS = [
+    ['/services/voice-agent', '/services'],
+    ['/services/ai-strategy', '/services'],
+    ['/services/custom-agents', '/services'],
+    ['/ai-ops-setup', '/services'],
+    ['/spec-studio', '/'],
+    ['/book', '/'],
+]
+
 /**
- * MPA clean URLs for preview: /services/voice-agent -> /services/voice-agent/index.html when that
- * file exists. Unknown paths stay 404 (no SPA fallback to home).
+ * MPA clean URLs for preview: /services -> /services/index.html when that file exists.
+ * Unknown paths and /404.html return 404 with the prerendered 404 body (no SPA fallback).
  */
 function prerenderCleanUrlsPlugin() {
     return {
         name: 'corefix-prerender-clean-urls',
         configurePreviewServer(server) {
-            server.middlewares.use((req, _res, next) => {
-                if (!req.url || req.method !== 'GET') return next()
-                const raw = req.url.split('?')[0]
-                if (raw === '/' || raw.includes('.')) return next()
-                const clean = raw.replace(/\/$/, '')
-                const indexRel = join(clean.slice(1), 'index.html')
-                const indexAbs = join(server.config.root, 'dist', indexRel)
-                if (existsSync(indexAbs)) {
-                    req.url = `/${indexRel.replace(/\\/g, '/')}${req.url.includes('?') ? '?' + req.url.split('?')[1] : ''}`
+            server.middlewares.use((req, res, next) => {
+                if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) return next()
+                const [pathname, qs] = req.url.split('?')
+                const clean = pathname.replace(/\/$/, '') || '/'
+                const q = qs ? `?${qs}` : ''
+
+                for (const [from, to] of PREVIEW_REDIRECTS) {
+                    if (clean === from || pathname === `${from}/` || clean.startsWith(`${from}/`)) {
+                        res.statusCode = 301
+                        res.setHeader('Location', to)
+                        res.end()
+                        return
+                    }
+                }
+
+                if (clean === '/404' || pathname === '/404.html') {
+                    const body = readFileSync(join(server.config.root, 'dist', '404.html'))
+                    res.statusCode = 404
+                    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+                    res.end(body)
+                    return
+                }
+
+                if (rawIsFile(pathname)) return next()
+
+                if (clean !== '/') {
+                    const indexRel = join(clean.slice(1), 'index.html')
+                    const indexAbs = join(server.config.root, 'dist', indexRel)
+                    if (existsSync(indexAbs)) {
+                        req.url = `/${indexRel.replace(/\\/g, '/')}${q}`
+                        return next()
+                    }
+                    const body = readFileSync(join(server.config.root, 'dist', '404.html'))
+                    res.statusCode = 404
+                    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+                    res.end(body)
+                    return
                 }
                 next()
             })
         },
     }
+}
+
+function rawIsFile(pathname) {
+    return pathname.includes('.') && !pathname.endsWith('.html')
 }
 
 // Vite does not serve the Vercel functions in /api. This mounts them in `npm run dev` only.
@@ -82,11 +124,7 @@ export default defineConfig({
             output: {
                 manualChunks(id) {
                     if (!id.includes('node_modules')) return
-                    if (id.includes('three') || id.includes('@react-three')) return 'three'
                     if (id.includes('gsap')) return 'gsap'
-                    if (id.includes('framer-motion')) return 'framer'
-                    if (id.includes('@calcom')) return 'cal'
-                    if (id.includes('@vapi-ai')) return 'vapi'
                     if (id.includes('lucide-react')) return 'icons'
                     if (id.includes('react-dom') || id.includes('/react/') || id.includes('react-router')) return 'react-vendor'
                 },

@@ -143,7 +143,7 @@ export const ROUTES = {
         path: '/',
         title: 'AI Consulting for Established Firms | CoreFix',
         description:
-            '1:1 AI consulting for owners and leadership teams of established businesses above 500k a year. Book a discovery call, then an AI audit, setup and monthly maintenance if it is a fit.',
+            'AI consulting for established businesses above 500k a year in the US and English-speaking Canada. Start with a discovery call, then an AI audit if it fits.',
         h1: 'Get AI working in your business, without hiring a developer.',
         ogType: 'website',
         ogImage: OG_IMAGE,

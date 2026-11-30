@@ -1,5 +1,5 @@
 /**
- * PrequelUI Animate — MIT — https://prequeluianimate.terravidhal.me
+ * PrequelUI Animate - MIT - https://prequeluianimate.terravidhal.me
  * Adapted for CoreFix: sharp edges, amber accent, dark surfaces, multi/text support.
  */
 
@@ -10,9 +10,7 @@ import {
     Check,
     ChevronLeft,
     ChevronRight,
-    RotateCcw,
     Send,
-    Users,
 } from 'lucide-react';
 
 function cn(...inputs) {
@@ -33,39 +31,6 @@ function useHydratedReducedMotion() {
 
 const EASE = [0.22, 1, 0.36, 1];
 
-function hashString(value) {
-    let hash = 2166136261;
-    for (let index = 0; index < value.length; index += 1) {
-        hash ^= value.charCodeAt(index);
-        hash = Math.imul(hash, 16777619);
-    }
-    return Math.abs(hash);
-}
-
-function computeShares(question, seed, selectedId) {
-    if (!question.options?.length) return [];
-    const weights = question.options.map((option) => {
-        const base = 1 + (hashString(`${question.id}:${option.id}:${seed}`) % 60) / 10;
-        return base + (option.id === selectedId ? 1.5 : 0);
-    });
-    const total = weights.reduce((sum, weight) => sum + weight, 0);
-    const raw = weights.map((weight) => (total === 0 ? 0 : (weight / total) * 100));
-    const floors = raw.map((value) => Math.floor(value));
-    let remainder = 100 - floors.reduce((sum, value) => sum + value, 0);
-    const order = raw
-        .map((value, index) => ({ index, fraction: value - Math.floor(value) }))
-        .sort((left, right) => right.fraction - left.fraction);
-    const result = floors.slice();
-    let cursor = 0;
-    while (remainder > 0 && order.length > 0) {
-        const entry = order[cursor % order.length];
-        if (entry) result[entry.index] = (result[entry.index] ?? 0) + 1;
-        remainder -= 1;
-        cursor += 1;
-    }
-    return result;
-}
-
 function answerIsSet(question, answers) {
     if (!question) return false;
     const value = answers[question.id];
@@ -75,19 +40,16 @@ function answerIsSet(question, answers) {
 }
 
 /**
- * Multi-step survey with directional transitions, progress, keyboard radio cards,
- * and optional group-results bars. CoreFix brand: dark surface, amber accent, sharp edges.
+ * Multi-step survey with directional transitions, progress, and keyboard radio cards.
+ * CoreFix brand: dark surface, amber accent, sharp edges.
  */
 export function PollSurvey({
     questions,
     title = 'Product survey',
     description = 'Four quick questions to shape the next release.',
-    seed = 7,
-    showGroupResults = true,
     /** Seed answers when remounting (e.g. returning from a later step). */
     initialAnswers = {},
     onComplete,
-    onRestart,
     onBackFromStart,
     className,
     ...props
@@ -96,9 +58,9 @@ export function PollSurvey({
     const [step, setStep] = React.useState(0);
     const [direction, setDirection] = React.useState(1);
     const [answers, setAnswers] = React.useState(() => ({ ...initialAnswers }));
-    const [submitted, setSubmitted] = React.useState(false);
     const [announcement, setAnnouncement] = React.useState('');
     const optionRefs = React.useRef(new Map());
+    const focusPromptAfterStep = React.useRef(false);
 
     const question = questions[step];
     const selectedId = question && question.type !== 'multi' && question.type !== 'text'
@@ -106,27 +68,24 @@ export function PollSurvey({
         : undefined;
     const answeredCount = questions.filter((entry) => answerIsSet(entry, answers)).length;
     const progress =
-        questions.length === 0
-            ? 0
-            : submitted
-              ? 100
-              : Math.round((answeredCount / questions.length) * 100);
-
-    const participants = React.useMemo(
-        () => 180 + (hashString(`poll:${seed}`) % 420),
-        [seed],
-    );
-
-    const results = React.useMemo(
-        () =>
-            questions.map((entry) => ({
-                question: entry,
-                shares: computeShares(entry, seed, answers[entry.id]),
-            })),
-        [questions, seed, answers],
-    );
+        questions.length === 0 ? 0 : Math.round((answeredCount / questions.length) * 100);
 
     const canAdvance = answerIsSet(question, answers);
+
+    React.useEffect(() => {
+        if (!focusPromptAfterStep.current || !question) return;
+        focusPromptAfterStep.current = false;
+        const id = `survey-prompt-${question.id}`;
+        const focus = () => {
+            const el = document.getElementById(id);
+            if (el) el.focus({ preventScroll: false });
+        };
+        // Wait for AnimatePresence to mount the new prompt.
+        const raf = requestAnimationFrame(() => {
+            requestAnimationFrame(focus);
+        });
+        return () => cancelAnimationFrame(raf);
+    }, [step, question]);
 
     const handleOptionKeyDown = (event, currentId, options) => {
         if (
@@ -152,13 +111,10 @@ export function PollSurvey({
         if (!question || !canAdvance) return;
         if (step >= questions.length - 1) {
             onComplete?.(answers);
-            if (showGroupResults) {
-                setSubmitted(true);
-                setAnnouncement('Answers submitted. Results are ready.');
-            }
             return;
         }
         setDirection(1);
+        focusPromptAfterStep.current = true;
         setStep((current) => current + 1);
         setAnnouncement(`Question ${step + 2} of ${questions.length}.`);
     };
@@ -169,23 +125,24 @@ export function PollSurvey({
             return;
         }
         setDirection(-1);
+        focusPromptAfterStep.current = true;
         setStep((current) => current - 1);
         setAnnouncement(`Question ${step} of ${questions.length}.`);
     };
 
-    const restart = () => {
-        setSubmitted(false);
-        setStep(0);
-        setDirection(1);
-        setAnswers({});
-        setAnnouncement('Survey restarted.');
-        onRestart?.();
-    };
+    const optionClass = (selected) =>
+        cn(
+            'flex min-h-[44px] items-start gap-3 border px-3 py-3 text-left transition-colors',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500',
+            selected
+                ? 'border-amber-500/50 bg-amber-500/[0.06]'
+                : 'border-white/20 bg-[#0A0A0A] hover:border-white/40',
+        );
 
     return (
         <div
             data-slot="poll-survey"
-            data-stage={submitted ? 'results' : 'questions'}
+            data-stage="questions"
             className={cn(
                 'flex w-full max-w-2xl flex-col gap-4 border border-white/25 bg-[#111] p-4 text-white shadow-sm sm:p-6',
                 className,
@@ -211,9 +168,7 @@ export function PollSurvey({
                     <div className="flex flex-col gap-1.5">
                         <div className="flex items-center justify-between text-xs text-zinc-400">
                             <span className="font-medium text-white">
-                                {submitted
-                                    ? 'Results'
-                                    : `Question ${step + 1} of ${questions.length}`}
+                                {`Question ${step + 1} of ${questions.length}`}
                             </span>
                             <span className="tabular-nums">{progress}% complete</span>
                         </div>
@@ -239,95 +194,7 @@ export function PollSurvey({
                     </div>
 
                     <AnimatePresence mode="wait" initial={false}>
-                        {submitted && showGroupResults ? (
-                            <motion.div
-                                key="results"
-                                initial={reduce ? false : { opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                                transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
-                                className="flex flex-col gap-3"
-                            >
-                                <div className="flex flex-wrap items-start justify-between gap-2 border border-white/20 bg-[#0A0A0A] p-4">
-                                    <div className="flex flex-col gap-0.5">
-                                        <h4 className="flex items-center gap-2 text-base font-semibold text-white">
-                                            <BarChart3 className="size-4 text-amber-500" aria-hidden="true" />
-                                            Thanks for taking part
-                                        </h4>
-                                        <p className="text-xs text-zinc-400">
-                                            Here is how the group answered. Your own picks are marked.
-                                        </p>
-                                    </div>
-                                    <span className="inline-flex items-center gap-1.5 border border-white/20 bg-[#111] px-2.5 py-1 text-xs font-medium text-zinc-400">
-                                        <Users className="size-3.5" aria-hidden="true" />
-                                        {participants} responses
-                                    </span>
-                                </div>
-
-                                {results.map(({ question: entry, shares }) => (
-                                    <div
-                                        key={entry.id}
-                                        className="border border-white/20 bg-[#0A0A0A] p-4"
-                                    >
-                                        <p className="text-sm font-medium text-white">{entry.prompt}</p>
-                                        <div className="mt-3 flex flex-col gap-1.5">
-                                            {(entry.options || []).map((option, index) => {
-                                                const percent = shares[index] ?? 0;
-                                                const chosen = answers[entry.id] === option.id;
-                                                return (
-                                                    <div
-                                                        key={option.id}
-                                                        className={cn(
-                                                            'relative overflow-hidden border',
-                                                            chosen ? 'border-amber-500/50' : 'border-white/15',
-                                                        )}
-                                                    >
-                                                        <motion.div
-                                                            className={cn(
-                                                                'absolute inset-y-0 left-0',
-                                                                chosen ? 'bg-amber-500/25' : 'bg-white/10',
-                                                            )}
-                                                            initial={reduce ? false : { width: 0 }}
-                                                            animate={{ width: `${percent}%` }}
-                                                            transition={{
-                                                                duration: reduce ? 0 : 0.6,
-                                                                delay: reduce ? 0 : index * 0.05,
-                                                                ease: EASE,
-                                                            }}
-                                                            aria-hidden="true"
-                                                        />
-                                                        <div className="relative flex items-center justify-between gap-2 px-3 py-2">
-                                                            <span className="flex min-w-0 items-center gap-1.5">
-                                                                <span className="truncate text-xs font-medium text-zinc-200">
-                                                                    {option.label}
-                                                                </span>
-                                                                {chosen ? (
-                                                                    <span className="shrink-0 bg-amber-500/15 px-1.5 py-px text-[9px] font-semibold uppercase tracking-wide text-amber-500">
-                                                                        Your answer
-                                                                    </span>
-                                                                ) : null}
-                                                            </span>
-                                                            <span className="shrink-0 text-xs font-semibold tabular-nums text-white">
-                                                                {percent}%
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
-                                    </div>
-                                ))}
-
-                                <button
-                                    type="button"
-                                    onClick={restart}
-                                    className="inline-flex items-center gap-1.5 self-start border border-white/25 bg-[#0A0A0A] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-amber-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-                                >
-                                    <RotateCcw className="size-3.5" aria-hidden="true" />
-                                    Take the survey again
-                                </button>
-                            </motion.div>
-                        ) : question ? (
+                        {question ? (
                             <motion.div
                                 key={question.id}
                                 initial={reduce ? false : { opacity: 0, x: direction * 24 }}
@@ -346,7 +213,8 @@ export function PollSurvey({
                                     </p>
                                     <h4
                                         id={`survey-prompt-${question.id}`}
-                                        className="text-base font-semibold leading-6 text-amber-500 md:text-lg"
+                                        tabIndex={-1}
+                                        className="text-base font-semibold leading-6 text-amber-500 outline-none md:text-lg"
                                     >
                                         {question.prompt}
                                     </h4>
@@ -357,7 +225,7 @@ export function PollSurvey({
 
                                 {question.type === 'text' ? (
                                     <input
-                                        className="w-full border border-white/30 bg-[#0A0A0A] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-amber-500 focus:outline-none"
+                                        className="min-h-[44px] w-full border border-white/30 bg-[#0A0A0A] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-amber-500 focus:outline-none"
                                         value={answers[question.id] || ''}
                                         onChange={(e) =>
                                             setAnswers((current) => ({
@@ -399,13 +267,7 @@ export function PollSurvey({
                                                                 : `${option.label} selected.`,
                                                         );
                                                     }}
-                                                    className={cn(
-                                                        'flex items-start gap-3 border px-3 py-2.5 text-left transition-colors',
-                                                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500',
-                                                        selected
-                                                            ? 'border-amber-500/50 bg-amber-500/[0.06]'
-                                                            : 'border-white/20 bg-[#0A0A0A] hover:border-white/40',
-                                                    )}
+                                                    className={optionClass(selected)}
                                                 >
                                                     <span
                                                         className={cn(
@@ -462,13 +324,7 @@ export function PollSurvey({
                                                     onKeyDown={(event) =>
                                                         handleOptionKeyDown(event, option.id, question.options)
                                                     }
-                                                    className={cn(
-                                                        'flex items-start gap-3 border px-3 py-2.5 text-left transition-colors',
-                                                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500',
-                                                        selected
-                                                            ? 'border-amber-500/50 bg-amber-500/[0.06]'
-                                                            : 'border-white/20 bg-[#0A0A0A] hover:border-white/40',
-                                                    )}
+                                                    className={optionClass(selected)}
                                                 >
                                                     <span
                                                         className={cn(
@@ -529,7 +385,7 @@ export function PollSurvey({
                                         type="button"
                                         onClick={goBack}
                                         disabled={step === 0 && !onBackFromStart}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-zinc-400 transition-colors hover:text-white disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                                        className="inline-flex min-h-[44px] items-center gap-1 px-2.5 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-zinc-400 transition-colors hover:text-white disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                                     >
                                         <ChevronLeft className="size-3.5" aria-hidden="true" />
                                         Back
@@ -538,7 +394,7 @@ export function PollSurvey({
                                         type="button"
                                         onClick={goNext}
                                         disabled={!canAdvance}
-                                        className="inline-flex items-center gap-1.5 bg-white px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-black transition-colors hover:bg-amber-500 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                                        className="inline-flex min-h-[44px] items-center gap-1.5 bg-white px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-black transition-colors hover:bg-amber-500 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                                     >
                                         {step >= questions.length - 1 ? (
                                             <>

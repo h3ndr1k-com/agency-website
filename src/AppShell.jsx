@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import App from './App.jsx'
 import ServicesPage from './Services.jsx'
@@ -9,7 +9,12 @@ import {
     InsightCost,
 } from './Insights.jsx'
 import { Privacy, Terms, NotFound } from './Legal.jsx'
-import AiReadyPage from './AiReady.jsx'
+import { loadAiReady } from './loadAiReady.js'
+
+// Vite drops the unused branch: client keeps React.lazy; SSR eagerly resolves the page.
+const AiReadyPage = import.meta.env.SSR
+    ? (await loadAiReady()).default
+    : lazy(loadAiReady)
 
 function ScrollToHash() {
     const { pathname, hash } = useLocation()
@@ -30,18 +35,20 @@ export default function AppShell() {
     return (
         <>
             <ScrollToHash />
-            <Routes>
-                <Route path="/" element={<App />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/ai-ready" element={<AiReadyPage />} />
-                <Route path="/insights" element={<InsightsIndex />} />
-                <Route path="/insights/ai-privacy-and-your-data" element={<InsightPrivacy />} />
-                <Route path="/insights/ai-consultant-cost" element={<InsightCost />} />
-                <Route path="/privacy" element={<Privacy />} />
-                <Route path="/terms" element={<Terms />} />
-                <Route path="*" element={<NotFound />} />
-            </Routes>
+            <Suspense fallback={null}>
+                <Routes>
+                    <Route path="/" element={<App />} />
+                    <Route path="/services" element={<ServicesPage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="/ai-ready" element={<AiReadyPage />} />
+                    <Route path="/insights" element={<InsightsIndex />} />
+                    <Route path="/insights/ai-privacy-and-your-data" element={<InsightPrivacy />} />
+                    <Route path="/insights/ai-consultant-cost" element={<InsightCost />} />
+                    <Route path="/privacy" element={<Privacy />} />
+                    <Route path="/terms" element={<Terms />} />
+                    <Route path="*" element={<NotFound />} />
+                </Routes>
+            </Suspense>
         </>
     )
 }

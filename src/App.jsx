@@ -55,9 +55,8 @@ const Hero = () => {
 
             <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
                 <h1 className="font-display leading-[0.9] tracking-[0.01em] uppercase text-white">
-                    <span className="block text-[11vw] md:text-[7vw] lg:text-[5.5vw]">Get AI working</span>
-                    <span className="block text-[11vw] md:text-[7vw] lg:text-[5.5vw] text-zinc-300">
-                        in your business,
+                    <span className="block text-[11vw] md:text-[7vw] lg:text-[5.5vw]">
+                        Get AI working in your business,
                     </span>
                     <span className="block text-[11vw] md:text-[7vw] lg:text-[5.5vw] text-zinc-300">
                         without hiring a developer.
@@ -66,17 +65,17 @@ const Hero = () => {
             </div>
 
             <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
-                <div className="grid md:grid-cols-2 gap-8 mt-10 md:mt-14 items-end">
+                <div className="grid md:grid-cols-2 gap-6 mt-8 md:mt-10 items-end">
                     <p className="max-w-xl text-zinc-200 text-sm md:text-base leading-relaxed pl-2">
                         I work 1:1, remotely, with owners and leadership teams of established businesses above 500k a
                         year in the US and English-speaking Canada.
                     </p>
-                    <div className="hero-chrome flex md:justify-end gap-3 flex-wrap items-end">
+                    <div className="hero-chrome flex md:justify-end">
                         <div className="flex flex-col items-start md:items-end gap-2">
                             <BookingCta className="text-[13px] px-9 py-5" />
                             <Link
                                 to="/ai-ready"
-                                className="text-zinc-400 text-sm hover:text-white transition-colors underline-offset-4 hover:underline"
+                                className="text-zinc-300 text-sm hover:text-white transition-colors underline-offset-4 hover:underline"
                             >
                                 or take the quiz
                             </Link>

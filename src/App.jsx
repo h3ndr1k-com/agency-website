@@ -53,13 +53,14 @@ const Hero = () => {
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0A0A0A]/30 to-[#0A0A0A] z-10 pointer-events-none" />
             <GridOverlay />
 
-            {/* Primary actions above the fold (mirrors pre-PR22 right-chrome placement). */}
-            <div className="relative z-40 w-full max-w-[1400px] mx-auto px-6 mb-6 md:mb-0 md:absolute md:w-auto md:max-w-none md:mx-0 md:px-0 md:top-40 md:right-[max(24px,calc((100%-1400px)/2+24px))]">
-                <div className="hero-chrome flex flex-col items-start md:items-end gap-2">
-                    <BookingCta className="text-[13px] px-9 py-5" />
+            {/* Primary actions above the fold (mirrors pre-PR22 right-chrome placement).
+                No opacity animation: CTAs must stay visible without waiting on GSAP. */}
+            <div className="relative z-40 w-full max-w-[1400px] mx-auto px-6 mb-6 md:mb-0 md:absolute md:w-auto md:max-w-none md:mx-0 md:px-0 md:top-36 md:right-[max(24px,calc((100%-1400px)/2+24px))]">
+                <div className="flex flex-col items-start md:items-end gap-2">
+                    <BookingCta className="text-[13px] px-9 py-5 shadow-lg" />
                     <Link
                         to="/ai-ready"
-                        className="text-zinc-200 text-sm hover:text-white transition-colors underline-offset-4 hover:underline px-1"
+                        className="text-zinc-100 text-sm hover:text-white transition-colors underline-offset-4 hover:underline px-1"
                     >
                         or take the quiz
                     </Link>

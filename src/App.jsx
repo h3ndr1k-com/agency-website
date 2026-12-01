@@ -16,6 +16,7 @@ import {
     CornerButton,
 } from './shared.jsx';
 import { OFFER_STEPS, INSIGHTS, HOME_FAQS, CAL_URL } from './seo.js';
+import VoiceBookingConsole from './VoiceBookingConsole.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -568,14 +569,8 @@ const Contact = () => {
                             </a>
                         </div>
                     </div>
-                    <div className="contact-el p-8 md:p-12 border border-white/25 bg-[#111]/90 backdrop-blur-sm">
-                        <p className="text-zinc-200 text-base md:text-lg leading-relaxed mb-8">
-                            I start with a conversation, not a software pitch. If it is a fit, the next step is an AI
-                            audit, then optional setup and monthly maintenance.
-                        </p>
-                        <CornerButton to="/services" filled={false}>
-                            How I work <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                        </CornerButton>
+                    <div className="contact-el w-full">
+                        <VoiceBookingConsole />
                     </div>
                 </div>
             </div>

@@ -2,25 +2,14 @@ import { Link } from 'react-router-dom';
 import PageShell, { Prose, PageH2, FaqList } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
 import { OFFER_STEPS, SERVICES_FAQS } from './seo.js';
+import VoiceBookingConsole from './VoiceBookingConsole.jsx';
 
 export default function ServicesPage() {
     return (
-        <PageShell path="/services" label="Work with me" showCta={false}>
-            <Prose>
-                <p>
-                    Here is how the work runs. I start with a discovery call, not a software pitch. If we both want to
-                    continue, I write the AI audit, then we decide whether to set something up and whether to stay on
-                    with monthly maintenance. I work with owners and leadership teams of established businesses above
-                    500k a year in annual revenue, with a team, in the US and English-speaking Canada. That can include
-                    lead follow-up tools when speed matters, among other systems a firm might need. I do not promise a
-                    one-minute response as my own SLA.
-                </p>
-                <p>
-                    Prices are not published on this site right now. Scope and fee are confirmed before any paid work.
-                </p>
-            </Prose>
+        <PageShell path="/services" label="Work with me" showCta={false} heroBackground="mountain">
+            <VoiceBookingConsole className="mb-14 md:mb-16" />
 
-            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {OFFER_STEPS.map((step) => (
                     <div
                         key={step.num}

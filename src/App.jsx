@@ -540,8 +540,8 @@ const Contact = () => {
                         decoding="async"
                     />
                 </picture>
-                <div className="absolute inset-0 bg-[#0A0A0A]/75" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-[#0A0A0A]/60" />
+                <div className="absolute inset-0 bg-[#0A0A0A]/62" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/95 via-[#0A0A0A]/35 to-[#0A0A0A]/50" />
             </div>
             <div className="max-w-[1400px] mx-auto px-6 relative z-10">
                 <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start">

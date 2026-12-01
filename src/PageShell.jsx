@@ -7,8 +7,7 @@ import { ROUTES } from './seo.js';
  * Interior page chrome matching the live dark / grid / amber system.
  * Keeps type, color, and layout language; copy comes from each page.
  */
-const MOUNTAIN_PATH_BG =
-    'https://images.unsplash.com/photo-1464822759023-fe6239da079c?w=1600&q=65&auto=format&fit=crop';
+const MOUNTAIN_PATH_BG = '/img/mountain-path-1920.jpg';
 
 export default function PageShell({
     path,
@@ -27,12 +26,15 @@ export default function PageShell({
                 <section className="relative pt-36 md:pt-44 pb-10 md:pb-14 overflow-hidden border-b border-white/15">
                     {heroBackground === 'mountain' ? (
                         <div className="absolute inset-0 z-0" aria-hidden>
-                            <div
-                                className="absolute inset-0 bg-cover bg-center grayscale contrast-[1.08]"
-                                style={{ backgroundImage: `url(${MOUNTAIN_PATH_BG})` }}
+                            <img
+                                src={MOUNTAIN_PATH_BG}
+                                alt=""
+                                className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-[1.12] brightness-90"
+                                loading="eager"
+                                decoding="async"
                             />
-                            <div className="absolute inset-0 bg-[#0A0A0A]/72" />
-                            <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/55 via-[#0A0A0A]/70 to-[#0A0A0A]" />
+                            <div className="absolute inset-0 bg-[#0A0A0A]/48" />
+                            <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/35 via-[#0A0A0A]/55 to-[#0A0A0A]/92" />
                         </div>
                     ) : (
                         <BrightGrid />

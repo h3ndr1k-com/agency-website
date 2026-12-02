@@ -170,10 +170,10 @@ export const ROUTES = {
     },
     '/ai-ready': {
         path: '/ai-ready',
-        title: 'How AI Ready Is Your Business? | CoreFix',
+        title: 'Manufacturer AI Readiness Scorecard | CoreFix',
         description:
-            'AI readiness questionnaire for established firms. You get a scored report by email. Book your free AI readiness review to talk through next steps.',
-        h1: 'How AI ready is your business?',
+            'Manufacturer AI Readiness Scorecard for established shops. Email report on quoting, rework, and busywork. Book your free AI readiness review.',
+        h1: 'Manufacturer AI Readiness Scorecard',
         ogType: 'website',
         ogImage: OG_IMAGE,
     },

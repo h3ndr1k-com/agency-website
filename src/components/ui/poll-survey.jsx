@@ -33,6 +33,7 @@ const EASE = [0.22, 1, 0.36, 1];
 
 function answerIsSet(question, answers) {
     if (!question) return false;
+    if (question.optional) return true;
     const value = answers[question.id];
     if (question.type === 'multi') return Array.isArray(value) && value.length > 0;
     if (question.type === 'text') return typeof value === 'string' && value.trim().length > 0;

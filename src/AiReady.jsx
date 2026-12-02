@@ -30,6 +30,7 @@ function toSurveyQuestions(list) {
         type: q.type || 'single',
         placeholder: q.placeholder,
         description: q.description,
+        optional: Boolean(q.optional),
         options: (q.options || []).map((opt) => ({
             id: opt.value,
             label: opt.label,
@@ -139,9 +140,9 @@ export default function AiReadyPage() {
         <PageShell path="/ai-ready" label="AI readiness" showCta={false} narrow>
             <Prose>
                 <p>
-                    A short questionnaire about how your business runs today, for owners and leadership teams of
-                    established firms. You will get a scored report by email. This is this questionnaire, not an
-                    industry index.
+                    A short scorecard about how quoting, orders, and the floor run today, for owners and leadership
+                    teams of established manufacturers. You will be emailed a scored report. This is this scorecard, not
+                    an industry index.
                 </p>
             </Prose>
 
@@ -191,8 +192,8 @@ export default function AiReadyPage() {
                             aria-required="true"
                         />
                         <p className="mt-2 text-zinc-500 text-xs leading-relaxed">
-                            We use your answers to score this questionnaire and email your report. We do not sell your
-                            details.
+                            Your answers are used to score this scorecard and email your report. Your details are not
+                            sold.
                         </p>
                     </div>
                     {error && <p className="text-amber-500 text-sm">{error}</p>}
@@ -211,8 +212,8 @@ export default function AiReadyPage() {
                     <PollSurvey
                         key={surveyEpoch}
                         questions={SURVEY_QUESTIONS}
-                        title="AI readiness questionnaire"
-                        description="One question at a time. Fit questions first, then how work runs today."
+                        title="Manufacturer AI readiness scorecard"
+                        description="One question at a time. Fit questions first, then how the shop runs today."
                         initialAnswers={surveySeedAnswers}
                         onComplete={handleSurveyComplete}
                         onBackFromStart={(partial) => {

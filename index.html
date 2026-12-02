@@ -57,20 +57,11 @@
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 
-  <!-- Static grain. A live SVG feTurbulence filter repaints the viewport on scroll. -->
-  <style>
-    .site-grain {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      opacity: 0.03;
-      background-image: url('/grain.webp');
-      background-repeat: repeat;
-      background-size: 128px 128px;
-    }
-  </style>
-  <div class="site-grain" aria-hidden="true"></div>
+  <!-- Static noise tile (no SVG filter — avoids full-viewport filter paint on scroll) -->
+  <div
+    class="pointer-events-none fixed inset-0 z-50 opacity-[0.035]"
+    style="background-image: url('/img/noise-tile.png'); background-repeat: repeat; background-size: 128px 128px;"
+    aria-hidden="true"></div>
 </body>
 
 </html>

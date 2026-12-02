@@ -377,7 +377,7 @@ export function PollSurvey({
                                         type="button"
                                         onClick={goNext}
                                         disabled={!canAdvance}
-                                        className="inline-flex min-h-[44px] items-center gap-1.5 bg-white px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-black transition-colors hover:bg-amber-500 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                                        className="inline-flex min-h-[44px] items-center gap-1.5 bg-amber-500 px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-black transition-colors hover:bg-zinc-300 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                                     >
                                         {step >= questions.length - 1 ? (
                                             <>

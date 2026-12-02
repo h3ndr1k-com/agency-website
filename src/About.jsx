@@ -8,13 +8,13 @@ export default function AboutPage() {
         <PageShell path="/about" label="About" showCta={false}>
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
                 <div>
-                    <div className="relative aspect-[3/4] max-w-md overflow-hidden border border-white/20">
+                    <div className="group relative aspect-[3/4] max-w-md overflow-hidden border border-white/20">
                         <img
                             src="/Hendrik.jpg"
                             alt="Hendrik Kaiser, AI Growth Architect at CoreFix"
                             width={800}
                             height={1067}
-                            className="absolute inset-0 w-full h-full object-cover object-top grayscale"
+                            className="absolute inset-0 w-full h-full object-cover object-top grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-[filter,transform] duration-700 ease-out"
                             loading="eager"
                             decoding="async"
                         />

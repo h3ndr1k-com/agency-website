@@ -6,8 +6,8 @@ import VoiceBookingConsole from './VoiceBookingConsole.jsx';
 
 export default function ServicesPage() {
     return (
-        <PageShell path="/services" label="Work with me" showCta={false} heroBackground="mountain">
-            <VoiceBookingConsole className="mb-14 md:mb-16" />
+        <PageShell path="/services" label="Work with me" showCta={false}>
+            <VoiceBookingConsole className="mt-12 md:mt-20 mb-14 md:mb-16" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {OFFER_STEPS.map((step) => (

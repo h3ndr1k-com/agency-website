@@ -65,15 +65,15 @@ const Hero = () => {
             </div>
 
             <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
+                <p className="mb-4 md:mb-6 pl-1 text-amber-500 text-xs md:text-sm font-semibold tracking-[0.3em] uppercase">
+                    AI Growth Architect
+                </p>
                 <h1 className="font-display leading-[0.9] tracking-[0.01em] uppercase text-white">
                     <span className="block text-[12vw] md:text-[8vw] lg:text-[6.5vw]">
-                        Get AI working
+                        Is your business
                     </span>
                     <span className="block text-[12vw] md:text-[8vw] lg:text-[6.5vw] text-zinc-300">
-                        in your business,
-                    </span>
-                    <span className="block text-[12vw] md:text-[8vw] lg:text-[6.5vw] text-zinc-300">
-                        without hiring a developer.
+                        AI-ready?
                     </span>
                 </h1>
             </div>

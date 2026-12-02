@@ -23,17 +23,22 @@ export default function AboutPage() {
                 <Prose>
                     <p>I am Hendrik Kaiser, an AI Growth Architect. I work under the name CoreFix.</p>
                     <p>
+                        Most established businesses already pay for AI tools. Few have a plan for them. I close that
+                        gap: I look at how your business actually runs, find where AI saves time, cuts costs or opens
+                        room to grow, and design the system to get you there.
+                    </p>
+                    <p>
+                        Strategy first, tools second. We start with a discovery call, then an AI readiness audit: a
+                        clear picture of where you stand and what to do next. If we both want to continue, I set it up
+                        and keep it running with monthly maintenance. Prices are not published on this site yet.
+                    </p>
+                    <p>
                         I work 1:1, remotely, with owners and leadership teams of established businesses above 500k a
-                        year in the US and English-speaking Canada. The goal is to get AI working in the business,
-                        without hiring a developer.
+                        year in the US and English-speaking Canada.
                     </p>
                     <p>
-                        The path is a discovery call, then an AI audit, then setup and monthly maintenance if we both
-                        want that. Prices are not published on this site yet.
-                    </p>
-                    <p>
-                        I will tell you when I am not the right fit. I will not invent results, case-study numbers, or a
-                        team I do not have.
+                        I will tell you when AI is not the answer, or when I am not the right fit. I will not invent
+                        results, case-study numbers, or a team I do not have.
                     </p>
                 </Prose>
             </div>

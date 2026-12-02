@@ -143,10 +143,10 @@ export const SERVICES_FAQS = [
 export const ROUTES = {
     '/': {
         path: '/',
-        title: 'AI Consulting for Established Firms | CoreFix',
+        title: 'AI Growth Architect for Established Businesses | CoreFix',
         description:
             'AI consulting for established businesses above 500k a year in the US and English-speaking Canada. Start with a discovery call, then an AI audit if it fits.',
-        h1: 'Get AI working in your business, without hiring a developer.',
+        h1: 'Is your business AI-ready?',
         ogType: 'website',
         ogImage: OG_IMAGE,
     },

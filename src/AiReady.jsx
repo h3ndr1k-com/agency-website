@@ -200,7 +200,7 @@ export default function AiReadyPage() {
                     <button
                         type="button"
                         onClick={goNextFromContact}
-                        className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-amber-500 text-black hover:bg-amber-400 transition-all"
+                        className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-amber-500 text-black hover:bg-zinc-300 transition-all"
                     >
                         Start questionnaire
                     </button>
@@ -264,7 +264,7 @@ export default function AiReadyPage() {
                             onClick={goNextFromCompany}
                             disabled={submitting}
                             aria-busy={submitting}
-                            className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all disabled:opacity-60 disabled:hover:bg-white"
+                            className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-amber-500 text-black hover:bg-zinc-300 transition-all disabled:opacity-60 disabled:hover:bg-amber-500"
                         >
                             {submitting ? 'Submitting...' : 'Submit'}
                         </button>
@@ -299,7 +299,7 @@ export default function AiReadyPage() {
                             <button
                                 type="button"
                                 onClick={trySubmitAgain}
-                                className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
+                                className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-amber-500 text-black hover:bg-zinc-300 transition-all"
                             >
                                 Try again
                             </button>

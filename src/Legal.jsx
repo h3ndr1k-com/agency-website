@@ -96,7 +96,7 @@ export function NotFound() {
                 <div className="flex flex-wrap gap-4 justify-center items-center">
                     <Link
                         to="/"
-                        className="px-7 py-4 bg-white text-black font-bold text-[11px] font-ui uppercase tracking-[0.2em] hover:bg-amber-500"
+                        className="px-7 py-4 bg-amber-500 text-black font-bold text-[11px] font-ui uppercase tracking-[0.2em] hover:bg-zinc-300"
                     >
                         Home
                     </Link>

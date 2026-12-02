@@ -12,6 +12,7 @@ import {
     ChevronRight,
     Send,
 } from 'lucide-react';
+import { canAdvanceQuestion, surveyProgress } from '../../pollSurveyAnswers.js';
 
 function cn(...inputs) {
     return inputs.filter(Boolean).join(' ');
@@ -30,15 +31,6 @@ function useHydratedReducedMotion() {
 }
 
 const EASE = [0.22, 1, 0.36, 1];
-
-function answerIsSet(question, answers) {
-    if (!question) return false;
-    if (question.optional) return true;
-    const value = answers[question.id];
-    if (question.type === 'multi') return Array.isArray(value) && value.length > 0;
-    if (question.type === 'text') return typeof value === 'string' && value.trim().length > 0;
-    return typeof value === 'string' && value.length > 0;
-}
 
 /**
  * Multi-step survey with directional transitions, progress, and keyboard radio cards.
@@ -67,11 +59,8 @@ export function PollSurvey({
     const selectedId = question && question.type !== 'multi' && question.type !== 'text'
         ? answers[question.id]
         : undefined;
-    const answeredCount = questions.filter((entry) => answerIsSet(entry, answers)).length;
-    const progress =
-        questions.length === 0 ? 0 : Math.round((answeredCount / questions.length) * 100);
-
-    const canAdvance = answerIsSet(question, answers);
+    const progress = surveyProgress(questions, answers);
+    const canAdvance = canAdvanceQuestion(question, answers);
 
     // Focus the new prompt when AnimatePresence mounts it (rAF is too early under motion).
     const setPromptRef = React.useCallback((node) => {

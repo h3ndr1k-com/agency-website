@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+    FIT_QUESTIONS,
     SCORED_QUESTIONS,
     emptyAnswers,
     evaluateFit,
     scoreAnswers,
     buildResultPayload,
 } from '../../src/aiReadyQuiz.js';
+import {
+    canAdvanceQuestion,
+    isAnswered,
+    surveyProgress,
+} from '../../src/pollSurveyAnswers.js';
 
 function filledAnswers(overrides = {}) {
     return {
@@ -90,11 +96,29 @@ test('highlights mention re-typing when rekey_hours is 21_plus', () => {
 });
 
 test('multi-select averages option points', () => {
-    const one = scoreAnswers(filledAnswers({ pain_tasks: ['quoting'] }));
-    const two = scoreAnswers(filledAnswers({ pain_tasks: ['quoting', 'rekey'] }));
-    // quoting 35, rekey 25 -> average 30
-    assert.equal(one.areas.time !== two.areas.time || one.overall !== two.overall, true);
-    assert.ok(two.areas.time <= one.areas.time);
+    // quoting 35 + rekey 25 -> multi average 30
+    assert.equal(Math.round((35 + 25) / 2), 30);
+    const one = scoreAnswers(filledAnswers({ pain_tasks: ['quoting'], rekey_hours: 'under_5' }));
+    const two = scoreAnswers(filledAnswers({ pain_tasks: ['quoting', 'rekey'], rekey_hours: 'under_5' }));
+    // time area averages rekey_hours (under_5 = 85) with pain_tasks
+    assert.equal(one.areas.time, Math.round((85 + 35) / 2)); // 60
+    assert.equal(two.areas.time, Math.round((85 + 30) / 2)); // 58
+});
+
+test('survey progress is 0 before any answer; optional time_back can be skipped', () => {
+    const questions = [...FIT_QUESTIONS, ...SCORED_QUESTIONS].map((q) => ({
+        id: q.id,
+        type: q.type || 'single',
+        optional: Boolean(q.optional),
+    }));
+    const blank = emptyAnswers();
+    assert.equal(surveyProgress(questions, blank), 0);
+
+    const timeBack = FIT_QUESTIONS.find((q) => q.id === 'time_back');
+    assert.ok(timeBack?.optional);
+    assert.equal(isAnswered(timeBack, blank), false);
+    assert.equal(canAdvanceQuestion(timeBack, blank), true);
+    assert.equal(isAnswered(timeBack, { ...blank, time_back: 'faster quotes' }), true);
 });
 
 test('payload keeps shape and maps industry label; source is manufacturing', () => {

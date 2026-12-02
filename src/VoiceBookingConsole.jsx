@@ -180,7 +180,7 @@ export default function VoiceBookingConsole({ className = '' }) {
 
                 {/* Speech bubble is always visible — no collapsed/hidden idle state. */}
                 <div className="mx-auto w-full min-w-0 max-w-[420px]">
-                    <SiriWave variant="wave" size={420} renderScale={1.5} aria-hidden="true" />
+                    <SiriWave variant="wave" size={420} renderScale={0.85} aria-hidden="true" />
                 </div>
 
                 <div className="relative mx-auto mt-1 w-full min-w-0 max-w-md text-left">

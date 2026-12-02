@@ -78,14 +78,6 @@ const Hero = () => {
                 </h1>
             </div>
 
-            <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
-                <div className="mt-8 md:mt-10 max-w-xl">
-                    <p className="text-zinc-200 text-sm md:text-base leading-relaxed pl-2">
-                        I work 1:1, remotely, with owners and leadership teams of established businesses above 500k a
-                        year in the US and English-speaking Canada.
-                    </p>
-                </div>
-            </div>
         </section>
     );
 };
@@ -339,7 +331,7 @@ const WhoIAm = () => {
                                     height={1067}
                                     loading="lazy"
                                     decoding="async"
-                                    className="absolute inset-0 w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                                    className="absolute inset-0 w-full h-full object-cover object-top grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-[filter,transform] duration-700 ease-out"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent" />
                                 <div className="absolute bottom-6 left-6 right-6">

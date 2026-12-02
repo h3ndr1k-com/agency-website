@@ -241,6 +241,14 @@ export default function KineticGrid({ className = '' }) {
             const t = targetMouseRef.current;
             m.x = lerpN(m.x, t.x, LERP_SPEED);
             m.y = lerpN(m.y, t.y, LERP_SPEED);
+            const mouseActive = t.x > -9000;
+            const hasRipples = ripplesRef.current.length > 0;
+            // Idle visible sections: one static paint, no perpetual RAF (scroll jank).
+            if (!mouseActive && !hasRipples) {
+                draw(now, false);
+                rafRef.current = 0;
+                return;
+            }
             draw(now, true);
             rafRef.current = requestAnimationFrame(animate);
         };
@@ -288,6 +296,7 @@ export default function KineticGrid({ className = '' }) {
                 return;
             }
             targetMouseRef.current = { x, y };
+            startLoop();
         };
 
         const onClick = (e) => {
@@ -303,6 +312,7 @@ export default function KineticGrid({ className = '' }) {
                 opacity: 1,
                 born: performance.now(),
             });
+            startLoop();
         };
 
         const onMotionChange = (e) => {
@@ -326,8 +336,9 @@ export default function KineticGrid({ className = '' }) {
             ([entry]) => {
                 visibleRef.current = entry.isIntersecting;
                 if (entry.isIntersecting) {
-                    if (reduceRef.current) draw(performance.now(), false);
-                    else startLoop();
+                    // Paint once when entering view; RAF only starts on pointer activity.
+                    draw(performance.now(), false);
+                    if (!reduceRef.current) startLoop();
                 } else {
                     stopLoop();
                 }

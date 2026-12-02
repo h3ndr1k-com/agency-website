@@ -1,10 +1,9 @@
 import {
     ClaudeAI,
     Cursor,
-    Github,
     GoogleGemini,
     Grok,
-    Notion,
+    Grokbot,
     OpenAI,
     PerplexityAI,
 } from './toolLogos.jsx';
@@ -16,9 +15,8 @@ const TOOLS = [
     { name: 'Gemini', Icon: GoogleGemini },
     { name: 'Cursor', Icon: Cursor },
     { name: 'Perplexity', Icon: PerplexityAI },
-    { name: 'Notion', Icon: Notion },
-    { name: 'GitHub', Icon: Github },
     { name: 'Grok', Icon: Grok },
+    { name: 'Grokbot', Icon: Grokbot },
 ];
 
 /**

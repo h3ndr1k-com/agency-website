@@ -57,14 +57,11 @@
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 
-  <!-- SVG Noise Filter over everything -->
-  <svg style="display:none;">
-    <filter id="noiseFilter">
-      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
-    </filter>
-  </svg>
-  <div class="pointer-events-none fixed inset-0 z-50 opacity-[0.03] before:absolute before:inset-0"
-    style="filter: url(#noiseFilter);"></div>
+  <!-- Static noise tile (no SVG filter — avoids full-viewport filter paint on scroll) -->
+  <div
+    class="pointer-events-none fixed inset-0 z-50 opacity-[0.035]"
+    style="background-image: url('/img/noise-tile.png'); background-repeat: repeat; background-size: 128px 128px;"
+    aria-hidden="true"></div>
 </body>
 
 </html>

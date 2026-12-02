@@ -162,7 +162,7 @@ export const ROUTES = {
         path: '/about',
         title: 'About Hendrik Kaiser, AI Growth Architect | CoreFix',
         description:
-            'I am Hendrik Kaiser, an AI Growth Architect. I work 1:1 with owners and leadership teams of established businesses above 500k a year in the US and Canada.',
+            'I am Hendrik Kaiser. I live in Montreal, and CoreFix is the name I work under. I help established businesses above about 500k a year find and automate the busywork that eats their week.',
         h1: 'I am Hendrik Kaiser',
         ogType: 'website',
         ogImage: OG_IMAGE,
@@ -283,6 +283,15 @@ export function personJsonLd() {
         '@id': `${SITE}/about#person`,
         name: 'Hendrik Kaiser',
         jobTitle: 'AI Growth Architect',
+        homeLocation: {
+            '@type': 'Place',
+            name: 'Montreal',
+            address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Montreal',
+                addressCountry: 'CA',
+            },
+        },
         url: `${SITE}/about`,
         email: EMAIL,
         worksFor: {

@@ -78,14 +78,6 @@ const Hero = () => {
                 </h1>
             </div>
 
-            <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
-                <div className="mt-8 md:mt-10 max-w-xl">
-                    <p className="text-zinc-200 text-sm md:text-base leading-relaxed pl-2">
-                        I work 1:1, remotely, with owners and leadership teams of established businesses above 500k a
-                        year in the US and English-speaking Canada.
-                    </p>
-                </div>
-            </div>
         </section>
     );
 };
@@ -273,113 +265,6 @@ const WhyMe = () => {
                     <div className="absolute top-6 left-6 right-6 flex justify-between text-[10px] font-ui uppercase tracking-[0.25em] text-white/60">
                         <span>// FOCUS</span>
                         <span>2026</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-};
-
-const WhoIAm = () => {
-    const ref = useRef(null);
-
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.fromTo(
-                '.team-card',
-                { y: 60, opacity: 0 },
-                {
-                    scrollTrigger: { trigger: ref.current, start: 'top 65%' },
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.9,
-                    stagger: 0.12,
-                    ease: 'power3.out',
-                }
-            );
-        }, ref);
-        return () => ctx.revert();
-    }, []);
-
-    const points = [
-        {
-            role: 'Discovery first',
-            desc: 'A clear conversation before any paid work. You can stop after the call.',
-        },
-        {
-            role: 'Written audit',
-            desc: 'A plan you can keep: what to do, what to skip, and what setup would involve.',
-        },
-        {
-            role: 'Build with you',
-            desc: 'If we continue, I set up the first system and stay on with monthly maintenance.',
-        },
-    ];
-
-    return (
-        <section id="about" ref={ref} className="py-24 md:py-32 bg-[#0A0A0A] relative overflow-hidden">
-            <KineticGrid />
-            <div className="max-w-[1400px] mx-auto px-6 relative z-10">
-                <div className="mb-8">
-                    <SectionLabel>Who I am</SectionLabel>
-                </div>
-                <h2 className="text-5xl md:text-8xl lg:text-[9rem] font-display text-white tracking-tight leading-[0.85] uppercase mb-12 md:mb-20">
-                    I am<br />Hendrik Kaiser.
-                </h2>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                    {/* GSAP animates the outer wrapper; hover transition lives on the inner card. */}
-                    <div className="team-card h-full">
-                        <div className="group relative h-full bg-[#0A0A0A] border border-white/20 overflow-hidden hover:border-amber-500/60 hover:-translate-y-1 transition-[border-color,transform] duration-500">
-                            <div className="relative aspect-[3/4] lg:aspect-auto lg:h-full overflow-hidden min-h-[420px]">
-                                <img
-                                    src="/Hendrik.jpg"
-                                    alt="Hendrik Kaiser, AI Growth Architect at CoreFix"
-                                    width={800}
-                                    height={1067}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="absolute inset-0 w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent" />
-                                <div className="absolute bottom-6 left-6 right-6">
-                                    <p className="text-white font-bold text-2xl">Hendrik</p>
-                                    <p className="text-zinc-300 text-[10px] font-ui uppercase tracking-[0.2em] mt-1">
-                                        AI Growth Architect · CoreFix
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col gap-6">
-                        <div className="team-card p-8 md:p-10 bg-[#0A0A0A] border border-white/20 flex-1">
-                            <p className="text-zinc-300 text-base md:text-lg leading-relaxed">
-                                I work 1:1, under the name CoreFix, with owners and leadership teams of established
-                                businesses above 500k a year in the US and English-speaking Canada. No invented metrics,
-                                no team photo of people who do not exist.
-                            </p>
-                            <Link
-                                to="/about"
-                                className="inline-flex items-center gap-2 text-amber-500 text-xs font-ui uppercase tracking-[0.2em] hover:text-white mt-6"
-                            >
-                                More about me <ArrowUpRight size={14} />
-                            </Link>
-                        </div>
-                        {points.map((c, i) => (
-                            <div
-                                key={c.role}
-                                className="team-card p-6 md:p-8 bg-[#0A0A0A] border border-white/20 flex items-start gap-6 group hover:border-amber-500 transition-colors"
-                            >
-                                <span className="text-[10px] font-ui font-bold uppercase tracking-[0.25em] text-amber-500 mt-1">
-                                    {String(i + 1).padStart(2, '0')}
-                                </span>
-                                <div>
-                                    <h3 className="text-white font-bold text-lg mb-1">{c.role}</h3>
-                                    <p className="text-zinc-400 text-sm leading-relaxed">{c.desc}</p>
-                                </div>
-                            </div>
-                        ))}
                     </div>
                 </div>
             </div>
@@ -588,7 +473,6 @@ export default function App() {
                 <LogosBand />
                 <Process />
                 <WhyMe />
-                <WhoIAm />
                 <FAQ />
                 <GuidesPreview />
                 <Contact />

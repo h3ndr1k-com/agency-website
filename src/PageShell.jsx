@@ -1,13 +1,23 @@
 import { Link } from 'react-router-dom';
 import SeoHead from './SeoHead.jsx';
-import { SiteNavbar, Footer, BrightGrid, SectionLabel, BookingCta } from './shared.jsx';
+import { SiteNavbar, Footer, GridOverlay, SectionLabel, BookingCta } from './shared.jsx';
 import { ROUTES } from './seo.js';
 
 /**
  * Interior page chrome matching the live dark / grid / amber system.
  * Keeps type, color, and layout language; copy comes from each page.
+ * Hero size/padding matches the homepage Hero (full viewport, bottom-aligned).
  */
-const MOUNTAIN_PATH_BG = '/img/mountain-path-1920.jpg';
+const PAGE_HERO_IMAGES = {
+    '/services': '/img/mountain-path-1920.jpg',
+    '/about': '/img/hero-about-forest-1920.jpg',
+    '/ai-ready': '/img/hero-ai-ready-signal-1920.jpg',
+    '/insights': '/img/hero-insights-coast-1920.jpg',
+    '/insights/ai-privacy-and-your-data': '/img/hero-privacy-lake-1920.jpg',
+    '/insights/ai-consultant-cost': '/img/hero-cost-fog-1920.jpg',
+};
+
+const DEFAULT_HERO_IMAGE = '/img/mountain-path-1920.jpg';
 
 export default function PageShell({
     path,
@@ -15,31 +25,30 @@ export default function PageShell({
     children,
     showCta = true,
     narrow = false,
-    heroBackground = 'grid',
+    heroImage,
 }) {
     const meta = ROUTES[path] || ROUTES['/'];
+    const backgroundSrc = heroImage || PAGE_HERO_IMAGES[path] || DEFAULT_HERO_IMAGE;
+
     return (
         <div className="w-full min-h-screen font-sans bg-[#0A0A0A] text-white selection:bg-amber-500 selection:text-black relative">
             <SeoHead path={path} />
             <SiteNavbar />
             <main>
-                <section className="relative pt-36 md:pt-44 pb-10 md:pb-14 overflow-hidden border-b border-white/15">
-                    {heroBackground === 'mountain' ? (
-                        <div className="absolute inset-0 z-0" aria-hidden>
-                            <img
-                                src={MOUNTAIN_PATH_BG}
-                                alt=""
-                                className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-[1.12] brightness-90"
-                                loading="eager"
-                                decoding="async"
-                            />
-                            <div className="absolute inset-0 bg-[#0A0A0A]/48" />
-                            <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/35 via-[#0A0A0A]/55 to-[#0A0A0A]/92" />
-                        </div>
-                    ) : (
-                        <BrightGrid />
-                    )}
-                    <div className={`relative z-10 mx-auto px-6 ${narrow ? 'max-w-3xl' : 'max-w-[1400px]'}`}>
+                <section className="relative min-h-[100svh] flex flex-col justify-end pb-12 md:pb-20 overflow-hidden pt-28 md:pt-32">
+                    <div className="absolute inset-0 z-0" aria-hidden>
+                        <img
+                            src={backgroundSrc}
+                            alt=""
+                            className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-[1.12] brightness-90"
+                            loading="eager"
+                            decoding="async"
+                        />
+                        <div className="absolute inset-0 bg-[#0A0A0A]/40" />
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0A0A0A]/30 to-[#0A0A0A]" />
+                    </div>
+                    <GridOverlay />
+                    <div className={`relative z-40 mx-auto px-6 w-full ${narrow ? 'max-w-3xl' : 'max-w-[1400px]'}`}>
                         {label && (
                             <div className="mb-8">
                                 <SectionLabel>{label}</SectionLabel>
@@ -50,7 +59,9 @@ export default function PageShell({
                         </h1>
                     </div>
                 </section>
-                <div className={`mx-auto px-6 pb-24 md:pb-32 ${narrow ? 'max-w-3xl' : 'max-w-[1400px]'}`}>
+                <div
+                    className={`mx-auto px-6 pt-20 md:pt-28 pb-24 md:pb-32 ${narrow ? 'max-w-3xl' : 'max-w-[1400px]'}`}
+                >
                     {children}
                     {showCta && (
                         <div className="mt-16 p-8 md:p-12 bg-[#111] border border-white/50 flex flex-col md:flex-row justify-between gap-6 items-start md:items-center">

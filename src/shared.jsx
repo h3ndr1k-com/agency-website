@@ -73,7 +73,7 @@ export const GridOverlay = () => <BrightGrid z="z-20" />;
 // ── Corner-accent button (supports both <a> and <Link>) ──
 export const CornerButton = ({ href, to, children, filled, className = '', onClick, target, rel }) => {
     const base = filled
-        ? 'bg-white text-black hover:bg-amber-500'
+        ? 'bg-amber-500 text-black hover:bg-zinc-300'
         : 'bg-transparent text-white border border-white/70 hover:bg-white hover:text-black';
     const classes = `relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] transition-all duration-200 group ${base} ${className}`;
     const corners = (
@@ -183,10 +183,6 @@ export const Footer = ({ links = FOOTER_NAV }) => (
                         </svg>{' '}
                         COREFIX&reg;
                     </a>
-                    <p className="text-zinc-300 text-sm leading-relaxed mb-8 max-w-sm">
-                        1:1 AI consulting for owners and leadership teams of established businesses above 500k a year in
-                        the US and English-speaking Canada.
-                    </p>
                     <a
                         href={`mailto:${EMAIL}`}
                         className="block py-2.5 text-white font-bold text-base hover:text-amber-500 transition-colors"
@@ -297,7 +293,7 @@ export const SiteNavbar = () => {
                     href={CAL_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hidden md:inline-flex relative items-center px-5 py-3 bg-white text-black font-semibold text-[10px] font-ui uppercase tracking-[0.12em] hover:bg-amber-500 transition-all duration-200 group max-w-[220px] text-center leading-tight"
+                    className="hidden md:inline-flex relative items-center px-5 py-3 bg-amber-500 text-black font-semibold text-[10px] font-ui uppercase tracking-[0.12em] hover:bg-zinc-300 transition-all duration-200 group max-w-[220px] text-center leading-tight"
                 >
                     <span className="absolute -top-[2px] -left-[2px] w-2.5 h-2.5 border-t-2 border-l-2 border-white opacity-0 group-hover:opacity-100 transition-opacity" />
                     <span className="absolute -bottom-[2px] -right-[2px] w-2.5 h-2.5 border-b-2 border-r-2 border-white opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -342,7 +338,7 @@ export const SiteNavbar = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setMenuOpen(false)}
-                        className="text-amber-500 text-lg font-ui uppercase tracking-widest hover:text-white"
+                        className="inline-flex items-center justify-center px-5 py-4 bg-amber-500 text-black text-sm font-ui font-bold uppercase tracking-widest hover:bg-zinc-300 transition-colors"
                     >
                         {CTA_LABEL}
                     </a>

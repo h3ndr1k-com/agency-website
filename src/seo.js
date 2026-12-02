@@ -18,7 +18,6 @@ export const PUBLISH_DATE = '2026-11-29';
 export const PRIMARY_NAV = [
     ['Work with me', '/services'],
     ['AI Readiness', '/ai-ready'],
-    ['Guides', '/insights'],
     ['About', '/about'],
 ];
 

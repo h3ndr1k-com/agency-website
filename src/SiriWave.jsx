@@ -280,7 +280,7 @@ export default function SiriWave({
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
-        const gl = canvas.getContext('webgl');
+        const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
         if (!gl) return;
 
         const compile = (type, src) => {
@@ -300,6 +300,8 @@ export default function SiriWave({
         let fs;
         let buffer;
         let raf = 0;
+        let visible = true;
+        let io;
 
         try {
             program = gl.createProgram();
@@ -330,6 +332,10 @@ export default function SiriWave({
 
             const start = typeof performance !== 'undefined' ? performance.now() : Date.now();
             const frame = () => {
+                if (!visible) {
+                    raf = 0;
+                    return;
+                }
                 const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
                 const t = (now - start) / 1000;
                 gl.uniform2f(uResolution, dim, dim);
@@ -337,12 +343,32 @@ export default function SiriWave({
                 gl.drawArrays(gl.TRIANGLES, 0, 3);
                 raf = requestAnimationFrame(frame);
             };
-            frame();
+            const kick = () => {
+                if (!visible || raf) return;
+                raf = requestAnimationFrame(frame);
+            };
+
+            if (typeof IntersectionObserver !== 'undefined') {
+                io = new IntersectionObserver(
+                    ([entry]) => {
+                        visible = entry.isIntersecting;
+                        if (visible) kick();
+                        else if (raf) {
+                            cancelAnimationFrame(raf);
+                            raf = 0;
+                        }
+                    },
+                    { rootMargin: '40px' },
+                );
+                io.observe(canvas);
+            }
+            kick();
         } catch (err) {
             console.error(err);
         }
 
         return () => {
+            if (io) io.disconnect();
             cancelAnimationFrame(raf);
             if (program) gl.deleteProgram(program);
             if (vs) gl.deleteShader(vs);

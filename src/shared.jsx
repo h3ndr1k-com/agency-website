@@ -102,10 +102,10 @@ export const CornerButton = ({ href, to, children, filled, className = '', onCli
     );
 };
 
-/** Primary booking CTA. Exact visible label and Cal.com href, sitewide. */
-export const BookingCta = ({ filled = true, className = '' }) => (
+/** Primary booking CTA. Exact visible label and Cal.com href, sitewide. Optional label for page-specific CTAs. */
+export const BookingCta = ({ filled = true, className = '', label = CTA_LABEL }) => (
     <CornerButton href={CAL_URL} filled={filled} className={className}>
-        {CTA_LABEL} <ArrowUpRight size={14} className="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform shrink-0" />
+        {label} <ArrowUpRight size={14} className="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform shrink-0" />
     </CornerButton>
 );
 

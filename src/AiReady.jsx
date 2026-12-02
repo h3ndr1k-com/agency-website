@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import PageShell, { PageH2, Prose } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
 import { PollSurvey } from './components/ui/poll-survey.jsx';
+import { AI_READY_REVIEW_CTA_LABEL } from './seo.js';
 import {
     COMPANY_FIELDS,
     FIT_QUESTIONS,
@@ -101,7 +102,7 @@ export default function AiReadyPage() {
     const goNextFromCompany = async () => {
         if (submitting) return;
         if (!validateEmail(answers.email)) {
-            setError('Add a valid email so I can send your AI readiness report.');
+            setError('Add a valid email so we can send your AI readiness report.');
             return;
         }
         if (!companyComplete(answers)) {
@@ -139,7 +140,8 @@ export default function AiReadyPage() {
             <Prose>
                 <p>
                     A short questionnaire about how your business runs today, for owners and leadership teams of
-                    established firms. I email you a scored report. This is this questionnaire, not an industry index.
+                    established firms. You will get a scored report by email. This is this questionnaire, not an
+                    industry index.
                 </p>
             </Prose>
 
@@ -189,7 +191,7 @@ export default function AiReadyPage() {
                             aria-required="true"
                         />
                         <p className="mt-2 text-zinc-500 text-xs leading-relaxed">
-                            I use your answers to score this questionnaire and email your report. I do not sell your
+                            We use your answers to score this questionnaire and email your report. We do not sell your
                             details.
                         </p>
                     </div>
@@ -276,7 +278,10 @@ export default function AiReadyPage() {
                         <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
                             Thanks, your AI readiness report is on its way to your inbox.
                         </p>
-                        <BookingCta className="whitespace-normal text-center max-w-xs" />
+                        <BookingCta
+                            label={AI_READY_REVIEW_CTA_LABEL}
+                            className="whitespace-normal text-center max-w-xs"
+                        />
                     </div>
                 </section>
             )}
@@ -286,8 +291,8 @@ export default function AiReadyPage() {
                     <div className="border border-white/25 bg-[#111] p-6 sm:p-8 space-y-5">
                         <PageH2>Could not send</PageH2>
                         <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
-                            Something went wrong sending your report. Please try again, or book a discovery call and we
-                            can go over it together.
+                            Something went wrong sending your report. Please try again, or book your free AI readiness
+                            review and we can go over it together.
                         </p>
                         <div className="flex flex-wrap gap-4 items-center">
                             <button
@@ -297,7 +302,10 @@ export default function AiReadyPage() {
                             >
                                 Try again
                             </button>
-                            <BookingCta className="whitespace-normal text-center max-w-xs" />
+                            <BookingCta
+                                label={AI_READY_REVIEW_CTA_LABEL}
+                                className="whitespace-normal text-center max-w-xs"
+                            />
                         </div>
                     </div>
                 </section>

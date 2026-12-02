@@ -13,12 +13,16 @@ import {
     SectionLabel,
     BookingCta,
     DualPrimaryCtas,
+    QuizCta,
     CornerButton,
 } from './shared.jsx';
 import { OFFER_STEPS, INSIGHTS, HOME_FAQS, CAL_URL } from './seo.js';
 import VoiceBookingConsole from './VoiceBookingConsole.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const heroCtaClass =
+    'justify-center text-center shadow-lg text-[13px] px-9 py-5';
 
 // LCP: hero H1 + subhead render visible immediately (no opacity-0 GSAP entrance).
 const Hero = () => {
@@ -56,14 +60,6 @@ const Hero = () => {
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0A0A0A]/30 to-[#0A0A0A] z-10 pointer-events-none" />
             <GridOverlay />
 
-            {/* Primary actions above the fold.
-                Flow layout on short / landscape-phone viewports; absolute right-chrome
-                only when width and height are both comfortable (see .hero-actions).
-                No opacity animation: CTAs must stay visible without waiting on GSAP. */}
-            <div className="hero-actions">
-                <DualPrimaryCtas buttonClassName="text-[13px] px-9 py-5 shadow-lg justify-center" />
-            </div>
-
             <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
                 <p className="mb-4 md:mb-6 pl-1 text-amber-500 text-xs md:text-sm font-semibold tracking-[0.3em] uppercase">
                     AI Growth Architect
@@ -78,6 +74,14 @@ const Hero = () => {
                 </h1>
             </div>
 
+            {/* Below the headline in flow layout; pinned top-right on large screens (see .hero-actions).
+                No opacity animation: CTAs must stay visible without waiting on GSAP. */}
+            <div className="hero-actions">
+                <div className="dual-primary-ctas grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                    <BookingCta tone="grey" className={heroCtaClass} />
+                    <QuizCta tone="grey" className={heroCtaClass} />
+                </div>
+            </div>
         </section>
     );
 };

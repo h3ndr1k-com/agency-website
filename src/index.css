@@ -42,9 +42,22 @@
     max-width: 1400px;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: 1.5rem;
+    margin-top: 2rem;
     padding-left: 1.5rem;
     padding-right: 1.5rem;
+}
+
+@media (max-width: 639px) {
+    .hero-actions .dual-primary-ctas a {
+        padding: 1rem 0.75rem;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        line-height: 1.375;
+    }
+
+    .hero-actions .dual-primary-ctas a svg {
+        display: none;
+    }
 }
 
 @media (min-width: 1024px) and (min-height: 720px) {
@@ -54,7 +67,7 @@
         max-width: none;
         margin-left: 0;
         margin-right: 0;
-        margin-bottom: 0;
+        margin-top: 0;
         padding-left: 0;
         padding-right: 0;
         top: 9rem;

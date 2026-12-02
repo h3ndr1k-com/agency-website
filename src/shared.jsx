@@ -71,9 +71,10 @@ export const BrightGrid = ({ z = 'z-0' }) => (
 export const GridOverlay = () => <BrightGrid z="z-20" />;
 
 // ── Corner-accent button (supports both <a> and <Link>) ──
-export const CornerButton = ({ href, to, children, filled, className = '', onClick, target, rel }) => {
+export const CornerButton = ({ href, to, children, filled, tone = 'amber', className = '', onClick, target, rel }) => {
+    const filledTone = tone === 'grey' ? 'bg-zinc-300 text-black hover:bg-amber-500' : 'bg-amber-500 text-black hover:bg-zinc-300';
     const base = filled
-        ? 'bg-amber-500 text-black hover:bg-zinc-300'
+        ? filledTone
         : 'bg-transparent text-white border border-white/70 hover:bg-white hover:text-black';
     const classes = `relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] transition-all duration-200 group ${base} ${className}`;
     const corners = (
@@ -103,15 +104,15 @@ export const CornerButton = ({ href, to, children, filled, className = '', onCli
 };
 
 /** Primary booking CTA. Exact visible label and Cal.com href, sitewide. Optional label for page-specific CTAs. */
-export const BookingCta = ({ filled = true, className = '', label = CTA_LABEL }) => (
-    <CornerButton href={CAL_URL} filled={filled} className={className}>
+export const BookingCta = ({ filled = true, tone, className = '', label = CTA_LABEL }) => (
+    <CornerButton href={CAL_URL} filled={filled} tone={tone} className={className}>
         {label} <ArrowUpRight size={14} className="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform shrink-0" />
     </CornerButton>
 );
 
 /** Quiz CTA. Same visual weight as BookingCta; routes to /ai-ready. */
-export const QuizCta = ({ filled = true, className = '' }) => (
-    <CornerButton to="/ai-ready" filled={filled} className={className}>
+export const QuizCta = ({ filled = true, tone, className = '' }) => (
+    <CornerButton to="/ai-ready" filled={filled} tone={tone} className={className}>
         {QUIZ_CTA_LABEL}{' '}
         <ArrowUpRight size={14} className="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform shrink-0" />
     </CornerButton>

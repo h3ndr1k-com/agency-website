@@ -7,12 +7,15 @@ import { ROUTES } from './seo.js';
  * Interior page chrome matching the live dark / grid / amber system.
  * Keeps type, color, and layout language; copy comes from each page.
  */
+const MOUNTAIN_PATH_BG = '/img/mountain-path-1920.jpg';
+
 export default function PageShell({
     path,
     label,
     children,
     showCta = true,
     narrow = false,
+    heroBackground = 'grid',
 }) {
     const meta = ROUTES[path] || ROUTES['/'];
     return (
@@ -20,8 +23,22 @@ export default function PageShell({
             <SeoHead path={path} />
             <SiteNavbar />
             <main>
-                <section className="relative pt-36 md:pt-44 pb-10 md:pb-14 overflow-hidden">
-                    <BrightGrid />
+                <section className="relative pt-36 md:pt-44 pb-10 md:pb-14 overflow-hidden border-b border-white/15">
+                    {heroBackground === 'mountain' ? (
+                        <div className="absolute inset-0 z-0" aria-hidden>
+                            <img
+                                src={MOUNTAIN_PATH_BG}
+                                alt=""
+                                className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-[1.12] brightness-90"
+                                loading="eager"
+                                decoding="async"
+                            />
+                            <div className="absolute inset-0 bg-[#0A0A0A]/48" />
+                            <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/35 via-[#0A0A0A]/55 to-[#0A0A0A]/92" />
+                        </div>
+                    ) : (
+                        <BrightGrid />
+                    )}
                     <div className={`relative z-10 mx-auto px-6 ${narrow ? 'max-w-3xl' : 'max-w-[1400px]'}`}>
                         {label && (
                             <div className="mb-8">

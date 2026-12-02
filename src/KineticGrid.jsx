@@ -288,8 +288,14 @@ export default function KineticGrid({ className = '' }) {
             const ctx = canvas.getContext('2d');
             if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             sizeRef.current = { w, h };
-            if (reduceRef.current) {
-                draw(performance.now(), false);
+            // Assigning canvas width clears the bitmap. With the loop stopped,
+            // a resize of a settled grid would stay blank until the next pointer event.
+            const onScreen = rect.bottom > -80 && rect.top < (window.innerHeight || 0) + 80;
+            if (visibleRef.current || onScreen) {
+                const showWarp =
+                    !reduceRef.current &&
+                    (targetMouseRef.current.x > POINTER_IDLE || ripplesRef.current.length > 0);
+                draw(performance.now(), showWarp);
             }
         };
 

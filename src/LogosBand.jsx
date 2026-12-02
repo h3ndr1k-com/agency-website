@@ -3,7 +3,6 @@ import {
     Cursor,
     GoogleGemini,
     Grok,
-    Grokbot,
     OpenAI,
     PerplexityAI,
 } from './toolLogos.jsx';
@@ -16,7 +15,6 @@ const TOOLS = [
     { name: 'Cursor', Icon: Cursor },
     { name: 'Perplexity', Icon: PerplexityAI },
     { name: 'Grok', Icon: Grok },
-    { name: 'Grokbot', Icon: Grokbot },
 ];
 
 /**

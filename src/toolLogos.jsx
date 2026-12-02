@@ -209,29 +209,3 @@ export const Grok = React.forwardRef(
   )
 );
 Grok.displayName = "Grok";
-
-/** Simple Grokbot mark — distinct from the Grok slash logo (agent/bot silhouette). */
-export const Grokbot = React.forwardRef(
-  ({ size = 24, className = "", ...props }, ref) => /* @__PURE__ */ jsxs(
-    "svg",
-    {
-      ref,
-      width: size,
-      height: size,
-      viewBox: "0 0 24 24",
-      fill: "none",
-      className,
-      xmlns: "http://www.w3.org/2000/svg",
-      ...props,
-      children: [
-        /* @__PURE__ */ jsx("rect", { x: "4", y: "7", width: "16", height: "12", rx: "3", stroke: "currentColor", strokeWidth: "1.75" }),
-        /* @__PURE__ */ jsx("path", { d: "M12 3.5V7", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round" }),
-        /* @__PURE__ */ jsx("circle", { cx: "12", cy: "3", r: "1.4", fill: "currentColor" }),
-        /* @__PURE__ */ jsx("circle", { cx: "9", cy: "12.5", r: "1.35", fill: "currentColor" }),
-        /* @__PURE__ */ jsx("circle", { cx: "15", cy: "12.5", r: "1.35", fill: "currentColor" }),
-        /* @__PURE__ */ jsx("path", { d: "M9.5 16h5", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round" })
-      ]
-    }
-  )
-);
-Grokbot.displayName = "Grokbot";

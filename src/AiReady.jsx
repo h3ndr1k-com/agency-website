@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import PageShell, { PageH2, Prose } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
 import { PollSurvey } from './components/ui/poll-survey.jsx';
+import { AI_READY_REVIEW_CTA_LABEL } from './seo.js';
 import {
     COMPANY_FIELDS,
     FIT_QUESTIONS,
@@ -29,6 +30,7 @@ function toSurveyQuestions(list) {
         type: q.type || 'single',
         placeholder: q.placeholder,
         description: q.description,
+        optional: Boolean(q.optional),
         options: (q.options || []).map((opt) => ({
             id: opt.value,
             label: opt.label,
@@ -101,7 +103,7 @@ export default function AiReadyPage() {
     const goNextFromCompany = async () => {
         if (submitting) return;
         if (!validateEmail(answers.email)) {
-            setError('Add a valid email so I can send your AI readiness report.');
+            setError('Add a valid email so we can send your AI readiness report.');
             return;
         }
         if (!companyComplete(answers)) {
@@ -138,8 +140,9 @@ export default function AiReadyPage() {
         <PageShell path="/ai-ready" label="AI readiness" showCta={false} narrow>
             <Prose>
                 <p>
-                    A short questionnaire about how your business runs today, for owners and leadership teams of
-                    established firms. I email you a scored report. This is this questionnaire, not an industry index.
+                    A short scorecard about how quoting, orders, and the floor run today, for owners and leadership
+                    teams of established manufacturers. You will be emailed a scored report. This is this scorecard, not
+                    an industry index.
                 </p>
             </Prose>
 
@@ -189,8 +192,8 @@ export default function AiReadyPage() {
                             aria-required="true"
                         />
                         <p className="mt-2 text-zinc-500 text-xs leading-relaxed">
-                            I use your answers to score this questionnaire and email your report. I do not sell your
-                            details.
+                            Your answers are used to score this scorecard and email your report. Your details are not
+                            sold.
                         </p>
                     </div>
                     {error && <p className="text-amber-500 text-sm">{error}</p>}
@@ -209,8 +212,8 @@ export default function AiReadyPage() {
                     <PollSurvey
                         key={surveyEpoch}
                         questions={SURVEY_QUESTIONS}
-                        title="AI readiness questionnaire"
-                        description="One question at a time. Fit questions first, then how work runs today."
+                        title="Manufacturer AI readiness scorecard"
+                        description="One question at a time. Fit questions first, then how the shop runs today."
                         initialAnswers={surveySeedAnswers}
                         onComplete={handleSurveyComplete}
                         onBackFromStart={(partial) => {
@@ -276,7 +279,10 @@ export default function AiReadyPage() {
                         <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
                             Thanks, your AI readiness report is on its way to your inbox.
                         </p>
-                        <BookingCta className="whitespace-normal text-center max-w-xs" />
+                        <BookingCta
+                            label={AI_READY_REVIEW_CTA_LABEL}
+                            className="whitespace-normal text-center max-w-xs"
+                        />
                     </div>
                 </section>
             )}
@@ -286,8 +292,8 @@ export default function AiReadyPage() {
                     <div className="border border-white/25 bg-[#111] p-6 sm:p-8 space-y-5">
                         <PageH2>Could not send</PageH2>
                         <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
-                            Something went wrong sending your report. Please try again, or book a discovery call and we
-                            can go over it together.
+                            Something went wrong sending your report. Please try again, or book your free AI readiness
+                            review and we can go over it together.
                         </p>
                         <div className="flex flex-wrap gap-4 items-center">
                             <button
@@ -297,7 +303,10 @@ export default function AiReadyPage() {
                             >
                                 Try again
                             </button>
-                            <BookingCta className="whitespace-normal text-center max-w-xs" />
+                            <BookingCta
+                                label={AI_READY_REVIEW_CTA_LABEL}
+                                className="whitespace-normal text-center max-w-xs"
+                            />
                         </div>
                     </div>
                 </section>

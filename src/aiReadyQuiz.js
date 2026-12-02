@@ -1,5 +1,6 @@
 /**
- * Fixed-rule AI-ready questionnaire. Same answers always produce the same scores.
+ * Fixed-rule Manufacturer AI Readiness Scorecard.
+ * Same answers always produce the same scores.
  * Fit fields are captured and flagged; they are not part of area scores.
  */
 
@@ -37,6 +38,15 @@ export const TEAM_OPTIONS = [
     { value: '51_plus', label: '51 or more', solo: false },
 ];
 
+export const INDUSTRY_OPTIONS = [
+    { value: 'job_shop', label: 'Contract, custom, or job-shop work' },
+    { value: 'fabrication', label: 'Fabrication or machining' },
+    { value: 'product_line', label: 'We make our own product line' },
+    { value: 'process', label: 'Process or batch production' },
+    { value: 'mix', label: 'A mix of the above' },
+    { value: 'other', label: 'Other manufacturing' },
+];
+
 /** Fit questions (not scored). */
 export const FIT_QUESTIONS = [
     {
@@ -53,15 +63,23 @@ export const FIT_QUESTIONS = [
     },
     {
         id: 'team',
-        prompt: 'How many employees or contractors work with you?',
+        prompt: 'How many people work at the company, including the shop floor and the office?',
         type: 'single',
         options: TEAM_OPTIONS,
     },
     {
         id: 'industry',
-        prompt: 'What industry are you in?',
+        prompt: 'What kind of manufacturing is this?',
+        type: 'single',
+        options: INDUSTRY_OPTIONS,
+    },
+    {
+        id: 'time_back',
+        prompt: 'If the office got 10 hours a week back, what would you want that time spent on?',
         type: 'text',
-        placeholder: 'e.g. professional services, ecommerce, manufacturing',
+        optional: true,
+        description: 'Optional.',
+        placeholder: 'e.g. faster quotes, fewer late jobs, less overtime',
     },
 ];
 
@@ -72,168 +90,208 @@ export const FIT_QUESTIONS = [
  */
 export const SCORED_QUESTIONS = [
     {
-        id: 'crm',
+        id: 'order_systems',
         area: 'systems',
         alsoAreas: ['profile'],
-        prompt: 'Do you currently use a CRM?',
+        prompt: 'Where does a new order actually live once it is accepted?',
         type: 'single',
         options: [
-            { value: 'works', label: 'Yes, and it works well', points: 90 },
-            { value: 'clunky', label: 'Yes, but it feels clunky and out of date', points: 45 },
-            { value: 'none', label: 'No CRM', points: 10 },
+            { value: 'one_system', label: 'In one main system the team uses day to day', points: 90 },
+            {
+                value: 'split',
+                label: 'Split between a main system and spreadsheets, inboxes, or shared drives',
+                points: 45,
+            },
+            { value: 'scattered', label: 'Mostly in email, spreadsheets, or paper', points: 15 },
         ],
     },
     {
-        id: 'tools',
+        id: 'document_control',
         area: 'systems',
-        alsoAreas: ['profile'],
-        prompt: 'Roughly how many different tools or subscriptions do you use (paid and free)?',
+        prompt: 'How does the team find the current drawing, spec, or work instruction for a job?',
         type: 'single',
         options: [
-            { value: '1_5', label: '1 to 5', points: 80 },
-            { value: '6_10', label: '6 to 10', points: 65 },
-            { value: '11_20', label: '11 to 20', points: 40 },
-            { value: '21_plus', label: '21 or more', points: 20 },
-            { value: 'unsure', label: 'I am not sure', points: 35 },
+            { value: 'controlled', label: 'There is one controlled place, and people use it', points: 85 },
+            { value: 'mixed', label: 'Files are shared, but versions sometimes get mixed up', points: 45 },
+            { value: 'hunt', label: 'People ask a colleague, or dig through folders and email', points: 15 },
         ],
     },
     {
-        id: 'stack_clarity',
-        area: 'systems',
-        prompt: 'Does your tech stack give you clarity, or does it add complexity?',
-        type: 'single',
-        options: [
-            { value: 'clarity', label: 'Mostly clarity', points: 85 },
-            { value: 'mixed', label: 'A mix of both', points: 50 },
-            { value: 'complexity', label: 'Mostly complexity', points: 20 },
-        ],
-    },
-    {
-        id: 'repetitive_hours',
+        id: 'rekey_hours',
         area: 'time',
-        prompt: 'How many hours per week do you and your team spend on repetitive tasks?',
+        prompt:
+            'How many hours a week does the office spend re-typing the same order details between email, spreadsheets, and your main system?',
         type: 'single',
         options: [
             { value: 'under_5', label: 'Under 5 hours', points: 85 },
-            { value: '5_10', label: '5 to 10 hours', points: 65 },
-            { value: '11_20', label: '11 to 20 hours', points: 40 },
+            { value: '5_10', label: '5 to 10 hours', points: 60 },
+            { value: '11_20', label: '11 to 20 hours', points: 35 },
             { value: '21_plus', label: '21 or more hours', points: 15 },
         ],
     },
     {
-        id: 'time_tasks',
+        id: 'pain_tasks',
         area: 'time',
-        prompt: 'Which tasks take up most of your time? (tick all that apply)',
+        prompt: 'Which of these eat the most time in a typical week? (tick all that apply)',
         type: 'multi',
         options: [
-            { value: 'admin', label: 'Admin and inbox', points: 35 },
-            { value: 'followup', label: 'Client follow-up', points: 40 },
-            { value: 'content', label: 'Content and social', points: 45 },
-            { value: 'scheduling', label: 'Scheduling and calendar', points: 40 },
-            { value: 'reporting', label: 'Reporting and data entry', points: 30 },
-            { value: 'support', label: 'Customer support', points: 35 },
-            { value: 'sales', label: 'Sales outreach', points: 40 },
-            { value: 'other_manual', label: 'Other manual work', points: 35 },
+            { value: 'quoting', label: 'Building or checking quotes', points: 35 },
+            { value: 'rekey', label: 'Re-entering orders from email or PDFs', points: 25 },
+            { value: 'suppliers', label: 'Chasing suppliers for confirmations', points: 30 },
+            { value: 'status', label: 'Answering "where is my order?" emails', points: 30 },
+            { value: 'schedule', label: 'Updating the production schedule by hand', points: 30 },
+            { value: 'drawings', label: 'Hunting for the latest drawing or spec', points: 25 },
+            { value: 'reports', label: 'Building reports from spreadsheets', points: 30 },
+            { value: 'other_manual', label: 'Other manual office work', points: 40 },
         ],
     },
     {
-        id: 'lead_system',
+        id: 'quote_speed',
         area: 'sales',
         alsoAreas: ['profile'],
-        prompt: 'Do you have a consistent system for generating leads?',
+        prompt: 'How long does it usually take to get a quote back to a customer after the request comes in?',
         type: 'single',
         options: [
-            { value: 'yes', label: 'Yes, a consistent system', points: 85 },
-            { value: 'partial', label: 'Some pieces, not consistent', points: 45 },
-            { value: 'no', label: 'No real system', points: 15 },
+            {
+                value: 'same_day',
+                label: 'Most requests go out the same day, or in a set window the team always meets',
+                points: 90,
+            },
+            { value: 'two_days', label: 'Usually within 2 business days', points: 65 },
+            { value: '3_5_days', label: 'Usually 3 to 5 business days', points: 35 },
+            {
+                value: 'week_or_more',
+                label: 'A week or more, or it depends on who is available',
+                points: 15,
+            },
         ],
     },
     {
-        id: 'speed_to_lead',
+        id: 'lost_quotes',
         area: 'sales',
-        prompt: 'How often do leads get a response within one minute of becoming a lead?',
+        prompt: 'How often do quote requests go quiet, stall, or get lost before a price goes out?',
         type: 'single',
         options: [
-            { value: 'usually', label: 'Usually', points: 90 },
-            { value: 'sometimes', label: 'Sometimes', points: 50 },
-            { value: 'rarely', label: 'Rarely', points: 20 },
-            { value: 'never', label: 'Never, or I do not know', points: 10 },
+            { value: 'rarely', label: 'Rarely. Almost every request gets a quote out', points: 90 },
+            { value: 'sometimes', label: 'Sometimes. A few slip each month', points: 50 },
+            { value: 'often', label: 'Often. Requests sit in inboxes or wait on one person', points: 20 },
+            { value: 'unknown', label: 'We do not really know', points: 15 },
         ],
     },
     {
-        id: 'pipeline',
-        area: 'sales',
-        prompt: 'How well do you track leads and opportunities through the pipeline?',
-        type: 'single',
-        options: [
-            { value: 'well', label: 'Well. Stages are clear and up to date', points: 90 },
-            { value: 'partial', label: 'Partially. Some deals fall through the cracks', points: 45 },
-            { value: 'poor', label: 'Poorly. Mostly in my head or inbox', points: 15 },
-        ],
-    },
-    {
-        id: 'sales_challenges',
-        area: 'sales',
-        prompt: 'Biggest sales challenges right now (tick all that apply)',
-        type: 'multi',
-        options: [
-            { value: 'not_enough_leads', label: 'Not enough leads', points: 35 },
-            { value: 'slow_followup', label: 'Slow follow-up', points: 30 },
-            { value: 'no_pipeline', label: 'No clear pipeline', points: 25 },
-            { value: 'inconsistent_close', label: 'Inconsistent closing', points: 35 },
-            { value: 'unclear_offer', label: 'Unclear offer or pricing', points: 40 },
-            { value: 'capacity', label: 'Not enough capacity to sell and deliver', points: 40 },
-        ],
-    },
-    {
-        id: 'support',
+        id: 'spec_errors',
         area: 'cx',
-        prompt: 'How do customers currently get support?',
+        prompt:
+            'How often does a job start, or get part-way through, with the wrong revision, a missing spec, or an unclear requirement?',
         type: 'single',
         options: [
-            { value: 'dedicated', label: 'Dedicated team or person', points: 85 },
-            { value: 'shared', label: 'Shared inbox or chat', points: 50 },
-            { value: 'none', label: 'No structured system', points: 15 },
+            { value: 'rarely', label: 'Rarely. The pack is checked before the floor starts', points: 85 },
+            { value: 'quarterly', label: 'A few times a quarter', points: 50 },
+            { value: 'monthly', label: 'A few times a month', points: 25 },
+            {
+                value: 'often',
+                label: 'Often enough that rework or scrap is a regular cost',
+                points: 10,
+            },
         ],
     },
     {
-        id: 'satisfaction',
+        id: 'status_updates',
         area: 'cx',
-        prompt: 'How do you measure customer satisfaction and retention?',
+        prompt: 'When a customer asks where their order stands, how do you usually answer?',
         type: 'single',
         options: [
-            { value: 'regular', label: 'Regular metrics or reviews', points: 85 },
-            { value: 'occasional', label: 'Occasional check-ins', points: 50 },
-            { value: 'none', label: 'We do not measure it in a structured way', points: 15 },
+            { value: 'live', label: 'Someone can pull a live status in under a minute', points: 90 },
+            {
+                value: 'hunt',
+                label: 'The team can answer, but it takes a hunt through email, the floor, or a spreadsheet',
+                points: 45,
+            },
+            { value: 'wait', label: 'It often waits until the right person is free', points: 15 },
         ],
     },
     {
-        id: 'dashboard',
+        id: 'scheduling',
         area: 'visibility',
+        prompt: 'How is the production schedule kept up to date?',
+        type: 'single',
+        options: [
+            { value: 'trusted', label: 'In one system the office and the floor both trust', points: 90 },
+            {
+                value: 'behind',
+                label: 'In a spreadsheet or board that is usually close, but often a day or two behind',
+                points: 50,
+            },
+            {
+                value: 'in_head',
+                label: "Mostly in one person's head, or it changes faster than anyone can write it down",
+                points: 15,
+            },
+        ],
+    },
+    {
+        id: 'inventory',
+        area: 'visibility',
+        prompt: 'When you need to know if material or parts are actually on hand, how sure are you?',
+        type: 'single',
+        options: [
+            { value: 'trusted', label: 'The team can trust the numbers in the system', points: 85 },
+            {
+                value: 'check_shelf',
+                label: 'Someone usually checks the shelf or calls the floor, because the system is often off',
+                points: 40,
+            },
+            {
+                value: 'mid_job',
+                label: 'The shop often finds out mid-job that something is short',
+                points: 15,
+            },
+        ],
+    },
+    {
+        id: 'tribal_knowledge',
+        area: 'systems',
         alsoAreas: ['profile'],
-        prompt: 'Do you have a central dashboard of key business data in real time?',
+        prompt:
+            'If the person who knows quoting, scheduling, or a key process were out for two weeks, how would the work run?',
         type: 'single',
         options: [
-            { value: 'yes', label: 'Yes', points: 90 },
-            { value: 'partial', label: 'Partial, or not real time', points: 45 },
-            { value: 'no', label: 'No', points: 10 },
+            {
+                value: 'covered',
+                label: 'Someone else can step in from documented steps and the system',
+                points: 85,
+            },
+            {
+                value: 'manage',
+                label: 'The shop would manage, but a few things would stall or wait',
+                points: 45,
+            },
+            {
+                value: 'pause',
+                label: 'A lot of it would pause or go wrong until they got back',
+                points: 15,
+            },
         ],
     },
     {
-        id: 'decisions',
+        id: 'reporting',
         area: 'visibility',
-        prompt: 'How are business decisions made?',
+        prompt: 'How do you get a clear picture of on-time delivery, backlog, and what is late?',
         type: 'single',
         options: [
-            { value: 'live', label: 'Live data', points: 90 },
-            { value: 'reports', label: 'Occasional incomplete reports', points: 45 },
-            { value: 'gut', label: 'Mostly gut and experience', points: 20 },
+            { value: 'live', label: 'Live or daily numbers the team trusts', points: 90 },
+            { value: 'weekly', label: 'Weekly reports that take time to assemble', points: 50 },
+            {
+                value: 'gut',
+                label: 'Mostly by feel, or only when a customer complains',
+                points: 15,
+            },
         ],
     },
     {
         id: 'ai_before',
         area: 'ai',
-        prompt: 'Have you implemented AI or automation before?',
+        prompt: 'Have you put AI or automation to work on any shop or office process?',
         type: 'single',
         options: [
             { value: 'yes_working', label: 'Yes, and something is still in use', points: 85 },
@@ -244,10 +302,10 @@ export const SCORED_QUESTIONS = [
     {
         id: 'ai_plan',
         area: 'ai',
-        prompt: 'Do you have a clear plan for how you use AI and automation?',
+        prompt: 'Do you have a clear plan for where AI or automation should take work off the team first?',
         type: 'single',
         options: [
-            { value: 'clear', label: 'Yes, a clear plan', points: 90 },
+            { value: 'clear', label: 'Yes, a clear plan tied to real bottlenecks', points: 90 },
             { value: 'ideas', label: 'Ideas, but no plan', points: 45 },
             { value: 'none', label: 'No plan yet', points: 20 },
         ],
@@ -256,10 +314,10 @@ export const SCORED_QUESTIONS = [
         id: 'interest',
         area: null,
         leadFlagOnly: true,
-        prompt: 'Where are you with interest in starting?',
+        prompt: 'Where is the company with interest in tightening this up?',
         type: 'single',
         options: [
-            { value: 'curious', label: 'Curious but unsure' },
+            { value: 'curious', label: 'Curious, but not sure yet' },
             { value: 'ready', label: 'Ready to start now' },
         ],
     },
@@ -333,18 +391,43 @@ function labelFor(questionId, value) {
 
 export function buildHighlights(answers) {
     const lines = [];
-    if (answers.crm === 'none') lines.push('You said you do not have a CRM.');
-    if (answers.crm === 'clunky') lines.push('Your CRM feels clunky and out of date.');
-    if (answers.dashboard === 'no') lines.push('You do not have a central dashboard of key data.');
-    if (answers.speed_to_lead === 'rarely' || answers.speed_to_lead === 'never') {
-        lines.push('Leads rarely get a response within one minute.');
+    if (answers.rekey_hours === '21_plus') {
+        lines.push('The office spends 21 or more hours a week re-typing the same order details.');
     }
-    if (answers.lead_system === 'no') lines.push('You do not have a consistent lead system.');
-    if (answers.support === 'none') lines.push('Customer support has no structured system.');
-    if (answers.pipeline === 'poor') lines.push('Pipeline tracking is mostly in your head or inbox.');
-    if (answers.ai_plan === 'none') lines.push('There is no clear plan yet for AI and automation.');
-    if (answers.repetitive_hours === '21_plus') {
-        lines.push('You and your team spend 21 or more hours a week on repetitive tasks.');
+    if (answers.quote_speed === 'week_or_more') {
+        lines.push('Quotes often take a week or more, or wait on whoever is available.');
+    }
+    if (answers.lost_quotes === 'often' || answers.lost_quotes === 'unknown') {
+        lines.push('Quote requests often stall, or the team cannot tell how many are lost.');
+    }
+    if (answers.spec_errors === 'often' || answers.spec_errors === 'monthly') {
+        lines.push(
+            'Jobs are starting, or getting part-way through, with the wrong revision or a missing spec often enough to cost real rework.',
+        );
+    }
+    if (answers.status_updates === 'wait') {
+        lines.push('Customer status questions often wait until the right person is free.');
+    }
+    if (answers.scheduling === 'in_head') {
+        lines.push("The production schedule lives mostly in one person's head.");
+    }
+    if (answers.inventory === 'mid_job') {
+        lines.push('Shortages often show up mid-job.');
+    }
+    if (answers.tribal_knowledge === 'pause') {
+        lines.push('If a key person were out for two weeks, a lot of the work would pause or go wrong.');
+    }
+    if (answers.document_control === 'hunt') {
+        lines.push('People still hunt folders, email, or a colleague for the current drawing or spec.');
+    }
+    if (answers.reporting === 'gut') {
+        lines.push('On-time delivery and backlog are mostly known by feel, or when a customer complains.');
+    }
+    if (answers.ai_plan === 'none') {
+        lines.push('There is no clear plan yet for where AI or automation should take work off the team first.');
+    }
+    if (answers.order_systems === 'scattered') {
+        lines.push('Accepted orders still live mostly in email, spreadsheets, or paper.');
     }
     return lines.slice(0, 3);
 }
@@ -354,20 +437,20 @@ export function bandCopy(overall) {
         return {
             band: 'early',
             suggestion:
-                'What this suggests: the basics are still manual or scattered. The useful next step is usually one clear system, not a pile of new tools.',
+                'A lot of the basics still live in inboxes, spreadsheets, or one person\'s head. The useful next step is usually one clear system for orders and status, not a pile of new tools.',
         };
     }
     if (overall < 70) {
         return {
             band: 'mixed',
             suggestion:
-                'What this suggests: some pieces work, and some gaps are costing time. A focused audit can name the highest-leverage fix first.',
+                'Some pieces already work, and some gaps are costing time in quotes, rework, or office chase. A focused review can name the one fix that helps most first.',
         };
     }
     return {
         band: 'strong',
         suggestion:
-            'What this suggests: you already have more structure than most. AI and automation can go deeper on speed, follow-up, and visibility rather than starting from zero.',
+            'The shop already has more structure than most. AI and automation can go deeper on quote speed, status, and handoffs, rather than starting from zero.',
     };
 }
 
@@ -429,6 +512,7 @@ export function fitComplete(answers) {
 
 export function scoredComplete(answers) {
     return SCORED_QUESTIONS.every((q) => {
+        if (q.optional) return true;
         if (q.type === 'multi') return Array.isArray(answers[q.id]) && answers[q.id].length > 0;
         return Boolean(answers[q.id]);
     });
@@ -440,8 +524,9 @@ export function companyComplete(answers) {
 
 /** Payload for optional webhook. No secrets. */
 export function buildResultPayload(answers, scores, fit) {
+    const industryLabel = labelFor('industry', answers.industry);
     return {
-        source: 'corefix-ai-ready',
+        source: 'corefix-ai-ready-manufacturing',
         submittedAt: new Date().toISOString(),
         contact: {
             firstName: String(answers.firstName || '').trim(),
@@ -449,7 +534,7 @@ export function buildResultPayload(answers, scores, fit) {
             email: String(answers.email || '').trim().toLowerCase(),
             company: String(answers.company || '').trim(),
             website: String(answers.website || '').trim(),
-            industry: String(answers.industry || '').trim(),
+            industry: String(industryLabel || answers.industry || '').trim(),
         },
         answers: { ...answers },
         scores: {

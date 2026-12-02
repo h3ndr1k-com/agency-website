@@ -3,6 +3,8 @@ export const SITE = 'https://www.corefix.app';
 export const OG_IMAGE = `${SITE}/og-image.png`;
 export const CAL_URL = 'https://cal.com/corefix.ai/30min';
 export const CTA_LABEL = 'Book a discovery call';
+/** Post-quiz CTA on /ai-ready only. Same Cal.com URL as CTA_LABEL. */
+export const AI_READY_REVIEW_CTA_LABEL = 'Book your free AI readiness review';
 /** Secondary above-the-fold action: same button weight as CTA_LABEL. */
 export const QUIZ_CTA_LABEL = 'AI readiness quiz';
 export const EMAIL = 'hendrik@corefix.app';
@@ -168,10 +170,10 @@ export const ROUTES = {
     },
     '/ai-ready': {
         path: '/ai-ready',
-        title: 'How AI Ready Is Your Business? | CoreFix',
+        title: 'Manufacturer AI Readiness Scorecard | CoreFix',
         description:
-            'AI readiness questionnaire for established firms. Get a scored report by email, then book a discovery call if you want to talk through next steps.',
-        h1: 'How AI ready is your business?',
+            'Manufacturer AI Readiness Scorecard for established shops. Email report on quoting, rework, and busywork. Book your free AI readiness review.',
+        h1: 'Manufacturer AI Readiness Scorecard',
         ogType: 'website',
         ogImage: OG_IMAGE,
     },

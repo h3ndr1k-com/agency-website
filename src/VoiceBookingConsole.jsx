@@ -150,7 +150,6 @@ export default function VoiceBookingConsole({ className = '' }) {
 
     const canDial = status !== 'connecting' && !live;
     const canHangUp = live || status === 'connecting';
-    const bubbleCollapsed = status === 'ended' || (status === 'idle' && messages.length === 0);
 
     const mmss = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
     const statusTone =
@@ -179,9 +178,14 @@ export default function VoiceBookingConsole({ className = '' }) {
                     </span>
                 </div>
 
-                {bubbleCollapsed ? (
+                {/* Speech bubble is always visible — no collapsed/hidden idle state. */}
+                <div className="mx-auto w-full min-w-0 max-w-[420px]">
+                    <SiriWave variant="wave" size={420} renderScale={1.5} aria-hidden="true" />
+                </div>
+
+                <div className="relative mx-auto mt-1 w-full min-w-0 max-w-md text-left">
                     <div
-                        className={`mx-auto mt-6 mb-2 w-full min-w-0 max-w-sm ${canDial ? 'cursor-pointer' : ''}`}
+                        className={`border border-white/25 border-t-2 bg-[#121212] px-4 py-4 sm:px-5 transition-[border-color,box-shadow] duration-300 ${canDial ? 'cursor-pointer' : ''} ${borderTone}`}
                         onClick={canDial ? startCall : undefined}
                         onKeyDown={
                             canDial
@@ -193,7 +197,7 @@ export default function VoiceBookingConsole({ className = '' }) {
                                   }
                                 : undefined
                         }
-                        role={canDial ? 'button' : 'status'}
+                        role={canDial ? 'button' : 'log'}
                         tabIndex={canDial ? 0 : undefined}
                         aria-live="polite"
                         aria-label={
@@ -201,117 +205,77 @@ export default function VoiceBookingConsole({ className = '' }) {
                                 ? 'Call ended. Dial again to start a new voice call.'
                                 : canDial
                                   ? 'Start a voice call with the CoreFix AI agent'
-                                  : 'Voice line standing by'
+                                  : 'Voice conversation'
                         }
                     >
-                        <p className={`mb-4 text-center text-[10px] font-ui uppercase tracking-[0.28em] ${statusTone}`}>
-                            {STATUS_COPY[status]}
-                        </p>
-                        <div
-                            className={`mx-auto h-px w-full max-w-[280px] transition-colors duration-300 ${
-                                status === 'ended'
-                                    ? 'bg-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.45)]'
-                                    : 'bg-white/40 hover:bg-amber-500/80'
-                            }`}
-                            aria-hidden="true"
-                        />
-                        {status === 'ended' && (
-                            <p className="mt-5 text-center text-xs text-zinc-400">Dial again if you want another pass.</p>
-                        )}
-                        {status === 'idle' && !CONFIGURED && (
-                            <p className="mt-5 text-center text-xs text-zinc-400">
-                                Voice line warming up.{' '}
-                                <a
-                                    href={CAL_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="text-amber-500 hover:underline"
-                                >
-                                    Book a call
-                                </a>
-                                {PHONE ? ` or dial ${PHONE}` : ''}.
-                            </p>
-                        )}
-                    </div>
-                ) : (
-                    <>
-                        <div className="mx-auto w-full min-w-0 max-w-[420px]">
-                            <SiriWave variant="wave" size={420} renderScale={1.5} aria-hidden="true" />
+                        <div className="mb-3 flex items-center justify-between gap-3">
+                            <span className="text-[9px] font-ui uppercase tracking-[0.25em] text-amber-500">
+                                CoreFix
+                            </span>
+                            <span className={`text-[9px] font-ui uppercase tracking-[0.25em] ${statusTone}`}>
+                                {STATUS_COPY[status]}
+                            </span>
                         </div>
-
-                        <div className="relative mx-auto mt-1 w-full min-w-0 max-w-md text-left">
-                            <div
-                                className={`border border-white/25 border-t-2 bg-[#121212] px-4 py-4 sm:px-5 transition-[border-color,box-shadow] duration-300 ${canDial ? 'cursor-pointer' : ''} ${borderTone}`}
-                                onClick={canDial ? startCall : undefined}
-                                onKeyDown={
-                                    canDial
-                                        ? (e) => {
-                                              if (e.key === 'Enter' || e.key === ' ') {
-                                                  e.preventDefault();
-                                                  startCall();
-                                              }
-                                          }
-                                        : undefined
-                                }
-                                role={canDial ? 'button' : 'log'}
-                                tabIndex={canDial ? 0 : undefined}
-                                aria-live="polite"
-                                aria-label={
-                                    canDial ? 'Start a voice call with the CoreFix AI agent' : 'Voice conversation'
-                                }
-                            >
-                                <div className="mb-3 flex items-center justify-between gap-3">
-                                    <span className="text-[9px] font-ui uppercase tracking-[0.25em] text-amber-500">
-                                        Corefix
-                                    </span>
-                                    <span className={`text-[9px] font-ui uppercase tracking-[0.25em] ${statusTone}`}>
-                                        {STATUS_COPY[status]}
-                                    </span>
-                                </div>
-                                <div ref={threadRef} className="max-h-36 space-y-3 overflow-y-auto">
-                                    {messages.length === 0 && (
-                                        <p className="text-sm leading-relaxed text-zinc-400">
-                                            {status === 'connecting' && 'Connecting…'}
-                                            {status === 'error' && (
-                                                <>
-                                                    Mic blocked or network hiccup.{' '}
-                                                    <a
-                                                        href={CAL_URL}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        onClick={(e) => e.stopPropagation()}
-                                                        className="text-amber-500 hover:underline"
-                                                    >
-                                                        Book on the calendar
-                                                    </a>
-                                                    {PHONE && <> or call {PHONE}</>}.
-                                                </>
-                                            )}
-                                            {(status === 'listening' || status === 'speaking') && STATUS_COPY[status]}
-                                        </p>
-                                    )}
-                                    {messages.map((msg, i) => (
-                                        <div key={`${msg.role}-${i}`} className={msg.role === 'user' ? 'text-right' : 'text-left'}>
-                                            <span className="font-ui text-[9px] uppercase tracking-[0.2em] text-zinc-400">
-                                                {msg.role === 'assistant' ? 'CoreFix' : 'You'}
-                                            </span>
-                                            <p
-                                                className={`mt-1 text-sm leading-relaxed ${msg.final === false ? 'text-zinc-400' : 'text-zinc-200'}`}
+                        <div ref={threadRef} className="max-h-36 space-y-3 overflow-y-auto">
+                            {messages.length === 0 && (
+                                <p className="text-sm leading-relaxed text-zinc-400">
+                                    {status === 'idle' &&
+                                        (CONFIGURED ? (
+                                            'Tap Dial or this bubble to start a short voice call. It can book straight to the calendar.'
+                                        ) : (
+                                            <>
+                                                Voice line warming up.{' '}
+                                                <a
+                                                    href={CAL_URL}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    onClick={(e) => e.stopPropagation()}
+                                                    className="text-amber-500 hover:underline"
+                                                >
+                                                    Book a call
+                                                </a>
+                                                {PHONE ? ` or dial ${PHONE}` : ''}.
+                                            </>
+                                        ))}
+                                    {status === 'connecting' && 'Connecting…'}
+                                    {status === 'ended' && 'Call ended. Dial again if you want another pass.'}
+                                    {status === 'error' && (
+                                        <>
+                                            Mic blocked or network hiccup.{' '}
+                                            <a
+                                                href={CAL_URL}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                onClick={(e) => e.stopPropagation()}
+                                                className="text-amber-500 hover:underline"
                                             >
-                                                {msg.text}
-                                            </p>
-                                        </div>
-                                    ))}
+                                                Book on the calendar
+                                            </a>
+                                            {PHONE && <> or call {PHONE}</>}.
+                                        </>
+                                    )}
+                                    {(status === 'listening' || status === 'speaking') && STATUS_COPY[status]}
+                                </p>
+                            )}
+                            {messages.map((msg, i) => (
+                                <div key={`${msg.role}-${i}`} className={msg.role === 'user' ? 'text-right' : 'text-left'}>
+                                    <span className="font-ui text-[9px] uppercase tracking-[0.2em] text-zinc-400">
+                                        {msg.role === 'assistant' ? 'CoreFix' : 'You'}
+                                    </span>
+                                    <p
+                                        className={`mt-1 text-sm leading-relaxed ${msg.final === false ? 'text-zinc-400' : 'text-zinc-200'}`}
+                                    >
+                                        {msg.text}
+                                    </p>
                                 </div>
-                            </div>
-                            <span
-                                aria-hidden="true"
-                                className="absolute left-8 -bottom-2 h-0 w-0 border-x-8 border-x-transparent border-t-8 border-t-[#121212]"
-                            />
+                            ))}
                         </div>
-                    </>
-                )}
+                    </div>
+                    <span
+                        aria-hidden="true"
+                        className="absolute left-8 -bottom-2 h-0 w-0 border-x-8 border-x-transparent border-t-8 border-t-[#121212]"
+                    />
+                </div>
 
                 <div className="mt-8 flex items-start justify-center gap-8">
                     <div className="flex flex-col items-center gap-2">

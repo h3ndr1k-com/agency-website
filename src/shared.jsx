@@ -183,10 +183,6 @@ export const Footer = ({ links = FOOTER_NAV }) => (
                         </svg>{' '}
                         COREFIX&reg;
                     </a>
-                    <p className="text-zinc-300 text-sm leading-relaxed mb-8 max-w-sm">
-                        1:1 AI consulting for owners and leadership teams of established businesses above 500k a year in
-                        the US and English-speaking Canada.
-                    </p>
                     <a
                         href={`mailto:${EMAIL}`}
                         className="block py-2.5 text-white font-bold text-base hover:text-amber-500 transition-colors"

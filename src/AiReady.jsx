@@ -149,7 +149,7 @@ export default function AiReadyPage() {
             <p className="mt-8 text-[10px] font-ui uppercase tracking-[0.25em] text-zinc-500">{progressLabel}</p>
 
             {step === 'contact' && (
-                <section className="mt-6 max-w-2xl border border-white/25 bg-[#111] p-4 sm:p-6 space-y-6">
+                <section className="mt-6 max-w-2xl border border-amber-500 bg-[#111] p-4 sm:p-6 space-y-6">
                     <PageH2>Your details</PageH2>
                     <div>
                         <label className={labelClass} htmlFor="firstName">
@@ -200,7 +200,7 @@ export default function AiReadyPage() {
                     <button
                         type="button"
                         onClick={goNextFromContact}
-                        className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-white text-black hover:bg-amber-500 transition-all"
+                        className="relative inline-flex items-center gap-3 px-7 py-4 font-bold text-[11px] font-ui uppercase tracking-[0.2em] bg-amber-500 text-black hover:bg-amber-400 transition-all"
                     >
                         Start questionnaire
                     </button>

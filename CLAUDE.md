@@ -54,7 +54,7 @@ Each section component follows the same pattern:
 ## File Structure
 
 ```
-├── index.html              # HTML shell, Google Fonts, SVG noise overlay
+├── index.html              # HTML shell, Google Fonts, static grain overlay
 ├── src/
 │   ├── main.jsx            # React entry point (StrictMode + createRoot)
 │   ├── App.jsx             # All components (monolithic)
@@ -102,7 +102,7 @@ Additional CSS variables: `--color-grid` controls the background grid pattern op
 
 ### Global noise overlay
 
-`index.html` contains an SVG fractalNoise filter applied as a fixed overlay at `opacity-[0.03]` with `z-50` to add subtle texture. Do not remove this.
+`index.html` paints a fixed grain overlay (`.site-grain`, opacity 0.03, z-index 50, `pointer-events: none`) from the repeating tile `public/grain.webp`. Opacity below 1 keeps the tile on its own composited layer. Keep the grain. Do not swap the tile for a live SVG `feTurbulence` filter, and do not add `will-change: transform` on this full-viewport layer: a traced scroll showed that promotion increased composite time.
 
 ## Fonts
 

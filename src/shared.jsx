@@ -271,7 +271,8 @@ export const SiteNavbar = () => {
     return (
         <nav
             className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b border-white/40 ${
-                scrolled ? 'bg-[#0A0A0A]/90 backdrop-blur-xl' : 'bg-[#0A0A0A]/40 backdrop-blur-md'
+                /* Scrolled bar is already 90% black, and blur under it did not change pixels. */
+                scrolled ? 'bg-[#0A0A0A]/90' : 'bg-[#0A0A0A]/40 backdrop-blur-md'
             }`}
         >
             <div className="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between">

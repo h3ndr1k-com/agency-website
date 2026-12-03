@@ -2,6 +2,7 @@ import PageShell, { Prose, PageH2 } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
 import { EMAIL, LINKEDIN_URL } from './seo.js';
 import Capabilities from './Capabilities.jsx';
+import KineticGrid from './KineticGrid.jsx';
 
 // Quote text and attribution restored verbatim from e0d5855
 // ("Add Evan Gutman testimonial with Evitas AI logo"), src/App.jsx.
@@ -93,16 +94,19 @@ export default function AboutPage() {
                 </p>
             </Prose>
 
-            <PageH2>Testimonials</PageH2>
-            <div
-                className={`grid gap-6 ${
-                    testimonials.length > 1 ? 'max-w-5xl md:grid-cols-2' : 'max-w-xl'
-                }`}
-            >
-                {testimonials.map((item) => (
-                    <TestimonialCard key={item.name} item={item} />
-                ))}
-            </div>
+            <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden border-y border-white/15 py-16 md:py-24 mt-16">
+                <KineticGrid />
+                <div className="relative z-10 max-w-[1400px] mx-auto px-6 grid md:grid-cols-2 gap-10 md:gap-16 items-start">
+                    <h2 className="text-4xl md:text-6xl lg:text-7xl font-display text-white tracking-tight leading-[0.95] uppercase">
+                        Testimonials
+                    </h2>
+                    <div className="flex flex-col gap-6">
+                        {testimonials.map((item) => (
+                            <TestimonialCard key={item.name} item={item} />
+                        ))}
+                    </div>
+                </div>
+            </section>
 
             <Capabilities />
 

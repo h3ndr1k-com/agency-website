@@ -26,6 +26,7 @@ export default function PageShell({
     showCta = true,
     narrow = false,
     heroImage,
+    subtitle,
 }) {
     const meta = ROUTES[path] || ROUTES['/'];
     const backgroundSrc = heroImage || PAGE_HERO_IMAGES[path] || DEFAULT_HERO_IMAGE;
@@ -57,6 +58,9 @@ export default function PageShell({
                         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-[-0.02em] leading-[1.05] max-w-4xl">
                             {meta.h1}
                         </h1>
+                        {subtitle ? (
+                            <p className="mt-5 text-zinc-200 text-base md:text-lg max-w-3xl">{subtitle}</p>
+                        ) : null}
                     </div>
                 </section>
                 <div

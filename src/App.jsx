@@ -202,6 +202,40 @@ const Process = () => {
     );
 };
 
+const WorkWithMe = () => (
+    <section id="work-with-me" className="py-24 md:py-32 border-b border-white/15">
+        <div className="max-w-[1400px] mx-auto px-6">
+            <SectionLabel>Work with me</SectionLabel>
+            <h2 className="mt-8 text-4xl md:text-6xl font-bold text-white tracking-[-0.03em] leading-[0.95] max-w-3xl">
+                Same work as the steps above.
+            </h2>
+            <p className="mt-6 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                Discovery call, AI audit, setup, monthly maintenance. Prices are not on this site yet. Scope and fee
+                are confirmed before any paid work.
+            </p>
+            <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                I do not sell a generic chatbot as a strategy. I do not pretend a weekend of tool logins is an
+                &quot;AI transformation.&quot; I do not take on work that should be a law firm, an accounting firm, or
+                a 50-person consultancy.
+            </p>
+            <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                I live in Montreal. CoreFix is the name I work under. I help established businesses above about 500k a
+                year find the busywork that eats their week and automate it.
+            </p>
+            <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                I have worked in mergers and acquisitions and in high-ticket sales. That is where I learned how a whole
+                business works: the operations, the sales, and the money. If you are new to me, that is the part to
+                know.
+            </p>
+            <div className="mt-8">
+                <CornerButton to="/services" filled={false}>
+                    Full process <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </CornerButton>
+            </div>
+        </div>
+    </section>
+);
+
 const WhyMe = () => {
     const ref = useRef(null);
     const attributes = ['1:1', 'Remote', 'Clear plan', 'No theatre'];
@@ -286,7 +320,7 @@ const FAQ = () => {
                     <div className="flex flex-col justify-between">
                         <div>
                             <h2 className="text-4xl md:text-6xl lg:text-7xl font-display text-white tracking-tight leading-[0.95] uppercase mb-8">
-                                Before you book
+                                Q and A
                             </h2>
                             <p className="text-zinc-300 text-sm leading-relaxed max-w-md">
                                 Plain answers. No invented client counts, no rank claims, no hard sell at the end of a
@@ -476,10 +510,11 @@ export default function App() {
                 <Hero />
                 <LogosBand />
                 <Process />
+                <WorkWithMe />
                 <WhyMe />
-                <FAQ />
                 <GuidesPreview />
                 <Contact />
+                <FAQ />
             </main>
             <Footer />
         </div>

@@ -311,7 +311,7 @@ const FAQ = () => {
                     <div className="flex flex-col justify-between">
                         <div>
                             <h2 className="text-4xl md:text-6xl lg:text-7xl font-display text-white tracking-tight leading-[0.95] uppercase mb-8">
-                                Before you book
+                                Q and A
                             </h2>
                             <p className="text-zinc-300 text-sm leading-relaxed max-w-md">
                                 Plain answers. No invented client counts, no rank claims, no hard sell at the end of a

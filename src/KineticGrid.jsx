@@ -9,6 +9,8 @@ const INFLUENCE_RADIUS = 260;
 const MAX_WARP = 24;
 const DOT_SPACING = 28;
 const LERP_SPEED = 0.08;
+const SETTLE_EPS = 0.25;
+const POINTER_IDLE = -9000;
 
 const LINE_BASE = { r: 255, g: 255, b: 255, a: 0.13 };
 const NODE_BASE_RADIUS = 1.8;
@@ -241,15 +243,27 @@ export default function KineticGrid({ className = '' }) {
             const t = targetMouseRef.current;
             m.x = lerpN(m.x, t.x, LERP_SPEED);
             m.y = lerpN(m.y, t.y, LERP_SPEED);
-            const mouseActive = t.x > -9000;
+            const dx = t.x - m.x;
+            const dy = t.y - m.y;
+            if (dx * dx + dy * dy <= SETTLE_EPS) {
+                m.x = t.x;
+                m.y = t.y;
+            }
+            const pointerInside = t.x > POINTER_IDLE;
             const hasRipples = ripplesRef.current.length > 0;
-            // Idle visible sections: one static paint, no perpetual RAF (scroll jank).
-            if (!mouseActive && !hasRipples) {
+            // A still pointer does not change the picture. Keep painting only while
+            // the warp is catching up or a click ripple is alive, otherwise scroll
+            // has to composite a full-section canvas on every frame.
+            if (!pointerInside && !hasRipples) {
                 draw(now, false);
                 rafRef.current = 0;
                 return;
             }
             draw(now, true);
+            if (m.x === t.x && m.y === t.y && ripplesRef.current.length === 0) {
+                rafRef.current = 0;
+                return;
+            }
             rafRef.current = requestAnimationFrame(animate);
         };
         rafRef.current = requestAnimationFrame(animate);
@@ -274,8 +288,14 @@ export default function KineticGrid({ className = '' }) {
             const ctx = canvas.getContext('2d');
             if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             sizeRef.current = { w, h };
-            if (reduceRef.current) {
-                draw(performance.now(), false);
+            // Assigning canvas width clears the bitmap. With the loop stopped,
+            // a resize of a settled grid would stay blank until the next pointer event.
+            const onScreen = rect.bottom > -80 && rect.top < (window.innerHeight || 0) + 80;
+            if (visibleRef.current || onScreen) {
+                const showWarp =
+                    !reduceRef.current &&
+                    (targetMouseRef.current.x > POINTER_IDLE || ripplesRef.current.length > 0);
+                draw(performance.now(), showWarp);
             }
         };
 
@@ -292,9 +312,21 @@ export default function KineticGrid({ className = '' }) {
             if (!visibleRef.current || reduceRef.current) return;
             const { x, y, rect } = localPoint(e);
             if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+                const busy = targetMouseRef.current.x > POINTER_IDLE || rafRef.current || ripplesRef.current.length > 0;
+                if (!busy) return;
                 targetMouseRef.current = { x: -9999, y: -9999 };
+                mouseRef.current = { x: -9999, y: -9999 };
+                if (ripplesRef.current.length === 0) {
+                    stopLoop();
+                    draw(performance.now(), false);
+                    return;
+                }
+                startLoop();
                 return;
             }
+            if (mouseRef.current.x <= POINTER_IDLE) mouseRef.current = { x, y };
+            const prev = targetMouseRef.current;
+            if (prev.x === x && prev.y === y && !rafRef.current && ripplesRef.current.length === 0) return;
             targetMouseRef.current = { x, y };
             startLoop();
         };
@@ -336,9 +368,11 @@ export default function KineticGrid({ className = '' }) {
             ([entry]) => {
                 visibleRef.current = entry.isIntersecting;
                 if (entry.isIntersecting) {
-                    // Paint once when entering view; RAF only starts on pointer activity.
-                    draw(performance.now(), false);
-                    if (!reduceRef.current) startLoop();
+                    const active =
+                        !reduceRef.current &&
+                        (targetMouseRef.current.x > POINTER_IDLE || ripplesRef.current.length > 0);
+                    if (active) startLoop();
+                    else draw(performance.now(), false);
                 } else {
                     stopLoop();
                 }

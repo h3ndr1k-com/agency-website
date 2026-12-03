@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageShell, { Prose, PageH2 } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
-import { EMAIL, LINKEDIN_URL } from './seo.js';
 
 export default function AboutPage() {
     return (
@@ -44,26 +43,6 @@ export default function AboutPage() {
             </div>
 
             <PageH2>Contact</PageH2>
-            <Prose>
-                <p>
-                    Email:{' '}
-                    <a href={`mailto:${EMAIL}`} className="text-amber-500 hover:text-white">
-                        {EMAIL}
-                    </a>
-                </p>
-                <p>
-                    LinkedIn:{' '}
-                    <a
-                        href={LINKEDIN_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-amber-500 hover:text-white"
-                    >
-                        linkedin.com/in/hendrikcorefix
-                    </a>
-                </p>
-                <p>No street address and no phone are published. Booking is through the discovery call link below.</p>
-            </Prose>
 
             <div className="mt-10">
                 <BookingCta />

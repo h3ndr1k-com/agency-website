@@ -222,6 +222,11 @@ const WorkWithMe = () => (
                 I live in Montreal. CoreFix is the name I work under. I help established businesses above about 500k a
                 year find the busywork that eats their week and automate it.
             </p>
+            <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                I have worked in mergers and acquisitions and in high-ticket sales. That is where I learned how a whole
+                business works: the operations, the sales, and the money. If you are new to me, that is the part to
+                know.
+            </p>
             <div className="mt-8">
                 <CornerButton to="/services" filled={false}>
                     Full process <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />

@@ -76,8 +76,12 @@ export default function AboutPage() {
                         <Prose>
                             <p>
                                 I help established businesses above about 500k a year find the busywork that eats their
-                                week and automate it. I have worked in mergers and acquisitions and in high-ticket
-                                sales, so I look at operations, sales, and the money together.
+                                week and automate it.
+                            </p>
+                            <p>
+                                I have worked in mergers and acquisitions and in high-ticket sales. That is where I
+                                learned how a whole business works: the operations, the sales, and the money. If you are
+                                new to me, that is the part to know.
                             </p>
                             <p>
                                 I live in Montreal. CoreFix is the name I work under. I am a builder, a musician, and a

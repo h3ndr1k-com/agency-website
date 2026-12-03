@@ -190,6 +190,9 @@ export const Footer = ({ links = FOOTER_NAV }) => (
                     >
                         HENDRIK@COREFIX.APP
                     </a>
+                    <p className="text-zinc-400 text-sm leading-relaxed mt-2">
+                        No street address and no phone are published.
+                    </p>
                     <a
                         href={CAL_URL}
                         target="_blank"

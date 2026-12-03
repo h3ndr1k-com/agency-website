@@ -1,6 +1,5 @@
-import PageShell, { Prose, PageH2 } from './PageShell.jsx';
+import PageShell, { Prose } from './PageShell.jsx';
 import { BookingCta, SectionLabel } from './shared.jsx';
-import { EMAIL, LINKEDIN_URL } from './seo.js';
 import Capabilities from './Capabilities.jsx';
 import KineticGrid from './KineticGrid.jsx';
 
@@ -109,29 +108,7 @@ export default function AboutPage() {
 
             <Capabilities />
 
-            <PageH2>Contact</PageH2>
-            <Prose>
-                <p>
-                    Email:{' '}
-                    <a href={`mailto:${EMAIL}`} className="text-amber-500 hover:text-white">
-                        {EMAIL}
-                    </a>
-                </p>
-                <p>
-                    LinkedIn:{' '}
-                    <a
-                        href={LINKEDIN_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-amber-500 hover:text-white"
-                    >
-                        linkedin.com/in/hendrikcorefix
-                    </a>
-                </p>
-                <p>No street address and no phone are published. Booking is through the discovery call link below.</p>
-            </Prose>
-
-            <div className="mt-10">
+            <div className="mt-16">
                 <BookingCta />
             </div>
         </PageShell>

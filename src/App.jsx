@@ -202,6 +202,31 @@ const Process = () => {
     );
 };
 
+const WorkWithMe = () => (
+    <section id="work-with-me" className="py-24 md:py-32 border-b border-white/15">
+        <div className="max-w-[1400px] mx-auto px-6">
+            <SectionLabel>Work with me</SectionLabel>
+            <h2 className="mt-8 text-4xl md:text-6xl font-bold text-white tracking-[-0.03em] leading-[0.95] max-w-3xl">
+                Same work as the steps above.
+            </h2>
+            <p className="mt-6 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                Discovery call, AI audit, setup, monthly maintenance. Prices are not on this site yet. Scope and fee
+                are confirmed before any paid work.
+            </p>
+            <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                I do not sell a generic chatbot as a strategy. I do not pretend a weekend of tool logins is an
+                &quot;AI transformation.&quot; I do not take on work that should be a law firm, an accounting firm, or
+                a 50-person consultancy.
+            </p>
+            <div className="mt-8">
+                <CornerButton to="/services" filled={false}>
+                    Full process <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </CornerButton>
+            </div>
+        </div>
+    </section>
+);
+
 const WhyMe = () => {
     const ref = useRef(null);
     const attributes = ['1:1', 'Remote', 'Clear plan', 'No theatre'];
@@ -476,10 +501,11 @@ export default function App() {
                 <Hero />
                 <LogosBand />
                 <Process />
+                <WorkWithMe />
                 <WhyMe />
-                <FAQ />
                 <GuidesPreview />
                 <Contact />
+                <FAQ />
             </main>
             <Footer />
         </div>

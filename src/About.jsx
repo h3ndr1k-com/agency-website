@@ -1,5 +1,5 @@
 import PageShell, { Prose, PageH2 } from './PageShell.jsx';
-import { BookingCta } from './shared.jsx';
+import { BookingCta, SectionLabel } from './shared.jsx';
 import { EMAIL, LINKEDIN_URL } from './seo.js';
 import Capabilities from './Capabilities.jsx';
 import KineticGrid from './KineticGrid.jsx';
@@ -70,29 +70,24 @@ export default function AboutPage() {
                         decoding="async"
                     />
                 </div>
-                <Prose>
-                    <p>
-                        I live in Montreal. CoreFix is the name I work under. I help established businesses above about
-                        500k a year find and automate the busywork that eats their week.
-                    </p>
-                    <p>
-                        I am a builder. I have built AI tools inside a real manufacturing operation. I like building
-                        things for other people. I am a musician and a father.
-                    </p>
-                </Prose>
+                <div>
+                    <SectionLabel>Work with me</SectionLabel>
+                    <div className="mt-8">
+                        <Prose>
+                            <p>
+                                I help established businesses above about 500k a year find the busywork that eats their
+                                week and automate it. I have worked in mergers and acquisitions and in high-ticket
+                                sales, so I look at operations, sales, and the money together.
+                            </p>
+                            <p>
+                                I live in Montreal. CoreFix is the name I work under. I am a builder, a musician, and a
+                                father. I have built AI tools inside a real manufacturing operation, and I like building
+                                things for other people.
+                            </p>
+                        </Prose>
+                    </div>
+                </div>
             </div>
-
-            <PageH2>Why work with me</PageH2>
-            <Prose>
-                <p>
-                    I have worked in mergers and acquisitions and in high-ticket sales. That is where I learned how a
-                    whole business works: the operations, the sales, and the money.
-                </p>
-                <p>
-                    If you have never worked with me, start there. I look at the business as a whole, not at one tool
-                    in isolation.
-                </p>
-            </Prose>
 
             <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden border-y border-white/15 py-16 md:py-24 mt-16">
                 <KineticGrid />

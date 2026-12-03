@@ -218,6 +218,10 @@ const WorkWithMe = () => (
                 &quot;AI transformation.&quot; I do not take on work that should be a law firm, an accounting firm, or
                 a 50-person consultancy.
             </p>
+            <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                I live in Montreal. CoreFix is the name I work under. I help established businesses above about 500k a
+                year find the busywork that eats their week and automate it.
+            </p>
             <div className="mt-8">
                 <CornerButton to="/services" filled={false}>
                     Full process <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />

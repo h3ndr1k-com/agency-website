@@ -5,7 +5,6 @@ import {
     CAL_URL,
     CTA_LABEL,
     QUIZ_CTA_LABEL,
-    EMAIL,
     LINKEDIN_URL,
     PRIMARY_NAV,
     FOOTER_NAV,
@@ -184,13 +183,7 @@ export const Footer = ({ links = FOOTER_NAV }) => (
                         </svg>{' '}
                         COREFIX&reg;
                     </a>
-                    <a
-                        href={`mailto:${EMAIL}`}
-                        className="block py-2.5 text-white font-bold text-base hover:text-amber-500 transition-colors"
-                    >
-                        HENDRIK@COREFIX.APP
-                    </a>
-                    <p className="text-zinc-400 text-sm leading-relaxed mt-2">
+                    <p className="text-zinc-400 text-sm leading-relaxed">
                         No street address and no phone are published.
                     </p>
                     <a

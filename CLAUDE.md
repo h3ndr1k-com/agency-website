@@ -54,7 +54,7 @@ Each section component follows the same pattern:
 ## File Structure
 
 ```
-├── index.html              # HTML shell, Google Fonts, SVG noise overlay
+├── index.html              # HTML shell, Google Fonts, static noise tile
 ├── src/
 │   ├── main.jsx            # React entry point (StrictMode + createRoot)
 │   ├── App.jsx             # All components (monolithic)
@@ -102,7 +102,7 @@ Additional CSS variables: `--color-grid` controls the background grid pattern op
 
 ### Global noise overlay
 
-`index.html` contains an SVG fractalNoise filter applied as a fixed overlay at `opacity-[0.03]` with `z-50` to add subtle texture. Do not remove this.
+`index.html` paints a fixed grain overlay at opacity 0.035 and z-index 50 from the repeating tile `/img/noise-tile.png` (`background-size: 128px 128px`, `pointer-events: none`). Keep this tile. Do not replace it with a live SVG `feTurbulence` filter.
 
 ## Fonts
 

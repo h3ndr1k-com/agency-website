@@ -27,14 +27,14 @@ const DEGREES_PER_TICK = (MAX_DEG - MIN_DEG) / TOTAL_TICKS;
 const AXIS_THRESHOLD = 10;
 
 const POSITIONS = [
-    { top: '6%', left: '4%' },
-    { top: '6%', right: '4%' },
-    { top: '28%', left: '2%' },
-    { top: '28%', right: '2%' },
-    { top: '52%', left: '4%' },
-    { top: '52%', right: '4%' },
-    { top: '76%', left: '8%' },
-    { top: '76%', right: '8%' },
+    { top: '12%', left: '5%' },
+    { top: '12%', right: '5%' },
+    { top: '32%', left: '4%' },
+    { top: '32%', right: '4%' },
+    { top: '56%', left: '6%' },
+    { top: '56%', right: '6%' },
+    { top: '78%', left: '10%' },
+    { top: '78%', right: '10%' },
 ];
 
 function KnobTick({ currentRotation, angle }) {
@@ -234,26 +234,40 @@ export default function Capabilities() {
     const ticks = Array.from({ length: TOTAL_TICKS + 1 });
 
     return (
-        <section ref={stageRef} className="mt-16 md:mt-24" aria-labelledby="built-heading">
-            <h2 id="built-heading" className="text-2xl md:text-3xl font-bold text-white tracking-[-0.02em] mb-4">
-                Already built
-            </h2>
-            <p className="text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl mb-10">
-                Services and tools I have already built. Scroll or drag the dial to bring the next one in.
-            </p>
+        <section
+            ref={stageRef}
+            className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden mt-16 md:mt-24"
+            aria-labelledby="built-heading"
+        >
+            <div className="max-w-[1400px] mx-auto px-6">
+                <h2 id="built-heading" className="text-2xl md:text-3xl font-bold text-white tracking-[-0.02em] mb-4">
+                    Already built
+                </h2>
+                <p className="text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                    Services and tools I have already built. Scroll or drag the dial to bring the next one in.
+                </p>
+            </div>
 
-            <div className="relative md:min-h-[560px]">
-                <ul className="relative z-20 grid grid-cols-2 gap-2 list-none p-0 m-0 md:block">
+            <div className="relative mt-8 min-h-[720px] md:min-h-[78vh]">
+                <img
+                    src="/img/mountain-path-1920.jpg"
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover grayscale contrast-125 brightness-75"
+                    loading="lazy"
+                    decoding="async"
+                />
+                <div className="absolute inset-0 bg-[#0A0A0A]/50" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A]/20 to-[#0A0A0A]" />
+
+                <ul className="absolute inset-0 z-20 hidden md:block list-none p-0 m-0">
                     {CAPABILITIES.map((label, i) => {
                         const shown = reduceMotion || i < revealCount;
                         const pos = POSITIONS[i];
                         return (
                             <li
                                 key={label}
-                                className={`md:absolute md:w-max md:max-w-[230px] transition-all duration-700 ease-out ${
-                                    shown
-                                        ? 'md:opacity-100 md:scale-100'
-                                        : 'md:opacity-0 md:scale-90 md:pointer-events-none'
+                                className={`absolute w-max max-w-[240px] transition-all duration-700 ease-out ${
+                                    shown ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none'
                                 }`}
                                 style={{
                                     top: pos.top,
@@ -261,7 +275,7 @@ export default function Capabilities() {
                                     right: pos.right ?? 'auto',
                                 }}
                             >
-                                <span className="flex items-center gap-2 min-h-[44px] px-3 py-2 bg-black/60 border border-white/30 text-white text-[10px] md:text-xs font-ui uppercase tracking-[0.12em]">
+                                <span className="flex items-center gap-2 min-h-[44px] px-3 py-2 bg-black/60 border border-white/30 text-white text-xs font-ui uppercase tracking-[0.12em]">
                                     <span className="w-1.5 h-1.5 bg-amber-500 flex-shrink-0" />
                                     {label}
                                 </span>
@@ -339,6 +353,17 @@ export default function Capabilities() {
                         </div>
                     </div>
                 </div>
+
+                <ul className="relative z-20 grid grid-cols-2 gap-2 list-none p-0 m-0 px-6 pb-10 md:hidden">
+                    {CAPABILITIES.map((label) => (
+                        <li key={label}>
+                            <span className="flex items-center gap-2 min-h-[44px] px-3 py-2 bg-black/60 border border-white/30 text-white text-[10px] font-ui uppercase tracking-[0.12em]">
+                                <span className="w-1.5 h-1.5 bg-amber-500 flex-shrink-0" />
+                                {label}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

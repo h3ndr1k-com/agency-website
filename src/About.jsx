@@ -12,19 +12,49 @@ const EVAN_TESTIMONIAL = {
     name: 'Evan Gutman',
     role: 'Evitas AI',
     logo: '/evitas-ai-logo-white.png',
+    logoAlt: 'Evitas AI logo',
 };
 
 /*
  * TODO: Manufacturing client testimonial.
  * git history has no quote from that client that can be shown without
- * naming the company or its tools. The slot below is a placeholder only.
- * Do not invent quote text. Attribution stays "Operations lead, manufacturing company".
+ * naming the company or its tools. Leave quote empty until a real,
+ * non-identifying line exists. Do not invent quote text.
+ * Attribution stays "Operations lead, manufacturing company".
  */
+const MANUFACTURING_TESTIMONIAL = {
+    quote: '',
+    name: 'Operations lead, manufacturing company',
+};
+
+function TestimonialCard({ item }) {
+    return (
+        <figure className="border border-white/20 bg-[#0A0A0A] p-6 md:p-8">
+            {item.title ? <p className="text-white font-bold text-base leading-snug mb-4">{item.title}</p> : null}
+            <blockquote>
+                <p className="text-zinc-300 text-sm md:text-base leading-relaxed">{item.quote}</p>
+            </blockquote>
+            <figcaption className="mt-6 pt-6 border-t border-white/15 flex items-center gap-4">
+                <div>
+                    <div className="text-white font-bold text-sm">{item.name}</div>
+                    {item.role ? (
+                        <div className="text-zinc-400 text-[10px] font-ui uppercase tracking-[0.18em] mt-1">
+                            {item.role}
+                        </div>
+                    ) : null}
+                </div>
+                {item.logo ? (
+                    <img src={item.logo} alt={item.logoAlt || ''} className="h-5 w-auto ml-auto opacity-90" />
+                ) : null}
+            </figcaption>
+        </figure>
+    );
+}
 
 const SUBTITLE = 'AI growth architect, YouTube educator, speaker';
 
 export default function AboutPage() {
-    const evan = EVAN_TESTIMONIAL;
+    const testimonials = [EVAN_TESTIMONIAL, MANUFACTURING_TESTIMONIAL].filter((item) => item.quote.trim());
     return (
         <PageShell path="/about" label="About" showCta={false} subtitle={SUBTITLE}>
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
@@ -64,32 +94,14 @@ export default function AboutPage() {
             </Prose>
 
             <PageH2>Testimonials</PageH2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl">
-                <figure className="border border-white/20 bg-[#0A0A0A] p-6 md:p-8">
-                    <p className="text-white font-bold text-base leading-snug mb-4">{evan.title}</p>
-                    <blockquote>
-                        <p className="text-zinc-300 text-sm md:text-base leading-relaxed">{evan.quote}</p>
-                    </blockquote>
-                    <figcaption className="mt-6 pt-6 border-t border-white/15 flex items-center gap-4">
-                        <div>
-                            <div className="text-white font-bold text-sm">{evan.name}</div>
-                            <div className="text-zinc-400 text-[10px] font-ui uppercase tracking-[0.18em] mt-1">
-                                {evan.role}
-                            </div>
-                        </div>
-                        <img src={evan.logo} alt="Evitas AI logo" className="h-5 w-auto ml-auto opacity-90" />
-                    </figcaption>
-                </figure>
-
-                <figure className="border border-dashed border-white/30 bg-[#0A0A0A] p-6 md:p-8">
-                    <p className="text-[10px] font-ui uppercase tracking-[0.2em] text-amber-500 mb-4">Placeholder</p>
-                    <p className="text-zinc-400 text-sm md:text-base leading-relaxed">
-                        Quote not on file. Nothing is invented here.
-                    </p>
-                    <figcaption className="mt-6 pt-6 border-t border-white/15 text-white font-bold text-sm">
-                        Operations lead, manufacturing company
-                    </figcaption>
-                </figure>
+            <div
+                className={`grid gap-6 ${
+                    testimonials.length > 1 ? 'max-w-5xl md:grid-cols-2' : 'max-w-xl'
+                }`}
+            >
+                {testimonials.map((item) => (
+                    <TestimonialCard key={item.name} item={item} />
+                ))}
             </div>
 
             <Capabilities />

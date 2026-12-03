@@ -162,7 +162,7 @@ export const ROUTES = {
         path: '/about',
         title: 'About Hendrik Kaiser, AI growth architect, YouTube educator, speaker | CoreFix',
         description:
-            'I am Hendrik Kaiser, AI growth architect, YouTube educator, speaker. I live in Montreal. CoreFix is the name I work under. I help established businesses above about 500k a year find and automate the busywork that eats their week.',
+            'AI growth architect, YouTube educator, and speaker in Montreal. I help established businesses automate the busywork that eats their week.',
         h1: 'I am Hendrik Kaiser',
         ogType: 'website',
         ogImage: OG_IMAGE,

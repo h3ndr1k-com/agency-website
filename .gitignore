@@ -28,3 +28,6 @@ api/_not-found.html
 .vercel
 .env*.local
 .env*
+
+# Local Claude Code settings (per machine, never shared)
+.claude/settings.local.json

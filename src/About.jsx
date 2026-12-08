@@ -51,7 +51,7 @@ function TestimonialCard({ item }) {
     );
 }
 
-const SUBTITLE = 'AI growth architect, YouTube educator, speaker';
+const SUBTITLE = 'AI Consulting Audit. YouTube educator and speaker.';
 
 export default function AboutPage() {
     const testimonials = [EVAN_TESTIMONIAL, MANUFACTURING_TESTIMONIAL].filter((item) => item.quote.trim());
@@ -70,12 +70,13 @@ export default function AboutPage() {
                     />
                 </div>
                 <div>
-                    <SectionLabel>Work with me</SectionLabel>
+                    <SectionLabel>The audit</SectionLabel>
                     <div className="mt-8">
                         <Prose>
                             <p>
-                                I help established businesses above about 500k a year find the busywork that eats their
-                                week and automate it.
+                                I run a paid AI Consulting Audit for manufacturers and other established businesses
+                                above about 500k a year. I interview the owner and the key people, then map where
+                                manual work and spreadsheets leak money.
                             </p>
                             <p>
                                 I have worked in mergers and acquisitions and in high-ticket sales. That is where I

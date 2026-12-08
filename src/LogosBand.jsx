@@ -55,8 +55,7 @@ export default function LogosBand() {
                     id="logos-band-heading"
                     className="mb-10 text-center text-sm md:text-base font-medium text-zinc-400 leading-relaxed"
                 >
-                    You already pay for a stack of AI tools. The gap is knowing which one to use where, so you save
-                    time and money.
+                    The audit looks at the tools you already pay for, and at the manual work beside them.
                 </p>
                 <div className="mx-auto max-w-lg">
                     <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 list-none m-0 p-0">

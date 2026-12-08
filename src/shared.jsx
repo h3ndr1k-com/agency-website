@@ -184,7 +184,8 @@ export const Footer = ({ links = FOOTER_NAV }) => (
                         COREFIX&reg;
                     </a>
                     <p className="text-zinc-400 text-sm leading-relaxed">
-                        No street address and no phone are published.
+                        Paid AI Consulting Audit for manufacturers and other established businesses. No street address
+                        and no phone are published.
                     </p>
                     <a
                         href={CAL_URL}
@@ -291,7 +292,7 @@ export const SiteNavbar = () => {
                     href={CAL_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hidden md:inline-flex relative items-center px-5 py-3 bg-amber-500 text-black font-semibold text-[10px] font-ui uppercase tracking-[0.12em] hover:bg-zinc-300 transition-all duration-200 group max-w-[220px] text-center leading-tight"
+                    className="hidden md:inline-flex relative items-center px-4 py-3 bg-amber-500 text-black font-semibold text-[10px] font-ui uppercase tracking-[0.08em] hover:bg-zinc-300 transition-all duration-200 group text-center leading-tight max-w-[12.5rem] lg:max-w-none"
                 >
                     <span className="absolute -top-[2px] -left-[2px] w-2.5 h-2.5 border-t-2 border-l-2 border-white opacity-0 group-hover:opacity-100 transition-opacity" />
                     <span className="absolute -bottom-[2px] -right-[2px] w-2.5 h-2.5 border-b-2 border-r-2 border-white opacity-0 group-hover:opacity-100 transition-opacity" />

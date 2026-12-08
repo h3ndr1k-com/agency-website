@@ -18,7 +18,7 @@ const FALLBACK = `<!doctype html>
 <body>
   <h1>Page not found</h1>
   <p>That URL is not part of CoreFix.</p>
-  <p><a href="/">Home</a> · <a href="https://cal.com/corefix.ai/30min">Book a discovery call</a></p>
+  <p><a href="/">Home</a> · <a href="https://cal.com/corefix.ai/30min">Book a 20 minute scope call</a></p>
 </body>
 </html>`;
 

@@ -29,10 +29,10 @@ export function InsightsIndex() {
     );
 }
 
-function InsightShell({ path, children }) {
+function InsightShell({ path, children, reviewed }) {
     return (
         <PageShell path={path} label="Guide" narrow>
-            <AuthorByline />
+            <AuthorByline reviewed={reviewed} />
             {children}
             <div className="mt-14">
                 <BookingCta />
@@ -43,7 +43,7 @@ function InsightShell({ path, children }) {
                 </Link>
                 {' · '}
                 <Link to="/services" className="text-amber-500 hover:text-white">
-                    How I work
+                    The audit
                 </Link>
             </p>
         </PageShell>
@@ -140,26 +140,27 @@ export function InsightPrivacy() {
 
 export function InsightCost() {
     return (
-        <InsightShell path="/insights/ai-consultant-cost">
+        <InsightShell path="/insights/ai-consultant-cost" reviewed="8 Dec 2026">
             <Prose>
                 <p>
                     There is no single market price. Enterprise firms, marketplaces, and independent consultants charge
-                    very different amounts, and a lot of public pages are listicles. Here is how I scope the work for
-                    clients in the US and Canada, and the questions I would ask any other consultant. I am not
-                    publishing prices on this site right now.
+                    very different amounts, and a lot of public pages are listicles. Here is the range I publish for
+                    the CoreFix audit, and the questions I would ask any other consultant.
                 </p>
             </Prose>
 
             <PageH2>How CoreFix is scoped</PageH2>
             <Prose>
                 <ul className="list-disc pl-5 space-y-2">
-                    <li>Discovery call</li>
-                    <li>AI audit</li>
-                    <li>Setup</li>
-                    <li>Monthly maintenance</li>
+                    <li>AI Consulting Audit, $5,000 to $10,000</li>
+                    <li>Interviews with the owner and the key people</li>
+                    <li>A map of where manual work and spreadsheets leak money</li>
+                    <li>A scorecard with the cost of each problem and the ROI of fixing it</li>
                 </ul>
                 <p>
-                    Scope and fee are confirmed before any paid work. The canonical process is on{' '}
+                    The audit stands on its own. Implementation is scoped and priced separately after the scorecard. I
+                    am not publishing a menu of build prices, and I am not publishing invented market averages. The
+                    process is on{' '}
                     <Link to="/services" className="text-amber-500 hover:text-white">
                         /services
                     </Link>

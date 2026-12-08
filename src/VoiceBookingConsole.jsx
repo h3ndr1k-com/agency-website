@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { PhoneOff, Phone } from 'lucide-react';
 import { LiquidGlassButton } from './LiquidGlassButton.jsx';
 import SiriWave from './SiriWave.jsx';
-import { CAL_URL } from './seo.js';
+import { CAL_URL, CTA_LABEL } from './seo.js';
 
 const PUBLIC_KEY = import.meta.env.VITE_VAPI_PUBLIC_KEY;
 const ASSISTANT_ID = import.meta.env.VITE_VAPI_ASSISTANT_ID;
@@ -232,7 +232,7 @@ export default function VoiceBookingConsole({ className = '' }) {
                                                     onClick={(e) => e.stopPropagation()}
                                                     className="text-amber-500 hover:underline"
                                                 >
-                                                    Book a call
+                                                    {CTA_LABEL}
                                                 </a>
                                                 {PHONE ? ` or dial ${PHONE}` : ''}.
                                             </>
@@ -249,7 +249,7 @@ export default function VoiceBookingConsole({ className = '' }) {
                                                 onClick={(e) => e.stopPropagation()}
                                                 className="text-amber-500 hover:underline"
                                             >
-                                                Book on the calendar
+                                                {CTA_LABEL}
                                             </a>
                                             {PHONE && <> or call {PHONE}</>}.
                                         </>

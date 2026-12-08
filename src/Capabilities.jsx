@@ -244,7 +244,8 @@ export default function Capabilities() {
                     Already built
                 </h2>
                 <p className="text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
-                    Services and tools I have already built. Scroll or drag the dial to bring the next one in.
+                    Examples of implementation, not the offer. The paid product is the AI Consulting Audit. Scroll or
+                    drag the dial to see kinds of builds.
                 </p>
             </div>
 
@@ -313,7 +314,7 @@ export default function Capabilities() {
                                 style={{ rotate: reduceMotion ? MID_DEG : smoothRotation, touchAction: 'none' }}
                                 onPointerDown={handlePointerDown}
                                 role="slider"
-                                aria-label="Scroll or drag to reveal services already built"
+                                aria-label="Scroll or drag to reveal example builds"
                                 aria-valuemin={0}
                                 aria-valuemax={CAPABILITIES.length}
                                 aria-valuenow={revealCount}

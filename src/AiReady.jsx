@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import PageShell, { PageH2, Prose } from './PageShell.jsx';
 import { BookingCta } from './shared.jsx';
 import { PollSurvey } from './components/ui/poll-survey.jsx';
-import { AI_READY_REVIEW_CTA_LABEL } from './seo.js';
 import {
     COMPANY_FIELDS,
     FIT_QUESTIONS,
@@ -142,7 +141,7 @@ export default function AiReadyPage() {
                 <p>
                     A short scorecard about how quoting, orders, and the floor run today, for owners and leadership
                     teams of established manufacturers. You will be emailed a scored report. This is this scorecard, not
-                    an industry index.
+                    an industry index, and not the paid AI Consulting Audit.
                 </p>
             </Prose>
 
@@ -279,10 +278,7 @@ export default function AiReadyPage() {
                         <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
                             Thanks, your AI readiness report is on its way to your inbox.
                         </p>
-                        <BookingCta
-                            label={AI_READY_REVIEW_CTA_LABEL}
-                            className="whitespace-normal text-center max-w-xs"
-                        />
+                        <BookingCta className="whitespace-normal text-center max-w-xs" />
                     </div>
                 </section>
             )}
@@ -292,8 +288,8 @@ export default function AiReadyPage() {
                     <div className="border border-white/25 bg-[#111] p-6 sm:p-8 space-y-5">
                         <PageH2>Could not send</PageH2>
                         <p className="text-zinc-200 text-sm md:text-base leading-relaxed">
-                            Something went wrong sending your report. Please try again, or book your free AI readiness
-                            review and we can go over it together.
+                            Something went wrong sending your report. Please try again, or book a 20 minute scope call and we
+                            can go over it together.
                         </p>
                         <div className="flex flex-wrap gap-4 items-center">
                             <button
@@ -303,10 +299,7 @@ export default function AiReadyPage() {
                             >
                                 Try again
                             </button>
-                            <BookingCta
-                                label={AI_READY_REVIEW_CTA_LABEL}
-                                className="whitespace-normal text-center max-w-xs"
-                            />
+                            <BookingCta className="whitespace-normal text-center max-w-xs" />
                         </div>
                     </div>
                 </section>

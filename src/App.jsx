@@ -12,11 +12,9 @@ import {
     GridOverlay,
     SectionLabel,
     BookingCta,
-    DualPrimaryCtas,
-    QuizCta,
     CornerButton,
 } from './shared.jsx';
-import { OFFER_STEPS, INSIGHTS, HOME_FAQS, CAL_URL } from './seo.js';
+import { OFFER_STEPS, PROOF_CASES, INSIGHTS, HOME_FAQS, CAL_URL } from './seo.js';
 import VoiceBookingConsole from './VoiceBookingConsole.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -62,24 +60,29 @@ const Hero = () => {
 
             <div className="relative z-40 max-w-[1400px] mx-auto px-6 w-full">
                 <p className="mb-4 md:mb-6 pl-1 text-amber-500 text-xs md:text-sm font-semibold tracking-[0.3em] uppercase">
-                    AI Growth Architect
+                    AI Consulting Audit
                 </p>
                 <h1 className="font-display leading-[0.9] tracking-[0.01em] uppercase text-white">
                     <span className="block text-[12vw] md:text-[8vw] lg:text-[6.5vw]">
-                        Is your business
+                        Find the leaks.
                     </span>
                     <span className="block text-[12vw] md:text-[8vw] lg:text-[6.5vw] text-zinc-300">
-                        AI-ready?
+                        Price the fix.
                     </span>
                 </h1>
+                <p className="mt-6 md:mt-8 max-w-2xl text-zinc-200 text-sm md:text-base leading-relaxed">
+                    A paid AI Consulting Audit, $5,000 to $10,000. Hendrik interviews the owner and key people, maps
+                    where manual work and spreadsheets leak money, and delivers a scorecard with the cost of each
+                    problem and the ROI of fixing it. The audit stands on its own. Manufacturers first. Other
+                    established businesses are welcome.
+                </p>
             </div>
 
             {/* Below the headline in flow layout; pinned top-right on large screens (see .hero-actions).
                 No opacity animation: CTAs must stay visible without waiting on GSAP. */}
             <div className="hero-actions">
-                <div className="dual-primary-ctas grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                <div className="hero-cta flex">
                     <BookingCta tone="grey" className={heroCtaClass} />
-                    <QuizCta tone="grey" className={heroCtaClass} />
                 </div>
             </div>
         </section>
@@ -136,12 +139,11 @@ const Process = () => {
             <div className="relative z-10 max-w-[1400px] mx-auto px-6 mb-12">
                 <SectionLabel>How it works</SectionLabel>
                 <p className="mt-6 text-zinc-300 text-sm md:text-base max-w-2xl leading-relaxed">
-                    Discovery call, AI audit, setup, monthly maintenance. Prices are not on this site yet. Scope and fee
-                    are confirmed before any paid work.
+                    Three parts. Then you have a scorecard you can act on, or file. You can stop there.
                 </p>
             </div>
 
-            <div className="relative z-10 proc-grid max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div className="relative z-10 proc-grid max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
                 {OFFER_STEPS.map((step, i) => (
                     <button
                         key={step.num}
@@ -189,7 +191,7 @@ const Process = () => {
 
             <div className="relative z-10 max-w-[1400px] mx-auto px-6 mt-16 text-center">
                 <p className="text-zinc-300 text-sm mb-6 max-w-xl mx-auto">
-                    Start with a conversation. You can stop after the discovery call.
+                    Start with a 20 minute scope call. You can stop after the call.
                 </p>
                 <div className="flex flex-wrap gap-4 justify-center items-center">
                     <BookingCta />
@@ -202,35 +204,43 @@ const Process = () => {
     );
 };
 
-const WorkWithMe = () => (
-    <section id="work-with-me" className="py-24 md:py-32 border-b border-white/15">
-        <div className="max-w-[1400px] mx-auto px-6">
-            <SectionLabel>Work with me</SectionLabel>
-            <h2 className="mt-8 text-4xl md:text-6xl font-bold text-white tracking-[-0.03em] leading-[0.95] max-w-3xl">
-                Same work as the steps above.
-            </h2>
-            <p className="mt-6 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
-                Discovery call, AI audit, setup, monthly maintenance. Prices are not on this site yet. Scope and fee
-                are confirmed before any paid work.
-            </p>
-            <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
-                I do not sell a generic chatbot as a strategy. I do not pretend a weekend of tool logins is an
-                &quot;AI transformation.&quot; I do not take on work that should be a law firm, an accounting firm, or
-                a 50-person consultancy.
-            </p>
-            <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
-                I live in Montreal. CoreFix is the name I work under. I help established businesses above about 500k a
-                year find the busywork that eats their week and automate it.
-            </p>
-            <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
-                I have worked in mergers and acquisitions and in high-ticket sales. That is where I learned how a whole
-                business works: the operations, the sales, and the money. If you are new to me, that is the part to
-                know.
-            </p>
-            <div className="mt-8">
-                <CornerButton to="/services" filled={false}>
-                    Full process <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </CornerButton>
+const AuditOffer = () => (
+    <section id="audit" className="py-24 md:py-32 border-b border-white/15">
+        <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="lg:col-span-7">
+                <SectionLabel>The audit</SectionLabel>
+                <h2 className="mt-8 text-4xl md:text-6xl font-bold text-white tracking-[-0.03em] leading-[0.95] max-w-3xl">
+                    A scorecard you can keep.
+                </h2>
+                <p className="mt-6 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                    Hendrik interviews the owner and the key people. He maps where manual work and spreadsheets leak
+                    money. The deliverable is a scorecard: the cost of each problem, and the ROI of fixing it.
+                </p>
+                <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                    The audit stands on its own. You can stop when you have the scorecard. Automations, voice agents,
+                    and custom tools are optional. They are sold separately, after the audit, only if you want them.
+                </p>
+                <p className="mt-4 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                    Manufacturers are the first audience. The same audit fits other established businesses that still
+                    run on manual steps and spreadsheets.
+                </p>
+                <div className="mt-8">
+                    <BookingCta />
+                </div>
+            </div>
+            <div className="lg:col-span-5 flex">
+                <div className="w-full border border-amber-500 bg-[#111] p-8 md:p-10 flex flex-col justify-between">
+                    <p className="text-[10px] font-ui font-bold uppercase tracking-[0.25em] text-amber-500">
+                        Paid audit
+                    </p>
+                    <p className="mt-6 text-5xl md:text-6xl font-black text-white tracking-[-0.04em] leading-none">
+                        $5k to $10k
+                    </p>
+                    <p className="mt-6 text-zinc-300 text-sm leading-relaxed">
+                        $5,000 to $10,000. The range is for the audit. Scope is confirmed on the call before you buy.
+                        Implementation is not included in this price.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
@@ -238,7 +248,7 @@ const WorkWithMe = () => (
 
 const WhyMe = () => {
     const ref = useRef(null);
-    const attributes = ['1:1', 'Remote', 'Clear plan', 'No theatre'];
+    const attributes = ['Manufacturers', 'Other firms', 'Remote', 'Scorecard'];
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -269,12 +279,12 @@ const WhyMe = () => {
                         <SectionLabel>Who it is for</SectionLabel>
                     </div>
                     <h2 className="why-el text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-[-0.04em] mb-8 leading-[0.85] uppercase">
-                        Established<br />firms.
+                        Manufacturers<br />first.
                     </h2>
                     <p className="why-el text-zinc-400 text-sm md:text-base leading-relaxed mb-12 max-w-lg">
-                        Owners and leadership teams of established businesses above 500k a year, with a team, in the US
-                        and English-speaking Canada. If you need an enterprise transformation programme, I am not the
-                        right fit.
+                        Owners and operations leaders of established businesses above 500k a year, with a team, in the
+                        US and English-speaking Canada. Other established businesses are welcome. If you need an
+                        enterprise programme, I am not the right fit.
                     </p>
                     <div className="why-el flex flex-wrap gap-2">
                         {attributes.map((attr) => (
@@ -323,8 +333,7 @@ const FAQ = () => {
                                 Q and A
                             </h2>
                             <p className="text-zinc-300 text-sm leading-relaxed max-w-md">
-                                Plain answers. No invented client counts, no rank claims, no hard sell at the end of a
-                                discovery call.
+                                Plain answers. No invented client counts. You can stop after the scope call.
                             </p>
                         </div>
                         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -356,7 +365,7 @@ const FAQ = () => {
                                 </button>
                                 <div
                                     className={`overflow-hidden transition-all duration-500 ${
-                                        open === i ? 'max-h-40 pb-5' : 'max-h-0'
+                                        open === i ? 'max-h-64 pb-5' : 'max-h-0'
                                     }`}
                                 >
                                     <p className="text-zinc-300 text-sm leading-relaxed pr-8">{faq.a}</p>
@@ -369,6 +378,36 @@ const FAQ = () => {
         </section>
     );
 };
+
+const Proof = () => (
+    <section id="proof" className="py-24 md:py-32 border-y border-white/15">
+        <div className="max-w-[1400px] mx-auto px-6">
+            <SectionLabel>Examples</SectionLabel>
+            <h2 className="mt-8 text-4xl md:text-6xl font-bold text-white tracking-[-0.03em] leading-[0.95] max-w-3xl">
+                Builds, not the offer.
+            </h2>
+            <p className="mt-6 text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
+                These are examples of implementation. They support the audit. They are not what this page sells. No
+                client counts and no results are invented here.
+            </p>
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                {PROOF_CASES.map((item) => (
+                    <article key={item.title} className="p-8 bg-[#0A0A0A] border border-white/40">
+                        <h3 className="text-2xl font-bold text-white tracking-tight mb-4">{item.title}</h3>
+                        <p className="text-zinc-300 text-sm leading-relaxed">{item.desc}</p>
+                    </article>
+                ))}
+            </div>
+            <p className="mt-8 text-zinc-400 text-sm max-w-2xl">
+                Manufacturers can also take the short readiness quiz. It emails a score. It is not the paid audit.{' '}
+                <Link to="/ai-ready" className="text-amber-500 hover:text-white">
+                    AI readiness quiz
+                </Link>
+                .
+            </p>
+        </div>
+    </section>
+);
 
 const GuidesPreview = () => {
     const ref = useRef(null);
@@ -473,15 +512,15 @@ const Contact = () => {
                             <SectionLabel>Next step</SectionLabel>
                         </div>
                         <h2 className="contact-el text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-[-0.03em] mb-8 leading-[0.95]">
-                            Book a discovery<br />
-                            <span className="text-zinc-400">call</span>
+                            Book a 20 minute<br />
+                            <span className="text-zinc-400">scope call</span>
                         </h2>
                         <p className="contact-el text-zinc-400 text-sm md:text-base max-w-md mb-8">
-                            Or take the AI readiness quiz first if you want a scored look at how ready the business is
-                            for AI.
+                            Twenty minutes to see if the audit fits. You can stop there. The voice demo beside this is
+                            an example of a build. It is not the audit.
                         </p>
                         <div className="contact-el">
-                            <DualPrimaryCtas buttonClassName="justify-center" />
+                            <BookingCta className="justify-center" />
                             <a
                                 href={CAL_URL}
                                 target="_blank"
@@ -509,9 +548,10 @@ export default function App() {
             <main>
                 <Hero />
                 <LogosBand />
+                <AuditOffer />
                 <Process />
-                <WorkWithMe />
                 <WhyMe />
+                <Proof />
                 <GuidesPreview />
                 <Contact />
                 <FAQ />

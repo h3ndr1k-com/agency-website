@@ -48,14 +48,16 @@
 }
 
 @media (max-width: 639px) {
-    .hero-actions .dual-primary-ctas a {
+    .hero-actions .hero-cta a {
         padding: 1rem 0.75rem;
         font-size: 11px;
         letter-spacing: 0.08em;
         line-height: 1.375;
+        white-space: normal;
+        text-align: center;
     }
 
-    .hero-actions .dual-primary-ctas a svg {
+    .hero-actions .hero-cta a svg {
         display: none;
     }
 }
@@ -74,7 +76,7 @@
         right: max(24px, calc((100% - 1400px) / 2 + 24px));
     }
 
-    .hero-actions .dual-primary-ctas {
+    .hero-actions .hero-cta {
         justify-content: flex-end;
     }
 }

@@ -60,7 +60,7 @@ async function getAvailability({ date, timezone = 'UTC' }) {
     const apiKey = process.env.CALCOM_API_KEY;
     const eventTypeId = process.env.CALCOM_EVENT_TYPE_ID;
     if (!apiKey || !eventTypeId) {
-        return 'Availability lookup is not configured yet — ask the caller for a time that works and try booking it.';
+        return 'Availability lookup is not configured yet. Ask the caller for a time that works and try booking it.';
     }
 
     const url = new URL(CAL_SLOTS);
@@ -88,12 +88,12 @@ async function getAvailability({ date, timezone = 'UTC' }) {
         .filter(Boolean)
         .join(', ');
 
-    return `Open times on ${date} (${timezone}): ${times}. Ask which one works — you need the exact start time to book.`;
+    return `Open times on ${date} (${timezone}): ${times}. Ask which one works. You need the exact start time to book.`;
 }
 
 async function bookMeeting({ name, email, start, timezone, notes }) {
     if (!name || !email || !start || !timezone) {
-        return 'Missing details — you still need the caller\'s name, email, exact start time, and timezone before booking.';
+        return 'Missing details. You still need the caller\'s name, email, exact start time, and timezone before booking.';
     }
 
     const apiKey = process.env.CALCOM_API_KEY;

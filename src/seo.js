@@ -2,10 +2,11 @@
 export const SITE = 'https://www.corefix.app';
 export const OG_IMAGE = `${SITE}/og-image.png`;
 export const CAL_URL = 'https://cal.com/corefix.ai/30min';
-export const CTA_LABEL = 'Book a discovery call';
-/** Post-quiz CTA on /ai-ready only. Same Cal.com URL as CTA_LABEL. */
-export const AI_READY_REVIEW_CTA_LABEL = 'Book your free AI readiness review';
-/** Secondary above-the-fold action: same button weight as CTA_LABEL. */
+/** Sitewide primary booking label. Href stays CAL_URL. */
+export const CTA_LABEL = 'Book a 20 minute scope call';
+/** Same booking action as CTA_LABEL. Kept so older imports still resolve. */
+export const AI_READY_REVIEW_CTA_LABEL = CTA_LABEL;
+/** Secondary path to the email scorecard. Not equal weight with CTA_LABEL. */
 export const QUIZ_CTA_LABEL = 'AI readiness quiz';
 export const EMAIL = 'hendrik@corefix.app';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/hendrikcorefix/';
@@ -16,63 +17,68 @@ export const YOUTUBE_URL = '';
 export const PUBLISH_DATE = '2026-11-29';
 
 export const PRIMARY_NAV = [
-    ['Work with me', '/services'],
+    ['The audit', '/services'],
     ['AI Readiness', '/ai-ready'],
     ['About', '/about'],
 ];
 
 export const FOOTER_NAV = [
-    ['Work with me', '/services'],
+    ['The audit', '/services'],
     ['AI Readiness', '/ai-ready'],
     ['Guides', '/insights'],
     ['About', '/about'],
 ];
 
-/** Offer ladder. No prices on the site right now. */
+/** How the paid audit runs. Implementation is not a step. */
 export const OFFER_STEPS = [
     {
         num: '01',
-        title: 'Discovery call',
-        desc: 'I listen to how the business runs and point at one or two places AI can help.',
+        title: 'Interviews',
+        desc: 'Hendrik interviews the owner and the key people who do the work.',
         details: [
-            'How work actually moves today',
-            'Where time and follow-up get stuck',
-            'Whether I am the right fit',
-            'What a useful next step would look like',
+            'How the work actually moves',
+            'Who touches the spreadsheets',
+            'Where follow-up and rework pile up',
+            'What you wish would stop eating the week',
         ],
     },
     {
         num: '02',
-        title: 'AI audit',
-        desc: 'A written plan of what to do, what not to do, and what setup would involve.',
+        title: 'Map the leaks',
+        desc: 'A map of where manual work and spreadsheets are leaking money.',
         details: [
-            'What is worth automating',
+            'The manual steps',
+            'The spreadsheets that hold the process together',
+            'The handoffs that stall',
             'What to leave alone',
-            'Tools I would and would not use',
-            'A clear written plan you can keep',
         ],
     },
     {
         num: '03',
-        title: 'Setup',
-        desc: 'I build the first system with you.',
+        title: 'Scorecard',
+        desc: 'The cost of each problem, and the ROI of fixing it.',
         details: [
-            'One system you can explain',
-            'Wired into how you already work',
-            'Handover so you are not stuck',
-            'No drop-and-disappear install',
+            'A cost for each problem',
+            'The ROI of fixing it',
+            'A written scorecard you keep',
+            'No obligation to buy a build',
         ],
     },
+];
+
+/** Proof of builds. Not the offer. No invented results. */
+export const PROOF_CASES = [
     {
-        num: '04',
-        title: 'Monthly maintenance',
-        desc: 'I keep it working and adjust.',
-        details: [
-            'What is working',
-            'What needs a fix',
-            'The next small improvement',
-            'A regular check-in, not a Slack black hole',
-        ],
+        title: 'Realtors',
+        desc: 'Speed to lead and voice agents for realtors. A build, not the audit.',
+    },
+    {
+        title: 'Manufacturing',
+        desc: 'AI tools built inside a real manufacturing operation.',
+    },
+    {
+        title: 'Voice demo',
+        desc: 'The voice agent on this site can book a call. It is an example, not the audit.',
     },
 ];
 
@@ -93,76 +99,80 @@ export const INSIGHTS = [
         title: 'What an AI Consultant Costs in the US and Canada | CoreFix',
         listTitle: 'What an AI consultant costs',
         description:
-            'How to think about AI consulting cost, and how CoreFix scopes discovery, audit, setup and monthly maintenance. Prices are not published on this site yet.',
+            'The CoreFix AI Consulting Audit is $5,000 to $10,000. Implementation is scoped separately after the scorecard. No invented market averages.',
         h1: 'What an AI consultant costs',
-        blurb: 'How I scope the work, and the questions I would ask any other consultant. No published prices yet.',
+        blurb: 'The published audit range, and the questions I would ask any other consultant.',
         datePublished: PUBLISH_DATE,
-        dateModified: PUBLISH_DATE,
+        dateModified: '2026-12-08',
     },
 ];
 
 export const HOME_FAQS = [
     {
         q: 'Who is this for?',
-        a: 'Owners and leadership teams of established businesses above 500k a year in annual revenue, with a team, in the US and English-speaking Canada.',
+        a: 'Manufacturers first. Also other established businesses. Owners and operations leaders, with a team, above 500k a year, in the US and English-speaking Canada.',
     },
     {
-        q: 'What happens on a discovery call?',
-        a: 'We talk about how the business runs today. I tell you whether AI is likely to help, and whether I am the right person. You can stop there.',
+        q: 'What is the AI Consulting Audit?',
+        a: 'Hendrik interviews the owner and the key people. He maps where manual work and spreadsheets leak money. You get a scorecard with the cost of each problem and the ROI of fixing it.',
     },
     {
-        q: 'What is the offer after the call?',
-        a: 'Discovery call, then an AI audit, then optional setup and monthly maintenance. Prices are not published on this site yet. Scope and fee are confirmed before any paid work.',
+        q: 'What does it cost?',
+        a: '$5,000 to $10,000. The audit is paid. It stands on its own.',
     },
     {
-        q: 'Do you work with clients in the US and Canada?',
-        a: 'Yes. The work is remote. No street address and no phone are published. Booking is through the discovery call link.',
+        q: 'Is implementation included?',
+        a: 'No. Automations, voice agents, and custom tools are optional. They are sold separately after the audit.',
+    },
+    {
+        q: 'What is the 20 minute scope call?',
+        a: 'A short call to see if the audit fits. You can stop there. Booking uses the same calendar link as the rest of the site.',
     },
 ];
 
 export const SERVICES_FAQS = [
     {
-        q: 'What happens on a discovery call?',
-        a: 'We talk about how the business runs today. I tell you whether AI is likely to help, and whether I am the right person. Book it with the button on this page: Book a discovery call.',
+        q: 'What happens on the scope call?',
+        a: 'Twenty minutes to see if the audit fits. Book it with the button on this page: Book a 20 minute scope call. You can stop there.',
     },
     {
         q: 'Who is this for?',
-        a: 'Owners and leadership teams of established businesses above 500k a year in annual revenue, with a team, in the US and English-speaking Canada.',
+        a: 'Manufacturers first. Also other established businesses. Owners and operations leaders, with a team, above 500k a year, in the US and English-speaking Canada.',
     },
     {
-        q: 'Is the audit worth it if I only want a tool recommended?',
-        a: 'Yes, if you want a written plan. If you only want a five-minute tool name, the discovery call may already be enough, and you can stop there.',
+        q: 'Does the audit stand on its own?',
+        a: 'Yes. You keep the scorecard. Automations, voice agents, and custom tools are optional and sold separately after the audit.',
     },
     {
-        q: 'Where are the prices?',
-        a: 'Not on this site right now. Scope and fee are confirmed before any paid work. I will not invent a number on the page.',
+        q: 'What does the audit cost?',
+        a: '$5,000 to $10,000. That range is for the audit. Implementation is priced only if you ask for it, after the scorecard.',
     },
 ];
 
 export const ROUTES = {
     '/': {
         path: '/',
-        title: 'AI Growth Architect for Established Businesses | CoreFix',
+        title: 'Paid AI Consulting Audit | CoreFix',
         description:
-            'AI consulting for established businesses above 500k a year in the US and English-speaking Canada. Start with a discovery call, then an AI audit if it fits.',
-        h1: 'Is your business AI-ready?',
+            'Paid AI Consulting Audit from $5,000 to $10,000. A scorecard of what manual work costs, and the ROI of fixing it. Book a 20 minute scope call.',
+        h1: 'Find the leaks. Price the fix.',
         ogType: 'website',
         ogImage: OG_IMAGE,
     },
     '/services': {
         path: '/services',
-        title: 'How I Work: Discovery Call to Monthly Maintenance | CoreFix',
+        title: 'AI Consulting Audit, $5,000 to $10,000 | CoreFix',
         description:
-            'Discovery call, AI audit, setup and monthly maintenance. 1:1 consulting for established firms above 500k a year. Prices are confirmed before paid work.',
-        h1: 'From a discovery call to a plan you can actually use',
+            'Interviews, a map of where manual work and spreadsheets leak money, and a scorecard with cost and ROI. Implementation is optional and sold separately.',
+        h1: 'The AI Consulting Audit',
         ogType: 'website',
         ogImage: OG_IMAGE,
     },
     '/about': {
         path: '/about',
-        title: 'About Hendrik Kaiser, AI growth architect, YouTube educator, speaker | CoreFix',
+        title: 'About Hendrik Kaiser and the AI Consulting Audit | CoreFix',
         description:
-            'AI growth architect, YouTube educator, and speaker in Montreal. I help established businesses automate the busywork that eats their week.',
+            'Hendrik Kaiser runs the CoreFix AI Consulting Audit for manufacturers and other established businesses. Based in Montreal.',
         h1: 'I am Hendrik Kaiser',
         ogType: 'website',
         ogImage: OG_IMAGE,
@@ -171,7 +181,7 @@ export const ROUTES = {
         path: '/ai-ready',
         title: 'Manufacturer AI Readiness Scorecard | CoreFix',
         description:
-            'Manufacturer AI Readiness Scorecard for established shops. Email report on quoting, rework, and busywork. Book your free AI readiness review.',
+            'A short manufacturer readiness scorecard by email. It is not the paid AI Consulting Audit. The audit is booked separately.',
         h1: 'Manufacturer AI Readiness Scorecard',
         ogType: 'website',
         ogImage: OG_IMAGE,
@@ -257,7 +267,7 @@ export function professionalServiceJsonLd() {
         url: SITE,
         email: EMAIL,
         description:
-            '1:1 AI consulting for owners and leadership teams of established businesses above 500k a year in annual revenue.',
+            'Paid AI Consulting Audit for manufacturers and other established businesses. Interviews, a leak map, and a scorecard with cost and ROI. $5,000 to $10,000. Implementation is optional and sold separately.',
         founder: {
             '@type': 'Person',
             name: 'Hendrik Kaiser',
@@ -266,13 +276,20 @@ export function professionalServiceJsonLd() {
         audience: {
             '@type': 'BusinessAudience',
             audienceType:
-                'Owners and leadership teams of established businesses above 500k a year in annual revenue',
+                'Manufacturers first, and other established businesses above 500k a year',
         },
         areaServed: [
             { '@type': 'Country', name: 'United States' },
             { '@type': 'Country', name: 'Canada' },
         ],
         availableLanguage: 'English',
+        makesOffer: {
+            '@type': 'Offer',
+            name: 'AI Consulting Audit',
+            url: `${SITE}/services`,
+            description:
+                'Paid audit from $5,000 to $10,000. Scorecard with the cost of each problem and the ROI of fixing it. Implementation is optional and sold separately.',
+        },
     };
 }
 
@@ -282,7 +299,7 @@ export function personJsonLd() {
         '@type': 'Person',
         '@id': `${SITE}/about#person`,
         name: 'Hendrik Kaiser',
-        jobTitle: 'AI growth architect, YouTube educator, speaker',
+        jobTitle: 'AI Consulting Audit, YouTube educator, speaker',
         homeLocation: {
             '@type': 'Place',
             name: 'Montreal',
@@ -333,7 +350,7 @@ export function faqPageJsonLd(faqs) {
     };
 }
 
-/** Schema copy must not include TENTATIVE, placeholders, or dollar prices. */
+/** Strip unpublished tentative price phrases. The published audit range stays. */
 function schemaSafeDescription(text) {
     return String(text)
         .replace(/\s*starting at CA\$2,500 \(TENTATIVE\)\.?/gi, '')
@@ -343,9 +360,6 @@ function schemaSafeDescription(text) {
         .replace(/\bTENTATIVE\b/gi, 'not yet final')
         .replace(/\{\{SETUP_PRICE\}\}/g, '')
         .replace(/\{\{MONTHLY_PRICE\}\}/g, '')
-        .replace(/CA\$[\d,]+/gi, '')
-        .replace(/US\$[\d,]+/gi, '')
-        .replace(/\$[\d,]+/g, '')
         .replace(/\s{2,}/g, ' ')
         .replace(/\s+,/g, ',')
         .replace(/,\s*\./g, '.')

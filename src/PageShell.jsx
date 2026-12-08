@@ -70,7 +70,7 @@ export default function PageShell({
                     {showCta && (
                         <div className="mt-16 p-8 md:p-12 bg-[#111] border border-white/50 flex flex-col md:flex-row justify-between gap-6 items-start md:items-center">
                             <p className="text-zinc-200 text-base md:text-lg max-w-2xl">
-                                Start with a discovery call. No hard sell at the end of the call.
+                                Book a 20 minute scope call. The audit stands on its own.
                             </p>
                             <BookingCta className="whitespace-normal text-center max-w-xs" />
                         </div>
@@ -90,7 +90,7 @@ export function PageH2({ children }) {
     return <h2 className="text-2xl md:text-3xl font-bold text-white tracking-[-0.02em] mt-14 mb-5">{children}</h2>;
 }
 
-export function AuthorByline() {
+export function AuthorByline({ reviewed = '29 Nov 2026' }) {
     return (
         <p className="text-zinc-400 text-sm mb-10">
             By{' '}
@@ -98,7 +98,7 @@ export function AuthorByline() {
                 Hendrik Kaiser
             </Link>
             {' · '}
-            Last reviewed 29 Nov 2026
+            Last reviewed {reviewed}
         </p>
     );
 }

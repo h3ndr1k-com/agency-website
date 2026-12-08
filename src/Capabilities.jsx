@@ -200,22 +200,30 @@ export default function Capabilities() {
         };
     }, [isDragging, applyRotationFromPoint, endDrag]);
 
+    // The dial follows page scroll position. It never intercepts the wheel or
+    // trackpad, so the page always scrolls normally (no stalls, no stuck inertia).
     useEffect(() => {
         const stage = stageRef.current;
         if (!stage) return undefined;
-
-        const onWheel = (event) => {
-            if (!onScreenRef.current || reduceRef.current) return;
-            const current = rawRotation.get();
-            const next = Math.min(MAX_DEG, Math.max(MIN_DEG, current + event.deltaY * 0.35));
-            if (next === current) return;
-            if (event.cancelable) event.preventDefault();
-            setRotation(next);
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            if (reduceRef.current || dragModeRef.current === 'spin') return;
+            const rect = stage.getBoundingClientRect();
+            const vh = window.innerHeight;
+            const p = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.35 + rect.height)));
+            setRotation(MIN_DEG + p * (MAX_DEG - MIN_DEG));
         };
-
-        stage.addEventListener('wheel', onWheel, { passive: false });
-        return () => stage.removeEventListener('wheel', onWheel);
-    }, [rawRotation, setRotation]);
+        const onScroll = () => {
+            if (!onScreenRef.current || frame) return;
+            frame = requestAnimationFrame(update);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            if (frame) cancelAnimationFrame(frame);
+        };
+    }, [setRotation]);
 
     useEffect(() => {
         if (!onScreen || reduceMotion || isDragging || nudgedRef.current) return undefined;
@@ -244,7 +252,7 @@ export default function Capabilities() {
                     Already built
                 </h2>
                 <p className="text-zinc-300 text-sm md:text-base leading-relaxed max-w-2xl">
-                    Services and tools I have already built. Scroll or drag the dial to bring the next one in.
+                    Services and tools I have already built. Scroll the page or drag the dial to bring the next one in.
                 </p>
             </div>
 

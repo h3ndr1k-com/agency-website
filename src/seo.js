@@ -25,6 +25,7 @@ export const FOOTER_NAV = [
     ['Work with me', '/services'],
     ['AI Readiness', '/ai-ready'],
     ['Guides', '/insights'],
+    ['Resources', '/resources'],
     ['About', '/about'],
 ];
 
@@ -98,6 +99,25 @@ export const INSIGHTS = [
         blurb: 'How I scope the work, and the questions I would ask any other consultant. No published prices yet.',
         datePublished: PUBLISH_DATE,
         dateModified: PUBLISH_DATE,
+    },
+];
+
+/**
+ * Free giveaways linked from videos. listed: false keeps one off /resources and out of search
+ * (reachable only by its link); flip to true when it should join the public library.
+ */
+export const RESOURCES = [
+    {
+        path: '/resources/ai-rules',
+        title: '3 AI Rules for Your Team (Free Template) | CoreFix',
+        listTitle: '3 AI rules for your team',
+        description:
+            'Free one-page AI rules for teams using ChatGPT, Claude or Gemini. Fill in three blanks and copy instructions that stop leaked customer data and unapproved promises.',
+        h1: '3 AI rules for your team',
+        blurb: 'One page of instructions for ChatGPT, Claude or Gemini: what can go in, which jobs AI does, and who checks it.',
+        kind: 'Template',
+        datePublished: '2026-12-08',
+        listed: true,
     },
 ];
 
@@ -185,6 +205,15 @@ export const ROUTES = {
         ogType: 'website',
         ogImage: OG_IMAGE,
     },
+    '/resources': {
+        path: '/resources',
+        title: 'Free AI Resources for Business Owners | CoreFix',
+        description:
+            'Free templates and tools from my videos: copy-ready AI instructions, checklists and rules you can hand to your team.',
+        h1: 'Resources',
+        ogType: 'website',
+        ogImage: OG_IMAGE,
+    },
     '/privacy': {
         path: '/privacy',
         title: 'Privacy Policy (DRAFT) | CoreFix',
@@ -230,13 +259,33 @@ for (const article of INSIGHTS) {
     };
 }
 
+for (const r of RESOURCES) {
+    ROUTES[r.path] = {
+        path: r.path,
+        title: r.title,
+        description: r.description,
+        h1: r.h1,
+        ogType: 'article',
+        ogImage: OG_IMAGE,
+        datePublished: r.datePublished,
+        dateModified: r.datePublished,
+        noindex: !r.listed,
+    };
+}
+
 /** Indexable public paths for prerender and sitemap (excludes noindex and 404). */
 export const INDEXABLE_PATHS = Object.keys(ROUTES).filter((p) => {
     const meta = ROUTES[p];
     return p !== '/404' && !meta.noindex;
 });
 
-export const PRERENDER_PATHS = [...INDEXABLE_PATHS, '/privacy', '/terms', '/404'];
+export const PRERENDER_PATHS = [
+    ...INDEXABLE_PATHS,
+    ...RESOURCES.filter((r) => !r.listed).map((r) => r.path),
+    '/privacy',
+    '/terms',
+    '/404',
+];
 
 export function canonicalFor(path) {
     if (path === '/' || path === '') return `${SITE}/`;

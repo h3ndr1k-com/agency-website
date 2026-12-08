@@ -9,6 +9,7 @@ import {
     InsightCost,
 } from './Insights.jsx'
 import { Privacy, Terms, NotFound } from './Legal.jsx'
+import { ResourcesIndex, ResourceAiRules } from './Resources.jsx'
 import { loadAiReady } from './loadAiReady.js'
 
 // Vite drops the unused branch: client keeps React.lazy; SSR eagerly resolves the page.
@@ -44,6 +45,8 @@ export default function AppShell() {
                     <Route path="/insights" element={<InsightsIndex />} />
                     <Route path="/insights/ai-privacy-and-your-data" element={<InsightPrivacy />} />
                     <Route path="/insights/ai-consultant-cost" element={<InsightCost />} />
+                    <Route path="/resources" element={<ResourcesIndex />} />
+                    <Route path="/resources/ai-rules" element={<ResourceAiRules />} />
                     <Route path="/privacy" element={<Privacy />} />
                     <Route path="/terms" element={<Terms />} />
                     <Route path="*" element={<NotFound />} />

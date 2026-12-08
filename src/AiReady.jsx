@@ -140,8 +140,8 @@ export default function AiReadyPage() {
             <Prose>
                 <p>
                     A short scorecard about how quoting, orders, and the floor run today, for owners and leadership
-                    teams of established manufacturers. You will be emailed a scored report. This is this scorecard, not
-                    an industry index, and not the paid AI Consulting Audit.
+                    teams of established manufacturers. You will be emailed a scored report. This scorecard is not
+                    an industry index, and it is not the paid AI Consulting Audit.
                 </p>
             </Prose>
 

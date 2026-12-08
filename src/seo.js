@@ -133,7 +133,7 @@ export const HOME_FAQS = [
 export const SERVICES_FAQS = [
     {
         q: 'What happens on the scope call?',
-        a: 'Twenty minutes to see if the audit fits. Book it with the button on this page: Book a 20 minute scope call. You can stop there.',
+        a: 'A 20 minute scope call to see if the audit fits. Book it with the button on this page: Book a 20 minute scope call. You can stop there.',
     },
     {
         q: 'Who is this for?',
@@ -299,7 +299,7 @@ export function personJsonLd() {
         '@type': 'Person',
         '@id': `${SITE}/about#person`,
         name: 'Hendrik Kaiser',
-        jobTitle: 'AI Consulting Audit, YouTube educator, speaker',
+        jobTitle: 'AI consultant, YouTube educator, speaker',
         homeLocation: {
             '@type': 'Place',
             name: 'Montreal',

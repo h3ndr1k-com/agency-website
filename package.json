@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/check-copy-dashes.mjs",
+    "og-image": "node scripts/render-og-image.mjs",
     "preview": "vite preview",
     "prerender": "node scripts/prerender.mjs",
     "test": "node --test api/_lib/*.test.js"

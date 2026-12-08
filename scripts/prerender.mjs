@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createServer } from 'vite';
+import { applyOgType } from './head-tags.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -76,6 +77,7 @@ function applyHead(html, path, body) {
         out = out.replace(/property="og:url" content="[^"]*"/, `property="og:url" content="${canonical}"`);
     }
 
+    out = applyOgType(out, meta.ogType);
     out = out.replace(/property="og:title" content="[^"]*"/, `property="og:title" content="${escapeAttr(meta.title)}"`);
     out = out.replace(
         /property="og:description" content="[^"]*"/,

@@ -516,7 +516,7 @@ const Contact = () => {
                             <span className="text-zinc-400">scope call</span>
                         </h2>
                         <p className="contact-el text-zinc-400 text-sm md:text-base max-w-md mb-8">
-                            Twenty minutes to see if the audit fits. You can stop there. The voice demo beside this is
+                            A 20 minute scope call to see if the audit fits. You can stop there. The voice demo beside this is
                             an example of a build. It is not the audit.
                         </p>
                         <div className="contact-el">

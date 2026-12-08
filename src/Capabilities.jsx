@@ -59,7 +59,6 @@ export default function Capabilities() {
     const knobRef = useRef(null);
     const dragModeRef = useRef(null);
     const startPtrRef = useRef({ x: 0, y: 0, id: null });
-    const nudgedRef = useRef(false);
     const onScreenRef = useRef(false);
     const reduceRef = useRef(false);
 
@@ -200,22 +199,29 @@ export default function Capabilities() {
         };
     }, [isDragging, applyRotationFromPoint, endDrag]);
 
-    // The dial follows page scroll position. It never intercepts the wheel or
-    // trackpad, so the page always scrolls normally (no stalls, no stuck inertia).
+    // Scrolling the page nudges the dial by the change in scroll progress. It never
+    // intercepts the wheel or trackpad, and being relative it keeps any value the
+    // user dragged or set with the keyboard instead of snapping back.
     useEffect(() => {
         const stage = stageRef.current;
         if (!stage) return undefined;
         let frame = 0;
-        const update = () => {
-            frame = 0;
-            if (reduceRef.current || dragModeRef.current === 'spin') return;
+        const progress = () => {
             const rect = stage.getBoundingClientRect();
             const vh = window.innerHeight;
-            const p = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.35 + rect.height)));
-            setRotation(MIN_DEG + p * (MAX_DEG - MIN_DEG));
+            return Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.35 + rect.height)));
+        };
+        let lastP = progress();
+        const update = () => {
+            frame = 0;
+            const p = progress();
+            const delta = p - lastP;
+            lastP = p;
+            if (reduceRef.current || dragModeRef.current === 'spin' || delta === 0) return;
+            setRotation(rawRotation.get() + delta * (MAX_DEG - MIN_DEG));
         };
         const onScroll = () => {
-            if (!onScreenRef.current || frame) return;
+            if (frame) return;
             frame = requestAnimationFrame(update);
         };
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -223,21 +229,7 @@ export default function Capabilities() {
             window.removeEventListener('scroll', onScroll);
             if (frame) cancelAnimationFrame(frame);
         };
-    }, [setRotation]);
-
-    useEffect(() => {
-        if (!onScreen || reduceMotion || isDragging || nudgedRef.current) return undefined;
-        const nudge = MID_DEG + DEGREES_PER_TICK * 2;
-        const out = setTimeout(() => {
-            nudgedRef.current = true;
-            snappedRotation.set(nudge);
-        }, 600);
-        const back = setTimeout(() => snappedRotation.set(MID_DEG), 1000);
-        return () => {
-            clearTimeout(out);
-            clearTimeout(back);
-        };
-    }, [onScreen, reduceMotion, isDragging, snappedRotation]);
+    }, [rawRotation, setRotation]);
 
     const ticks = Array.from({ length: TOTAL_TICKS + 1 });
 

@@ -9,6 +9,7 @@ import {
     loadHeaderRules,
     loadRedirectRules,
     matchPath,
+    normalizePathname,
     stripTrailingSlash,
 } from './routing.js';
 
@@ -70,6 +71,12 @@ test('trailing-slash sources in vercel.json still compile and match', () => {
     assert.ok(catchAll);
     assert.deepEqual(matchPath(catchAll.matcher, '/about/'), { path: 'about' });
     assert.equal(matchPath(catchAll.matcher, '/'), null);
+});
+
+test('normalizePathname collapses duplicate slashes and backslashes', () => {
+    assert.equal(normalizePathname('//evil.com/'), '/evil.com/');
+    assert.equal(normalizePathname('/\\evil.com/'), '/evil.com/');
+    assert.equal(normalizePathname('/services'), '/services');
 });
 
 test('trailingSlash false strips a final slash and keeps the query string', () => {

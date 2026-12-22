@@ -97,12 +97,18 @@ export function matchPath(matcher, pathname) {
 
 export function hostnameOf(request) {
     const url = new URL(request.url);
-    const forwarded = request.headers.get('x-forwarded-host');
-    const host = (forwarded || request.headers.get('host') || url.host || '')
+    const host = (url.hostname || request.headers.get('host') || '')
         .split(',')[0]
         .trim()
         .toLowerCase();
     return host.replace(/:\d+$/, '');
+}
+
+export function normalizePathname(pathname) {
+    let path = String(pathname || '/').replace(/\\/g, '/');
+    if (!path.startsWith('/')) path = `/${path}`;
+    path = path.replace(/\/{2,}/g, '/');
+    return path || '/';
 }
 
 export function findRedirect(rules, request) {
@@ -176,9 +182,9 @@ export function apiRouteName(pathname) {
 
 export function assetCandidates(pathname) {
     if (!pathname || pathname === '/') return ['/index.html'];
-    const candidates = [pathname];
     const last = pathname.split('/').pop() || '';
-    const hasExtension = last.includes('.');
-    if (!hasExtension) candidates.push(`${pathname}/index.html`);
-    return candidates;
+    // Match Vercel without cleanUrls: /services -> services/index.html, but /index
+    // and /brand/brand-kit do not silently resolve to .html files.
+    if (!last.includes('.')) return [`${pathname}/index.html`];
+    return [pathname];
 }

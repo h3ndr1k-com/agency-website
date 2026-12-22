@@ -11,6 +11,7 @@ import {
     isApiPath,
     loadHeaderRules,
     loadRedirectRules,
+    normalizePathname,
     stripTrailingSlash,
     trailingSlashEnabled,
 } from './routing.js';
@@ -49,7 +50,10 @@ export function createPagesHandler(vercelConfig, apiHandlers = API_HANDLERS) {
 
 export async function handleRequest(request, env, ctx) {
     const url = new URL(request.url);
-    const pathname = url.pathname;
+    const pathname = normalizePathname(url.pathname);
+    if (pathname !== url.pathname) {
+        return redirectResponse(308, `${pathname}${url.search}`);
+    }
 
     const stripped = stripTrailingSlash(pathname, ctx.trailingSlash);
     if (stripped) {

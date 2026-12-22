@@ -12,11 +12,15 @@ function assets(map) {
     return {
         async fetch(request) {
             const url = new URL(request.url);
-            const body = map[url.pathname];
+            let body = map[url.pathname];
+            // Cloudflare Pages pretty-URL behavior: /foo can resolve to foo.html.
+            if (body == null && !url.pathname.split('/').pop().includes('.')) {
+                body = map[`${url.pathname}.html`];
+            }
             if (body == null) return new Response('missing', { status: 404 });
             return new Response(request.method === 'HEAD' ? null : body, {
                 status: 200,
-                headers: { 'Content-Type': url.pathname.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain' },
+                headers: { 'Content-Type': url.pathname.endsWith('.html') || map[`${url.pathname}.html`] ? 'text/html; charset=utf-8' : 'text/plain' },
             });
         },
     };
@@ -45,6 +49,19 @@ test('trailing slash is stripped with 308 and query preserved', async () => {
     const response = await handler.fetch(new Request('https://www.corefix.app/services/?utm=1'), env);
     assert.equal(response.status, 308);
     assert.equal(response.headers.get('Location'), '/services?utm=1');
+});
+
+test('extensionless aliases of .html files 404 like Vercel', async () => {
+    for (const path of ['/index', '/brand/brand-kit', '/services/index']) {
+        const response = await handler.fetch(new Request(`https://www.corefix.app${path}`), env);
+        assert.equal(response.status, 404, path);
+    }
+});
+
+test('duplicate slashes cannot open-redirect off site', async () => {
+    const response = await handler.fetch(new Request('https://www.corefix.app//evil.com/'), env);
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('Location'), '/evil.com/');
 });
 
 test('.html aliases that Vercel 404s stay 404, real .html files still serve', async () => {
